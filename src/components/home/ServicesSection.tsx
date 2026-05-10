@@ -20,7 +20,7 @@ export function ServicesSection({ locale, dict }: Props) {
           <SectionHeading
             eyebrow="Services"
             title="提供する3つのサービス"
-            description="TODO: サービス全体のイントロを2〜3行で。"
+            description="（削除済み）"
           />
           <Link
             href={localePath("/services", locale)}
