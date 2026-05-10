@@ -21,9 +21,6 @@ export function ServicesSection({ locale, dict }: Props) {
             <p className="mt-3 text-lg md:text-xl font-extrabold text-ink">
               提供する3つのサービス
             </p>
-            <p className="mt-4 max-w-xl text-ink font-medium leading-relaxed">
-（削除済み）
-            </p>
           </div>
           <Link
             href={localePath("/services", locale)}
