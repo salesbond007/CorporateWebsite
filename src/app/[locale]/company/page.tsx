@@ -54,7 +54,7 @@ const rows: { label: string; value: React.ReactNode }[] = [
     label: "事業内容",
     value: (
       <ul className="space-y-1.5">
-        <li>決裁者紹介サービス</li>
+        <li>大手決裁者紹介サービス</li>
         <li>（削除済み）</li>
         <li>営業BPO事業</li>
       </ul>
