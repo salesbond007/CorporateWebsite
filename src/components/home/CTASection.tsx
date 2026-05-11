@@ -53,6 +53,14 @@ export function CTASection({ locale, dict }: Props) {
               >
                 {dict.nav.contactProfessional}
               </Button>
+              <Button
+                href={localePath("/contact/partner", locale)}
+                size="lg"
+                variant="ghost"
+                className="!text-white border-2 border-white/60 hover:!bg-white/15"
+              >
+                {dict.nav.contactPartner}
+              </Button>
             </div>
           </div>
         </div>
