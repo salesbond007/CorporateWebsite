@@ -35,18 +35,13 @@ export function Header({ locale, dict }: Props) {
   const contactItems = [
     {
       href: localePath("/contact", locale),
-      label: `${dict.nav.contact}`,
+      label: dict.nav.contact,
       sub: "サービス・お見積もりはこちら",
     },
     {
-      href: localePath("/contact/professional", locale),
-      label: `${dict.nav.contactProfessional}登録`,
-      sub: "（削除済み）",
-    },
-    {
       href: localePath("/contact/partner", locale),
-      label: `${dict.nav.contactPartner}登録`,
-      sub: "人脈を活かしてご協力いただける方",
+      label: "（削除済み）",
+      sub: "人脈・知見を活かしてご協力いただける方",
     },
   ];
 
@@ -105,18 +100,11 @@ export function Header({ locale, dict }: Props) {
             {dict.nav.contact}
           </Button>
           <Button
-            href={localePath("/contact/professional", locale)}
+            href={localePath("/contact/partner", locale)}
             size="md"
             className="hidden md:inline-flex !bg-ink !text-white hover:!bg-ink-soft shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)]"
           >
-            {dict.nav.contactProfessional}はこちら
-          </Button>
-          <Button
-            href={localePath("/contact/partner", locale)}
-            size="md"
-            className="hidden lg:inline-flex !bg-white !text-brand-600 border-2 border-brand-500 hover:!bg-brand-500 hover:!text-white"
-          >
-            パートナー登録
+（削除済み）
           </Button>
           <MobileMenu locale={locale} dict={dict} />
         </div>
