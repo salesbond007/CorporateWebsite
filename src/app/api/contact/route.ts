@@ -155,7 +155,7 @@ const enumLabels: Record<string, Record<string, string>> = {
   serviceTypes: {
     "sales-bond": "リファボンド(大手決裁者紹介サービス)",
     "keyman-bond": "（削除済み）",
-    "lead-bond": "セルボンド(インサイドセールス支援サービス)",
+    "lead-bond": "BtoB特化営業支援サービス",
   },
 };
 
