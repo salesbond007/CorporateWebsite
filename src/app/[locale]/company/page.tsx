@@ -9,7 +9,7 @@ import { isLocale } from "@/i18n/config";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "セールスボンド株式会社（Sales Bond Co.,（削除済み）",
+    "セールスボンド株式会社（Sales Bond Co.,（削除済み）/顧問マッチングサービス・営業BPO事業）など。",
 };
 
 type Office = {
@@ -59,7 +59,7 @@ const rows: { label: string; value: React.ReactNode }[] = [
     value: (
       <ul className="space-y-1.5">
         <li>大手決裁者紹介サービス</li>
-        <li>（削除済み）</li>
+        <li>（削除済み）/顧問マッチングサービス</li>
         <li>営業BPO事業</li>
       </ul>
     ),
