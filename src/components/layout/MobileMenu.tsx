@@ -41,7 +41,7 @@ export function MobileMenu({ locale, dict }: Props) {
     },
     {
       href: "/contact/partner",
-      label: "（削除済み）",
+      label: "エンジニア募集はこちら",
       className: "bg-ink text-white hover:bg-ink-soft",
     },
   ];
