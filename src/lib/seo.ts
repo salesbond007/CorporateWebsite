@@ -93,6 +93,13 @@ export const pageMeta = {
       "（削除済み）",
   },
 
+  securityTraining: {
+    title:
+      "AI時代のセキュリティ研修（全社員研修＋社内CISO育成）｜Bond AI｜セールスボンド株式会社",
+    description:
+      "セキュリティも、CISOも、内製化する。AI時代の全社員セキュリティ研修と社内CISOの育成を、3カ月でひとつに。オンライン完結、社員向け教材は完成品でお渡し、全6回・約3カ月。無料相談・資料ダウンロード受付中。",
+  },
+
   advisory: {
     title: "顧問・COO紹介｜3年の成長を1年で実現｜セールスボンド株式会社",
     description:
