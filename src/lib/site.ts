@@ -111,6 +111,8 @@ export type Service = {
   title: string;
   subtitle?: string;
   summary: string;
+  /** summary の中で、ワインレッドの下線で強調する言葉 */
+  marks?: string[];
   features: string[];
   /** 設定時は専用LPへ、未設定時は/servicesの該当カードへのアンカーリンクになる */
   href?: string;
@@ -135,7 +137,6 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "ai-security",
         number: "01",
         title: "AIセキュリティ対策事業",
-        href: "/services/security",
         subtitle: "Security",
         summary:
           "（削除済み）",
@@ -147,9 +148,15 @@ export const serviceCategories: ServiceCategory[] = [
             number: "01-1",
             title: "（削除済み）",
             href: "/services/ciso",
-            subtitle: "AI Information Security Advisor",
+            subtitle: "Information Security Advisor",
             summary:
               "（削除済み）",
+            marks: [
+              "AI時代に特化した",
+              "中小企業向け",
+              "大企業・上場企業との取引",
+              "情報セキュリティの体制",
+            ],
             features: [],
             image: "/services/cards/ai-solutions.jpg",
           },
