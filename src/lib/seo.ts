@@ -58,7 +58,7 @@ export function pageMetadata({
 export const pageMeta = {
   home: {
     title:
-      "（削除済み）/（削除済み）",
+      "（削除済み）",
     description:
       "（削除済み）",
   },
