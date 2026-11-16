@@ -136,7 +136,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ai-security",
         number: "01",
-        title: "AIセキュリティ対策事業",
+        title: "情報セキュリティ対策事業",
         subtitle: "Security",
         summary:
           "（削除済み）",
