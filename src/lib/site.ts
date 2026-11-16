@@ -147,7 +147,7 @@ export const serviceCategories: ServiceCategory[] = [
             number: "01-1",
             title: "（削除済み）",
             href: "/services/ciso",
-            subtitle: "CISO / Security Advisor",
+            subtitle: "AI Information Security Advisor",
             summary:
               "（削除済み）",
             features: [],
