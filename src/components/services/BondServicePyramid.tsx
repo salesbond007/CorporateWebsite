@@ -180,7 +180,14 @@ function ItemLink({
   );
 }
 
-export function BondServicePyramid({ items }: { items: PyramidItem[] }) {
+export function BondServicePyramid({
+  items,
+  hideListOnMobile = false,
+}: {
+  items: PyramidItem[];
+  /** スマホでは図の下の一覧を出さない(すぐ下に同じサービスの一覧があるページ用) */
+  hideListOnMobile?: boolean;
+}) {
   return (
     <Reveal variant="none">
       {/* PC: 行の高さ(96px)をピラミッドの段にそろえる */}
@@ -223,7 +230,7 @@ export function BondServicePyramid({ items }: { items: PyramidItem[] }) {
       {/* スマホ・タブレット */}
       <div className="lg:hidden">
         <Pyramid items={items} />
-        <ul className="mt-6 space-y-2.5">
+        <ul className={hideListOnMobile ? "hidden" : "mt-6 space-y-2.5"}>
           {items.map((it, i) => (
             <li
               key={it.name}
@@ -265,7 +272,7 @@ export function bondPyramidItems(path: (p: string) => string): PyramidItem[] {
   return [
     {
       layer: "経営",
-      label: "責任者を担う・月10万円〜",
+      label: "責任者を担う",
       name: "（削除済み）",
       text: "（削除済み）",
       href: path("/services/ciso"),
