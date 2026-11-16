@@ -163,7 +163,7 @@ export const serviceCategories: ServiceCategory[] = [
           {
             slug: "security-training",
             number: "01-2",
-            title: "AI時代のセキュリティ研修",
+            title: "AI情報セキュリティ研修",
             href: "/services/security-training",
             subtitle: "Security Training",
             summary:
