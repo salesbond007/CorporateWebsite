@@ -120,7 +120,7 @@ export const generalContactSchema = z.object({
   message: z.string().trim().max(5000).optional().or(z.literal("")),
   /** document: 資料請求 / check: 無料のAI利用チェック */
   request: z.enum(["document", "check"]).default("document"),
-  /** どのLPからの申し込みか(ciso:（削除済み）/ training: セキュリティ研修) */
+  /** どのLPからの申し込みか(ciso:（削除済み）/ training: 情報セキュリティ研修) */
   product: z.enum(["ciso", "training"]).default("ciso"),
 });
 
@@ -193,7 +193,7 @@ export const webSecurityDiagnosisSchema = z.object({
   message: z.string().trim().max(5000).optional().or(z.literal("")),
   /** document: 資料請求 / check: 無料のAI利用チェック */
   request: z.enum(["document", "check"]).default("document"),
-  /** どのLPからの申し込みか(ciso:（削除済み）/ training: セキュリティ研修) */
+  /** どのLPからの申し込みか(ciso:（削除済み）/ training: 情報セキュリティ研修) */
   product: z.enum(["ciso", "training"]).default("ciso"),
 });
 
@@ -233,7 +233,7 @@ export const serviceLeadSchema = z.object({
 
 export type ServiceLeadInput = z.infer<typeof serviceLeadSchema>;
 
-/** Bond AI セキュリティ(（削除済み）)LP の従業員数の選択肢 */
+/** Bond AI 情報セキュリティ(（削除済み）)LP の従業員数の選択肢 */
 export const aiCheckEmployeeOptions = [
   { value: "under-30", label: "〜30名" },
   { value: "31-100", label: "31〜100名" },
@@ -243,7 +243,7 @@ export const aiCheckEmployeeOptions = [
 ] as const;
 
 /**
- * Bond AI セキュリティ LP の「無料のAI利用チェック」申し込みフォーム。
+ * Bond AI 情報セキュリティ LP の「無料のAI利用チェック」申し込みフォーム。
  * 会社名 / お名前 / メールアドレス / 従業員数 / ご相談内容(任意)
  */
 export const aiCheckSchema = z.object({
@@ -260,7 +260,7 @@ export const aiCheckSchema = z.object({
   message: z.string().trim().max(5000).optional().or(z.literal("")),
   /** document: 資料請求 / check: 無料のAI利用チェック */
   request: z.enum(["document", "check"]).default("document"),
-  /** どのLPからの申し込みか(ciso:（削除済み）/ training: セキュリティ研修) */
+  /** どのLPからの申し込みか(ciso:（削除済み）/ training: 情報セキュリティ研修) */
   product: z.enum(["ciso", "training"]).default("ciso"),
 });
 
