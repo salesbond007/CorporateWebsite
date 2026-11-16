@@ -9,6 +9,8 @@ type PageMetaInput = {
   /** ロケール接頭辞なしのパス。トップは "/" */
   path: string;
   locale: Locale;
+  /** meta keywords(任意) */
+  keywords?: readonly string[];
 };
 
 /**
@@ -20,12 +22,14 @@ export function pageMetadata({
   description,
   path,
   locale,
+  keywords,
 }: PageMetaInput): Metadata {
   const suffix = path === "/" ? "" : path;
   const url = `/${locale}${suffix}`;
   return {
     title: { absolute: title },
     description,
+    ...(keywords?.length ? { keywords: [...keywords] } : {}),
     alternates: {
       canonical: url,
       languages: {
@@ -91,6 +95,34 @@ export const pageMeta = {
       "（削除済み）",
     description:
       "（削除済み）",
+    keywords: [
+      "（削除済み）",
+      "（削除済み）",
+      "情報セキュリティ",
+      "セキュリティ",
+      "（削除済み）",
+      "（削除済み）",
+      "CISO",
+      "顧問",
+      "AI",
+      "AIセキュリティ",
+      "生成AI",
+      "AI利用ルール",
+      "AIガバナンス",
+      "個人情報漏洩",
+      "情報漏洩対策",
+      "ランサムウェア対策",
+      "サイバー攻撃",
+      "セキュリティチェックシート",
+      "委託先評価",
+      "（削除済み）",
+      "ISMS",
+      "中小企業",
+      "大手企業との取引",
+      "帝国データバンク",
+      "Bond AI",
+      "セールスボンド",
+    ],
   },
 
   securityTraining: {
