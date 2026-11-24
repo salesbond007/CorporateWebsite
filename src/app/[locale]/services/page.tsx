@@ -259,7 +259,7 @@ export default function ServicesPage({
                       </>
                     ) : (
                       <>
-                        2つのサービスで、
+（削除済み）
                         <span className="text-brand-500">
                           情報セキュリティ対策を完備
                         </span>

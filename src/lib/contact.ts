@@ -233,7 +233,7 @@ export const serviceLeadSchema = z.object({
 
 export type ServiceLeadInput = z.infer<typeof serviceLeadSchema>;
 
-/** Bond AI 情報セキュリティ(（削除済み）)LP の従業員数の選択肢 */
+/**（削除済み）(（削除済み）)LP の従業員数の選択肢 */
 export const aiCheckEmployeeOptions = [
   { value: "under-30", label: "〜30名" },
   { value: "31-100", label: "31〜100名" },
@@ -243,7 +243,7 @@ export const aiCheckEmployeeOptions = [
 ] as const;
 
 /**
- * Bond AI 情報セキュリティ LP の「無料のAI利用チェック」申し込みフォーム。
+ *（削除済み）
  * 会社名 / お名前 / メールアドレス / 従業員数 / ご相談内容(任意)
  */
 export const aiCheckSchema = z.object({
