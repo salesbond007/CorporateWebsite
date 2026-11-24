@@ -19,6 +19,7 @@ export const site = {
     "情報セキュリティ対策",
     "（削除済み）",
     "（削除済み）",
+    "（削除済み）",
     "AI情報セキュリティ研修",
     "情報セキュリティ研修",
     "個人情報漏洩",
@@ -176,7 +177,7 @@ export const serviceCategories: ServiceCategory[] = [
           {
             slug: "security-training",
             number: "01-2",
-            title: "AI情報セキュリティ研修",
+            title: "（削除済み）",
             href: "/services/security-training",
             subtitle: "Security Training",
             summary:
