@@ -197,7 +197,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
         {/* 光が流れるハイライト */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/20 transition-transform duration-700 group-hover:translate-x-[400%]"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-sheen bg-white/20"
         />
         {sending ? "送信中…" : "無料で登録する"}
         {sending ? null : (

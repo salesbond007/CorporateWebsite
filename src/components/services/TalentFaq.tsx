@@ -39,7 +39,7 @@ export function TalentFaq() {
         <details
           key={item.q}
           open={i === 0}
-          className="group rounded-2xl bg-white ring-1 ring-ink/[0.07] transition open:shadow-[0_24px_50px_-30px_rgba(122,30,53,0.45)] open:ring-brand-200 [&_summary::-webkit-details-marker]:hidden"
+          className="group rounded-2xl bg-white ring-1 ring-ink/[0.07] transition duration-300 hover:-translate-y-0.5 hover:ring-brand-200 open:shadow-[0_24px_50px_-30px_rgba(122,30,53,0.45)] open:ring-brand-200 [&_summary::-webkit-details-marker]:hidden"
         >
           <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 md:px-7">
             <span
@@ -59,7 +59,7 @@ export function TalentFaq() {
               </svg>
             </span>
           </summary>
-          <div className="flex gap-4 px-5 pb-6 md:px-7">
+          <div className="flex gap-4 px-5 pb-6 group-open:animate-fade-up md:px-7">
             <span
               className={`${MONO} grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-sm font-bold text-brand-500 ring-1 ring-brand-100`}
             >
