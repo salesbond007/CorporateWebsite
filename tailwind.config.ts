@@ -131,6 +131,27 @@ const config: Config = {
           "0%": { transform: "scaleX(0)" },
           "100%": { transform: "scaleX(1)" },
         },
+        gradientPan: {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
+        draw: {
+          "0%": { strokeDashoffset: "1" },
+          "100%": { strokeDashoffset: "0" },
+        },
+        popIn: {
+          "0%": { opacity: "0", transform: "scale(0.6) translateY(8px)" },
+          "70%": { opacity: "1", transform: "scale(1.06) translateY(0)" },
+          "100%": { opacity: "1", transform: "scale(1) translateY(0)" },
+        },
+        sheen: {
+          "0%": { transform: "translateX(-150%) skewX(-12deg)" },
+          "55%, 100%": { transform: "translateX(350%) skewX(-12deg)" },
+        },
+        sticker: {
+          "0%, 100%": { transform: "rotate(10deg) scale(1)" },
+          "50%": { transform: "rotate(4deg) scale(1.06)" },
+        },
         heroCrossfade: {
           "0%": { opacity: "1" },
           "17%": { opacity: "1" },
@@ -156,6 +177,12 @@ const config: Config = {
         "pulse-ring": "pulseRing 2.6s cubic-bezier(0.22,1,0.36,1) infinite",
         "grow-x": "growX 1.2s cubic-bezier(0.22,1,0.36,1) both",
         "marquee-slow": "marquee 60s linear infinite",
+        "marquee-reverse": "marquee 70s linear infinite reverse",
+        "gradient-pan": "gradientPan 6s ease-in-out infinite",
+        draw: "draw 1.2s cubic-bezier(0.65,0,0.35,1) both",
+        "pop-in": "popIn 0.7s cubic-bezier(0.22,1,0.36,1) both",
+        sheen: "sheen 3.6s ease-in-out infinite",
+        sticker: "sticker 3s ease-in-out infinite",
       },
     },
   },
