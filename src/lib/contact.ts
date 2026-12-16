@@ -264,6 +264,39 @@ export const aiCheckSchema = z.object({
   product: z.enum(["ciso", "training"]).default("ciso"),
 });
 
+/** セキュリティ人材の案件紹介LP: 得意な領域の選択肢(フォーム・通知メールで共用) */
+export const talentAreaOptions = [
+  { value: "engineering", label: "セキュリティエンジニア（インフラ・クラウド）" },
+  { value: "assessment", label: "脆弱性診断・ペネトレーションテスト" },
+  { value: "soc", label: "SOC・CSIRT・インシデント対応" },
+  { value: "consulting", label: "セキュリティコンサルタント" },
+  { value: "certification", label: "ISMS・Pマークなどの認証取得支援" },
+  { value: "governance", label: "ガバナンス・CISO支援" },
+  { value: "other", label: "その他" },
+] as const;
+
+/**
+ * セキュリティ人材の案件紹介LP の登録フォーム。
+ * お名前 / メールアドレス / 得意な領域
+ */
+export const talentRegisterSchema = z.object({
+  website: z.string().max(0).optional().or(z.literal("")),
+  name: z.string().trim().min(1, "お名前を入力してください").max(100),
+  email: z.string().trim().email("正しいメールアドレスを入力してください"),
+  area: z.enum(
+    [
+      "engineering",
+      "assessment",
+      "soc",
+      "consulting",
+      "certification",
+      "governance",
+      "other",
+    ],
+    { errorMap: () => ({ message: "得意な領域を選択してください" }) },
+  ),
+});
+
 export type ProfessionalContactInput = z.infer<
   typeof professionalContactSchema
 >;
@@ -280,4 +313,5 @@ export type ContactFormType =
   | "apokomi_lead"
   | "service_lead"
   | "ai_check"
-  | "web_security_diagnosis";
+  | "web_security_diagnosis"
+  | "talent_register";
