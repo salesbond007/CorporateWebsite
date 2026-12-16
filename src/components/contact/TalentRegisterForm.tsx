@@ -6,7 +6,7 @@ import { talentAreaOptions } from "@/lib/contact";
 import { cn } from "@/lib/cn";
 
 const inputClass =
-  "w-full rounded-xl border border-[#EADDE1] bg-[#FDFAFB] px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-400/15";
+  "w-full border border-[#EADDE1] bg-[#FDFAFB] px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-400/15";
 
 function Label({ text, htmlFor }: { text: string; htmlFor: string }) {
   return (
@@ -15,7 +15,7 @@ function Label({ text, htmlFor }: { text: string; htmlFor: string }) {
       className="mb-1.5 flex items-center gap-2 text-[13px] font-bold text-ink"
     >
       {text}
-      <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-500">
+      <span className="bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-500">
         必須
       </span>
     </label>
@@ -184,7 +184,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
       />
 
       {error ? (
-        <p role="alert" className="rounded-lg bg-brand-50 px-3 py-2 text-sm font-bold text-brand-600">
+        <p role="alert" className="bg-brand-50 px-3 py-2 text-sm font-bold text-brand-600">
           {error}
         </p>
       ) : null}
@@ -192,7 +192,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
       <button
         type="submit"
         disabled={sending}
-        className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(135deg,#A83B57_0%,#7A1E35_55%,#61162A_100%)] px-6 py-4 text-base font-black tracking-wide text-white shadow-[0_14px_30px_-12px_rgba(122,30,53,0.75)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-12px_rgba(122,30,53,0.85)] disabled:cursor-wait disabled:opacity-70"
+        className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden bg-[linear-gradient(135deg,#A83B57_0%,#7A1E35_55%,#61162A_100%)] px-6 py-4 text-base font-black tracking-wide text-white shadow-[0_14px_30px_-12px_rgba(122,30,53,0.75)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-12px_rgba(122,30,53,0.85)] disabled:cursor-wait disabled:opacity-70"
       >
         {/* 光が流れるハイライト */}
         <span
