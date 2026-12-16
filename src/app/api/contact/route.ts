@@ -278,7 +278,7 @@ function renderHtml(type: ContactFormType, data: Record<string, unknown>) {
             : type === "web_security_diagnosis"
               ? "ホームページの情報セキュリティ 無料簡易診断のお申し込み"
               : type === "talent_register"
-                ? "【セキュリティ人材】案件紹介エージェントへの登録"
+                ? "【セキュプロ】セキュリティ人材の登録"
                 : "お問い合わせ(企業)";
 
   return `<!doctype html>
@@ -361,7 +361,7 @@ export async function POST(req: Request) {
           : type === "web_security_diagnosis"
             ? "【無料簡易診断】ホームページの情報セキュリティ対策のお申し込み"
             : type === "talent_register"
-              ? "【セキュリティ人材】案件紹介エージェントへの登録"
+              ? "【セキュプロ】セキュリティ人材の登録"
               : "ホームページからの問い合わせ";
 
   if (!transporter) {
@@ -409,19 +409,19 @@ export async function POST(req: Request) {
             ? `${addressee} 様
 
 はじめまして。
-セールスボンド株式会社でございます。
+セキュプロ（運営：セールスボンド株式会社）でございます。
 
-この度はセキュリティ人材の案件紹介エージェントにご登録いただき、誠にありがとうございます。
+この度はセキュリティ人材の案件紹介エージェント「セキュプロ」にご登録いただき、誠にありがとうございます。
 
 いただいた内容を確認のうえ、担当者より2営業日以内にご連絡いたします。今しばらくお待ちくださいますようお願いいたします。
 
 何卒よろしくお願い申し上げます。
 
 ────────────────────────────
-セールスボンド株式会社
+セキュプロ／セールスボンド株式会社
 〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F
 Email：info@salesbond.jp
-HP：https://www.salesbond1962.com
+HP：https://www.salesbond1962.com/ja/services/security-talent
 ────────────────────────────
 ※このメールは自動送信です。ご返信いただいてもお答えできません。`
             : type === "web_security_diagnosis"
@@ -526,7 +526,7 @@ HP：https://www.salesbond1962.com
 
         const autoReplySubject =
           type === "talent_register"
-            ? "ご登録ありがとうございます(セキュリティ人材の案件紹介エージェント)"
+            ? "ご登録ありがとうございます(セキュプロ)"
             : type === "web_security_diagnosis"
             ? "無料簡易診断のお申し込みありがとうございます(セールスボンド株式会社)"
             : type === "ai_check"
