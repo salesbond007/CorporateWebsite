@@ -11,11 +11,12 @@ function Frame({ children, className }: { children: React.ReactNode; className?:
     <div
       aria-hidden="true"
       className={cn(
-        "relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(150deg,#FDF6F8_0%,#F6E2E7_100%)] p-5 ring-1 ring-brand-100 sm:p-8",
+        "relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(150deg,rgba(255,255,255,0.08)_0%,rgba(242,139,166,0.08)_100%)] p-5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-8",
         className,
       )}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#7A1E35_1px,transparent_1px)] opacity-[0.06] [background-size:18px_18px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#E0577D] opacity-30 blur-3xl" />
       <div className="relative">{children}</div>
     </div>
   );
@@ -83,10 +84,10 @@ export function VisualCreate() {
         {/* セキュプロが提案 */}
         <div className="flex items-center justify-center gap-2">
           <SecuproMark className="h-10 w-10 shadow-[0_8px_20px_-10px_rgba(122,30,53,0.6)]" />
-          <span className="rounded-full bg-brand-500 px-3 py-1 text-[11px] font-bold text-white">
+          <span className="rounded-full bg-[linear-gradient(135deg,#E0577D,#7A1E35)] px-3 py-1 text-[11px] font-bold text-white shadow-[0_0_18px_-4px_rgba(224,87,125,0.8)]">
             企業へ提案
           </span>
-          <svg viewBox="0 0 40 16" className="h-4 w-10 rotate-90 text-brand-400">
+          <svg viewBox="0 0 40 16" className="h-4 w-10 rotate-90 text-[#F28BA6]">
             <line x1="2" y1="8" x2="30" y2="8" stroke="currentColor" strokeWidth="2.4" strokeDasharray="5 4" className="animate-dash-flow" />
             <path d="M28 2l10 6-10 6z" fill="currentColor" />
           </svg>
@@ -130,13 +131,13 @@ export function VisualDefense() {
   return (
     <Frame>
       <div className="mb-4 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-brand-500 ring-1 ring-brand-100">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-white ring-1 ring-white/15">
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5">
             <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="currentColor" />
           </svg>
           守りの実務の案件
         </span>
-        <span className="text-[10px] font-bold text-ink/45">案件のイメージ</span>
+        <span className="text-[10px] font-bold text-white/45">案件のイメージ</span>
       </div>
       <ul className="space-y-2.5">
         {cases.map((c, i) => (
@@ -194,8 +195,8 @@ export function VisualSideJob() {
   return (
     <Frame>
       <div className="mb-4 flex items-center justify-between">
-        <span className="text-sm font-black text-ink">ある週の過ごし方</span>
-        <span className="text-[10px] font-bold text-ink/45">イメージ</span>
+        <span className="text-sm font-black text-white">ある週の過ごし方</span>
+        <span className="text-[10px] font-bold text-white/45">イメージ</span>
       </div>
       <div className="rounded-2xl bg-white p-4 shadow-[0_12px_30px_-18px_rgba(122,30,53,0.5)] sm:p-5">
         <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
@@ -247,9 +248,9 @@ export function VisualSideJob() {
           { big: "1時間", small: "のスポット相談" },
           { big: "月20時間", small: "から受けられる案件" },
         ].map((c) => (
-          <div key={c.big} className="rounded-2xl bg-white px-3 py-3 text-center ring-1 ring-brand-100">
-            <p className="text-xl font-black text-brand-500 sm:text-2xl">{c.big}</p>
-            <p className="mt-0.5 text-[11px] font-bold text-ink/65">{c.small}</p>
+          <div key={c.big} className="rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-3 text-center backdrop-blur">
+            <p className="bg-[linear-gradient(100deg,#FFFFFF,#F28BA6)] bg-clip-text text-xl font-black text-transparent sm:text-2xl">{c.big}</p>
+            <p className="mt-0.5 text-[11px] font-bold text-white/60">{c.small}</p>
           </div>
         ))}
       </div>
