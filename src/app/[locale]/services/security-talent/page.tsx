@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SecuproMark } from "@/components/services/SecuproMark";
 import { TalentFlowDiagram } from "@/components/services/TalentFlowDiagram";
+import { TalentCommunity } from "@/components/services/TalentCommunity";
 import {
   VisualCreate,
   VisualDefense,
@@ -16,6 +17,11 @@ import { isLocale } from "@/i18n/config";
 
 const PATH = "/services/security-talent";
 const FORM_ID = "register";
+/**
+ * コミュニティの参加先。参加用のページ(Slack・Discord・申し込みフォームなど)ができたら差し替える。
+ * それまではLP上部の登録フォームへ案内する。
+ */
+const COMMUNITY_JOIN_HREF = `#${FORM_ID}`;
 
 export function generateMetadata({
   params,
@@ -174,6 +180,7 @@ export default function SecurityTalentPage({
                 { href: "#top", label: "トップ" },
                 { href: "#structure", label: "案件が集まる仕組み" },
                 { href: "#strength", label: "セキュプロの強み" },
+                { href: "#community", label: "コミュニティ" },
               ].map((n) => (
                 <li key={n.href}>
                   <a
@@ -441,6 +448,18 @@ export default function SecurityTalentPage({
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      {/* ========== 4. セキュプロコミュニティ ========== */}
+      <section
+        id="community"
+        className="relative isolate scroll-mt-20 bg-[linear-gradient(180deg,#FFFFFF_0%,#FBF4F6_100%)] py-16 md:py-24"
+      >
+        <Container>
+          <Reveal variant="up">
+            <TalentCommunity joinHref={COMMUNITY_JOIN_HREF} />
+          </Reveal>
         </Container>
       </section>
     </div>
