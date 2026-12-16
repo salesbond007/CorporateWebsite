@@ -16,32 +16,32 @@ function Building({ variant, className }: { variant: 0 | 1 | 2; className?: stri
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       {variant === 0 ? (
         <g>
-          <rect x="10" y="10" width="20" height="32" rx="2" fill="currentColor" />
-          <rect x="30" y="20" width="10" height="22" rx="2" fill="currentColor" opacity="0.55" />
+          <rect x="10" y="10" width="20" height="32" fill="currentColor" />
+          <rect x="30" y="20" width="10" height="22" fill="currentColor" opacity="0.55" />
           {[15, 21, 27, 33].map((y) =>
             [14, 22].map((x) => (
-              <rect key={`${x}-${y}`} x={x} y={y} width="4" height="3" rx="0.6" fill="#fff" opacity="0.9" />
+              <rect key={`${x}-${y}`} x={x} y={y} width="4" height="3" fill="#fff" opacity="0.9" />
             )),
           )}
         </g>
       ) : variant === 1 ? (
         <g>
           <path d="M8 42V18l12-8v32z" fill="currentColor" opacity="0.55" />
-          <rect x="20" y="6" width="18" height="36" rx="2" fill="currentColor" />
+          <rect x="20" y="6" width="18" height="36" fill="currentColor" />
           {[11, 17, 23, 29].map((y) =>
             [24, 31].map((x) => (
-              <rect key={`${x}-${y}`} x={x} y={y} width="3.5" height="3" rx="0.6" fill="#fff" opacity="0.9" />
+              <rect key={`${x}-${y}`} x={x} y={y} width="3.5" height="3" fill="#fff" opacity="0.9" />
             )),
           )}
         </g>
       ) : (
         <g>
-          <rect x="8" y="16" width="32" height="26" rx="2" fill="currentColor" />
+          <rect x="8" y="16" width="32" height="26" fill="currentColor" />
           <path d="M6 18L24 6l18 12z" fill="currentColor" opacity="0.55" />
           {[13, 21, 29].map((x) => (
-            <rect key={x} x={x} y="22" width="6" height="8" rx="1" fill="#fff" opacity="0.9" />
+            <rect key={x} x={x} y="22" width="6" height="8" fill="#fff" opacity="0.9" />
           ))}
-          <rect x="20" y="33" width="8" height="9" rx="1" fill="#fff" opacity="0.9" />
+          <rect x="20" y="33" width="8" height="9" fill="#fff" opacity="0.9" />
         </g>
       )}
     </svg>
@@ -137,7 +137,7 @@ function SourceBox({
     <div className="flex flex-col items-center">
       <div
         className={cn(
-          "relative w-full rounded-2xl px-3 pb-4 pt-6 sm:px-5",
+          "relative w-full px-3 pb-4 pt-6 sm:px-5",
           dashed
             ? "border-2 border-dashed border-brand-200 bg-white"
             : "border border-brand-100 bg-brand-50/60",
@@ -145,7 +145,7 @@ function SourceBox({
       >
         <span
           className={cn(
-            "absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold text-white sm:text-xs",
+            "absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 text-[11px] font-bold text-white sm:text-xs",
             tone === "deep" ? "bg-brand-500" : "bg-brand-400",
           )}
         >
@@ -167,7 +167,7 @@ function SourceBox({
         </div>
       </div>
       <VArrow className="mt-1 h-10 text-brand-300 sm:h-12" />
-      <span className="rounded-full bg-white px-3 py-1 text-[12px] font-bold text-ink ring-1 ring-brand-100 sm:text-[13px]">
+      <span className="bg-white px-3 py-1 text-[12px] font-bold text-ink ring-1 ring-brand-100 sm:text-[13px]">
         {caption}
       </span>
       <VArrow className="mt-1 h-8 text-brand-300 sm:h-10" />
@@ -181,7 +181,7 @@ export function TalentFlowDiagram() {
   return (
     <figure
       aria-label="案件が集まる仕組みの図"
-      className="relative rounded-[2.05rem] bg-white p-5 shadow-[0_30px_70px_-40px_rgba(122,30,53,0.45)] sm:p-8 md:p-10"
+      className="relative bg-white p-5 shadow-[0_30px_70px_-40px_rgba(122,30,53,0.45)] sm:p-8 md:p-10"
     >
       {/* 上段: 案件の出どころ */}
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
@@ -195,7 +195,7 @@ export function TalentFlowDiagram() {
 
       {/* 中段: セキュプロ(専任の担当者) */}
       <Reveal variant="scale" delay={300}>
-      <div className="group relative overflow-hidden rounded-2xl ring-1 ring-brand-200 sm:flex">
+      <div className="group relative overflow-hidden ring-1 ring-brand-200 sm:flex">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 animate-sheen bg-white/20"
@@ -223,7 +223,7 @@ export function TalentFlowDiagram() {
             {["案件のご案内", "条件・単価の交渉", "契約"].map((t) => (
               <li
                 key={t}
-                className="rounded-full bg-brand-500 px-3 py-1 text-right text-[12px] font-bold text-white sm:px-4 sm:text-sm"
+                className="bg-brand-500 px-3 py-1 text-right text-[12px] font-bold text-white sm:px-4 sm:text-sm"
               >
                 {t}
               </li>
@@ -242,7 +242,7 @@ export function TalentFlowDiagram() {
             {["案件の相談", "次の案件の相談"].map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-dashed border-brand-300 bg-white px-3 py-1 text-[12px] font-bold text-brand-500 sm:px-4 sm:text-sm"
+                className="border border-dashed border-brand-300 bg-white px-3 py-1 text-[12px] font-bold text-brand-500 sm:px-4 sm:text-sm"
               >
                 {t}
               </li>

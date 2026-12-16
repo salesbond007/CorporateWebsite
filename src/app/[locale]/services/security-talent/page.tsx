@@ -73,7 +73,7 @@ function Icon({ name, className }: { name: IconName; className?: string }) {
         </g>
       ) : name === "briefcase" ? (
         <g {...p}>
-          <rect x="3.5" y="7" width="17" height="12" rx="2.5" />
+          <rect x="3.5" y="7" width="17" height="12" />
           <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" />
         </g>
       ) : name === "clock" ? (
@@ -182,7 +182,7 @@ function Tag({
   return (
     <li
       style={{ animationDelay: `${delay}ms` }}
-      className="inline-flex animate-pop-in items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[13px] font-bold text-white/85 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#F28BA6]/50 hover:bg-white/10"
+      className="inline-flex animate-pop-in items-center gap-2 border border-white/[0.12] bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[13px] font-bold text-white/85 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#F28BA6]/50 hover:bg-white/10"
     >
       <span className="grid h-6 w-6 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
         <Icon name={icon} className="h-3.5 w-3.5" />
@@ -206,7 +206,7 @@ function FloatBadge({
     <Parallax depth={22} className={`absolute z-10 hidden xl:block ${className ?? ""}`}>
       <div
         aria-hidden="true"
-        className="flex animate-float-y items-center gap-2 rounded-2xl border border-white/15 bg-[#2A0C18]/75 px-3.5 py-2.5 text-[13px] font-bold text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+        className="flex animate-float-y items-center gap-2 border border-white/15 bg-[#2A0C18]/75 px-3.5 py-2.5 text-[13px] font-bold text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
       >
         <span className="grid h-7 w-7 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
           <Icon name={icon} className="h-4 w-4" />
@@ -238,7 +238,7 @@ function AreaTicker() {
       {list.map((t) => (
         <li
           key={t}
-          className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-[13px] font-bold text-white/65"
+          className="whitespace-nowrap border border-white/10 bg-white/[0.05] px-4 py-1.5 text-[13px] font-bold text-white/65"
         >
           <span className="mr-1.5 text-[#F28BA6]">#</span>
           {t}
@@ -313,7 +313,7 @@ export default function SecurityTalentPage({
                 <li key={n.href}>
                   <a
                     href={n.href}
-                    className="rounded-full px-3.5 py-2 text-sm font-bold text-white/65 transition hover:bg-white/10 hover:text-white"
+                    className="px-3.5 py-2 text-sm font-bold text-white/65 transition hover:bg-white/10 hover:text-white"
                   >
                     {n.label}
                   </a>
@@ -323,7 +323,7 @@ export default function SecurityTalentPage({
           </nav>
           <a
             href={`#${FORM_ID}`}
-            className="group relative ml-auto inline-flex h-10 items-center gap-1.5 overflow-hidden rounded-full bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(224,87,125,0.7)] transition hover:scale-[1.03] hover:shadow-[0_0_32px_-2px_rgba(224,87,125,0.9)]"
+            className="group relative ml-auto inline-flex h-10 items-center gap-1.5 overflow-hidden bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(224,87,125,0.7)] transition hover:scale-[1.03] hover:shadow-[0_0_32px_-2px_rgba(224,87,125,0.9)]"
           >
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-white/25" />
             無料で登録する
@@ -337,7 +337,7 @@ export default function SecurityTalentPage({
       {/* ========== 1. ファーストビュー ========== */}
       <section
         id="top"
-        className="relative isolate overflow-hidden rounded-b-[2.5rem] text-white md:rounded-b-[4rem]"
+        className="relative isolate overflow-hidden text-white"
       >
         <DarkBackdrop floor />
         <Spotlight />
@@ -345,7 +345,7 @@ export default function SecurityTalentPage({
           {/* ---- コピー ---- */}
           <div className="min-w-0 text-center lg:text-left">
             <p
-              className={`${MONO} inline-flex animate-pop-in items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] tracking-[0.2em] text-white/75 backdrop-blur`}
+              className={`${MONO} inline-flex animate-pop-in items-center gap-2.5 border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] tracking-[0.2em] text-white/75 backdrop-blur`}
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F28BA6] opacity-75" />
@@ -435,13 +435,13 @@ export default function SecurityTalentPage({
             {/* 光るグラデーションの枠 */}
             <div
               aria-hidden="true"
-              className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgba(224,87,125,0.45),transparent)] blur-2xl"
+              className="absolute -inset-6 -z-10 bg-[radial-gradient(closest-side,rgba(224,87,125,0.45),transparent)] blur-2xl"
             />
-            <div className="rounded-[1.9rem] bg-[linear-gradient(150deg,rgba(255,255,255,0.7),rgba(242,139,166,0.7)_40%,rgba(255,255,255,0.08)_75%,rgba(242,139,166,0.5))] p-px shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
-              <div id={FORM_ID} className="relative scroll-mt-24 rounded-[1.85rem] bg-white p-6 md:p-8">
+            <div className="bg-[linear-gradient(150deg,rgba(255,255,255,0.7),rgba(242,139,166,0.7)_40%,rgba(255,255,255,0.08)_75%,rgba(242,139,166,0.5))] p-px shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+              <div id={FORM_ID} className="relative scroll-mt-24 bg-white p-6 md:p-8">
                 <div className="flex items-center justify-between">
                   <p className={`${MONO} text-[10px] tracking-[0.2em] text-brand-400`}>REGISTER</p>
-                  <p className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
+                  <p className="inline-flex items-center gap-1 bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
                     <Icon name="spark" className="h-3 w-3" />
                     3項目だけ
                   </p>
@@ -476,7 +476,7 @@ export default function SecurityTalentPage({
           </Reveal>
 
           <Reveal variant="up" className="mt-10 md:mt-14">
-            <div className="mx-auto max-w-4xl rounded-[2.1rem] bg-[linear-gradient(140deg,#F28BA6,rgba(242,139,166,0.15)_35%,rgba(122,30,53,0.08)_65%,#A83B57)] p-px">
+            <div className="mx-auto max-w-4xl bg-[linear-gradient(140deg,#F28BA6,rgba(242,139,166,0.15)_35%,rgba(122,30,53,0.08)_65%,#A83B57)] p-px">
               <TalentFlowDiagram />
             </div>
           </Reveal>
@@ -497,7 +497,7 @@ export default function SecurityTalentPage({
               <Reveal
                 key={c.no}
                 variant="up"
-                className="group relative overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-ink/[0.07] transition hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(122,30,53,0.5)] md:p-7"
+                className="group relative overflow-hidden bg-white p-6 ring-1 ring-ink/[0.07] transition hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(122,30,53,0.5)] md:p-7"
               >
                 <span
                   aria-hidden="true"
@@ -517,7 +517,7 @@ export default function SecurityTalentPage({
       {/* ========== 3. セキュプロの強み ========== */}
       <section
         id="strength"
-        className="relative isolate mx-2 scroll-mt-20 overflow-hidden rounded-[2.5rem] py-20 text-white md:mx-4 md:rounded-[4rem] md:py-28"
+        className="relative isolate mx-2 scroll-mt-20 overflow-hidden py-20 text-white md:mx-4 md:py-28"
       >
         <Spotlight />
         <DarkBackdrop />
