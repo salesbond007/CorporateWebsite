@@ -6,6 +6,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SecuproMark } from "@/components/services/SecuproMark";
 import { TalentFlowDiagram } from "@/components/services/TalentFlowDiagram";
 import { TalentCommunity } from "@/components/services/TalentCommunity";
+import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   VisualCreate,
   VisualDefense,
@@ -112,7 +114,8 @@ function Eyebrow({
 }: {
   no: string;
   en: string;
-  ja: string;
+  /** 見出しと同じ言葉になる場合は省略する */
+  ja?: string;
   dark?: boolean;
 }) {
   return (
@@ -124,7 +127,9 @@ function Eyebrow({
         <span aria-hidden="true" className="h-px w-8 bg-current opacity-50" />
         <span>{en}</span>
       </p>
-      <p className={`text-[13px] font-bold ${dark ? "text-white/60" : "text-ink/55"}`}>{ja}</p>
+      {ja ? (
+        <p className={`text-[13px] font-bold ${dark ? "text-white/60" : "text-ink/55"}`}>{ja}</p>
+      ) : null}
     </div>
   );
 }
@@ -246,6 +251,17 @@ export default function SecurityTalentPage({
 
   return (
     <div className={`${mono.variable} bg-[#FAF7F8] font-sans text-ink`}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: talentFaqItems.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
       {/* ========== LPヘッダー ========== */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0E0407]/95 text-white backdrop-blur-xl">
         <Container className="flex h-14 items-center gap-3 md:h-16">
@@ -265,6 +281,7 @@ export default function SecurityTalentPage({
                 { href: "#structure", label: "案件が集まる仕組み" },
                 { href: "#strength", label: "セキュプロの強み" },
                 { href: "#community", label: "コミュニティ" },
+                { href: "#faq", label: "よくある質問" },
               ].map((n) => (
                 <li key={n.href}>
                   <a
@@ -510,6 +527,25 @@ export default function SecurityTalentPage({
         <Container>
           <Reveal variant="up">
             <TalentCommunity joinHref={COMMUNITY_JOIN_HREF} />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ========== 5. よくある質問 ========== */}
+      <section id="faq" className="relative isolate scroll-mt-20 overflow-hidden pb-24 pt-8 md:pb-32 md:pt-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_top,black,transparent_80%)]"
+        />
+        <Container>
+          <Reveal variant="up" className="text-center">
+            <Eyebrow no="05" en="FAQ" />
+            <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5]">
+              よくある<span className="text-brand-500">質問</span>
+            </h2>
+          </Reveal>
+          <Reveal variant="up" className="mt-10 md:mt-14">
+            <TalentFaq />
           </Reveal>
         </Container>
       </section>
