@@ -383,7 +383,7 @@ export default function SecurityTalentPage({
               </span>
               <span className="block overflow-hidden">
                 <span className="mt-1 block animate-line-up [animation-delay:0.35s]">
-                  <span className="block animate-gradient-pan bg-[linear-gradient(100deg,#FFFFFF_0%,#FFD3DE_20%,#F28BA6_45%,#D2486F_65%,#FFD3DE_85%,#FFFFFF_100%)] bg-[length:220%_auto] bg-clip-text pb-1 text-[clamp(2.2rem,8.4vw,4rem)] lg:whitespace-nowrap font-black leading-[1.2] tracking-[0.01em] text-transparent [filter:drop-shadow(0_0_30px_rgba(242,139,166,0.35))]">
+                  <span className="block animate-gradient-pan bg-[linear-gradient(100deg,#FFFFFF_0%,#FFD3DE_20%,#F28BA6_45%,#D2486F_65%,#FFD3DE_85%,#FFFFFF_100%)] bg-[length:220%_auto] bg-clip-text pb-1 text-[clamp(2.2rem,8.4vw,4rem)] lg:whitespace-nowrap font-black leading-[1.2] tracking-[0.01em] text-transparent">
                     案件紹介
                     <br className="sm:hidden" />
                     エージェント
