@@ -169,7 +169,7 @@ export function TalentFlowDiagram() {
   return (
     <figure
       aria-label="案件が集まる仕組みの図"
-      className="relative mx-auto max-w-4xl rounded-[2rem] bg-white p-5 shadow-[0_30px_70px_-40px_rgba(122,30,53,0.45)] ring-1 ring-brand-100 sm:p-8 md:p-10"
+      className="relative rounded-[2.05rem] bg-white p-5 shadow-[0_30px_70px_-40px_rgba(122,30,53,0.45)] sm:p-8 md:p-10"
     >
       {/* 上段: 案件の出どころ */}
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
