@@ -8,6 +8,7 @@ import { TalentFlowDiagram } from "@/components/services/TalentFlowDiagram";
 import { TalentCommunity } from "@/components/services/TalentCommunity";
 import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Parallax, Spotlight, Tilt } from "@/components/services/TalentMotion";
 import {
   VisualCreate,
   VisualDefense,
@@ -124,7 +125,10 @@ function Eyebrow({
         className={`${MONO} flex items-center gap-3 text-[11px] font-medium tracking-[0.22em] ${dark ? "text-[#F28BA6]" : "text-brand-400"}`}
       >
         <span>[{no}]</span>
-        <span aria-hidden="true" className="h-px w-8 bg-current opacity-50" />
+        <span
+          aria-hidden="true"
+          className="h-px w-8 origin-left scale-x-0 bg-current opacity-50 transition-transform delay-300 duration-700 group-data-[visible=true]/reveal:scale-x-100"
+        />
         <span>{en}</span>
       </p>
       {ja ? (
@@ -137,8 +141,8 @@ function Eyebrow({
 /** 暗い背景: オーロラ状の光 + グリッド線 + 奥行きのある床のグリッド */
 function DarkBackdrop({ floor = false }: { floor?: boolean }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#0E0407]">
-      <div className="absolute -left-40 -top-40 h-[36rem] w-[36rem] animate-blob rounded-full bg-[#7A1E35] opacity-70 blur-[120px]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#1A0710]">
+      <div className="absolute -left-40 -top-40 h-[36rem] w-[36rem] animate-blob rounded-full bg-[#8E2441] opacity-75 blur-[120px]" />
       <div className="absolute -right-32 top-10 h-[30rem] w-[30rem] animate-blob rounded-full bg-[#C2416A] opacity-35 blur-[120px] [animation-delay:-7s]" />
       <div className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] animate-blob rounded-full bg-[#A83B57] opacity-40 blur-[120px] [animation-delay:-13s]" />
       {/* 方眼のライン */}
@@ -166,9 +170,20 @@ function DarkBackdrop({ floor = false }: { floor?: boolean }) {
 }
 
 /** 暗い背景の上のガラス風タグ */
-function Tag({ icon, children }: { icon: IconName; children: React.ReactNode }) {
+function Tag({
+  icon,
+  children,
+  delay = 0,
+}: {
+  icon: IconName;
+  children: React.ReactNode;
+  delay?: number;
+}) {
   return (
-    <li className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[13px] font-bold text-white/85 backdrop-blur-md">
+    <li
+      style={{ animationDelay: `${delay}ms` }}
+      className="inline-flex animate-pop-in items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[13px] font-bold text-white/85 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#F28BA6]/50 hover:bg-white/10"
+    >
       <span className="grid h-6 w-6 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
         <Icon name={icon} className="h-3.5 w-3.5" />
       </span>
@@ -188,15 +203,17 @@ function FloatBadge({
   className?: string;
 }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`absolute z-10 hidden animate-float-y items-center gap-2 rounded-2xl border border-white/15 bg-[#1A0A10]/70 px-3.5 py-2.5 text-[13px] font-bold text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl xl:flex ${className ?? ""}`}
-    >
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
-        <Icon name={icon} className="h-4 w-4" />
-      </span>
-      {children}
-    </div>
+    <Parallax depth={22} className={`absolute z-10 hidden xl:block ${className ?? ""}`}>
+      <div
+        aria-hidden="true"
+        className="flex animate-float-y items-center gap-2 rounded-2xl border border-white/15 bg-[#2A0C18]/75 px-3.5 py-2.5 text-[13px] font-bold text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+      >
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
+          <Icon name={icon} className="h-4 w-4" />
+        </span>
+        {children}
+      </div>
+    </Parallax>
   );
 }
 
@@ -216,24 +233,34 @@ function AreaTicker() {
     "監査対応",
     "取引先チェックシート",
   ];
-  const row = (
-    <ul className="flex shrink-0 items-center gap-8 pr-8">
-      {items.map((t) => (
-        <li key={t} className="flex items-center gap-8 whitespace-nowrap text-sm font-bold text-white/55">
+  const row = (list: string[]) => (
+    <ul className="flex shrink-0 items-center gap-3 pr-3">
+      {list.map((t) => (
+        <li
+          key={t}
+          className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-[13px] font-bold text-white/65"
+        >
+          <span className="mr-1.5 text-[#F28BA6]">#</span>
           {t}
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#F28BA6]" />
         </li>
       ))}
     </ul>
   );
+  const half = Math.ceil(items.length / 2);
+  const first = items.slice(0, half);
+  const second = [...items.slice(half), ...items.slice(0, 2)];
   return (
     <div
       aria-hidden="true"
-      className="relative flex overflow-hidden border-y border-white/10 bg-white/[0.03] py-4 backdrop-blur [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]"
+      className="relative space-y-2.5 py-6 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
     >
       <div className="flex w-max animate-marquee-slow">
-        {row}
-        {row}
+        {row([...first, ...first])}
+        {row([...first, ...first])}
+      </div>
+      <div className="flex w-max animate-marquee-reverse">
+        {row([...second, ...second])}
+        {row([...second, ...second])}
       </div>
     </div>
   );
@@ -296,8 +323,9 @@ export default function SecurityTalentPage({
           </nav>
           <a
             href={`#${FORM_ID}`}
-            className="group ml-auto inline-flex h-10 items-center gap-1.5 rounded-full bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(224,87,125,0.7)] transition hover:shadow-[0_0_32px_-2px_rgba(224,87,125,0.9)]"
+            className="group relative ml-auto inline-flex h-10 items-center gap-1.5 overflow-hidden rounded-full bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(224,87,125,0.7)] transition hover:scale-[1.03] hover:shadow-[0_0_32px_-2px_rgba(224,87,125,0.9)]"
           >
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-white/25" />
             無料で登録する
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
               →
@@ -307,13 +335,17 @@ export default function SecurityTalentPage({
       </header>
 
       {/* ========== 1. ファーストビュー ========== */}
-      <section id="top" className="relative isolate overflow-hidden text-white">
+      <section
+        id="top"
+        className="relative isolate overflow-hidden rounded-b-[2.5rem] text-white md:rounded-b-[4rem]"
+      >
         <DarkBackdrop floor />
+        <Spotlight />
         <Container className="grid items-center gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-14 xl:gap-20">
           {/* ---- コピー ---- */}
           <div className="min-w-0 text-center lg:text-left">
             <p
-              className={`${MONO} inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] tracking-[0.2em] text-white/75 backdrop-blur`}
+              className={`${MONO} inline-flex animate-pop-in items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] tracking-[0.2em] text-white/75 backdrop-blur`}
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F28BA6] opacity-75" />
@@ -323,17 +355,44 @@ export default function SecurityTalentPage({
             </p>
 
             <h1 className="mt-7 [word-break:auto-phrase]">
-              <span className="block text-[clamp(1.25rem,4.6vw,1.9rem)] font-bold leading-[1.5] tracking-[0.04em] text-white/90">
-                セキュリティ人材に特化した
+              <span className="block overflow-hidden pb-2">
+                <span className="block animate-line-up text-[clamp(1.25rem,4.6vw,1.9rem)] font-bold leading-[1.5] tracking-[0.04em] text-white/90 [animation-delay:0.15s]">
+                  <span className="relative inline-block">
+                    セキュリティ人材
+                    {/* 手書き風の下線 */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 200 14"
+                      preserveAspectRatio="none"
+                      className="absolute -bottom-2 left-0 h-3 w-full overflow-visible text-[#F28BA6]"
+                    >
+                      <path
+                        d="M2 9 C 40 3, 70 12, 105 7 S 170 3, 198 8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        pathLength={1}
+                        strokeDasharray="1"
+                        className="animate-draw [animation-delay:1.1s]"
+                      />
+                    </svg>
+                  </span>
+                  に特化した
+                </span>
               </span>
-              <span className="mt-1 block bg-[linear-gradient(100deg,#FFFFFF_0%,#FFD3DE_30%,#F28BA6_60%,#D2486F_100%)] bg-clip-text pb-1 text-[clamp(2.2rem,8.4vw,4.2rem)] font-black leading-[1.2] tracking-[0.01em] text-transparent [filter:drop-shadow(0_0_30px_rgba(242,139,166,0.35))]">
-                案件紹介
-                <br className="sm:hidden" />
-                エージェント
+              <span className="block overflow-hidden">
+                <span className="mt-1 block animate-line-up [animation-delay:0.35s]">
+                  <span className="block animate-gradient-pan bg-[linear-gradient(100deg,#FFFFFF_0%,#FFD3DE_20%,#F28BA6_45%,#D2486F_65%,#FFD3DE_85%,#FFFFFF_100%)] bg-[length:220%_auto] bg-clip-text pb-1 text-[clamp(2.2rem,8.4vw,4rem)] lg:whitespace-nowrap font-black leading-[1.2] tracking-[0.01em] text-transparent [filter:drop-shadow(0_0_30px_rgba(242,139,166,0.35))]">
+                    案件紹介
+                    <br className="sm:hidden" />
+                    エージェント
+                  </span>
+                </span>
               </span>
             </h1>
 
-            <p className="mx-auto mt-7 max-w-xl text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-white/70 lg:mx-0">
+            <p className="mx-auto mt-7 max-w-xl animate-fade-up text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-white/70 [animation-delay:0.6s] lg:mx-0">
               <span className="font-bold text-white">エンジニアからコンサルタントまで。</span>
               <br />
               1時間のスポット相談から、
@@ -348,15 +407,24 @@ export default function SecurityTalentPage({
             </p>
 
             <ul className="mt-9 flex flex-wrap justify-center gap-2 lg:justify-start">
-              <Tag icon="code">エンジニア</Tag>
-              <Tag icon="briefcase">コンサルタント</Tag>
-              <Tag icon="clock">1時間のスポット相談</Tag>
-              <Tag icon="yen">長期の高単価案件</Tag>
+              <Tag icon="code" delay={850}>エンジニア</Tag>
+              <Tag icon="briefcase" delay={950}>コンサルタント</Tag>
+              <Tag icon="clock" delay={1050}>1時間のスポット相談</Tag>
+              <Tag icon="yen" delay={1150}>長期の高単価案件</Tag>
             </ul>
           </div>
 
           {/* ---- 登録フォーム ---- */}
-          <div className="relative mx-auto w-full max-w-[25rem]">
+          <div className="relative mx-auto w-full max-w-[25rem] animate-fade-up [animation-delay:0.45s]">
+            {/* 「登録無料」のステッカー */}
+            <div
+              aria-hidden="true"
+              className="absolute -right-3 -top-6 z-20 grid h-[4.5rem] w-[4.5rem] animate-sticker place-items-center rounded-full bg-[conic-gradient(from_90deg,#F28BA6,#E0577D,#A83B57,#F28BA6)] text-center text-[12px] font-black leading-tight text-white shadow-[0_12px_28px_-10px_rgba(224,87,125,0.9)] ring-4 ring-white md:-right-6"
+            >
+              登録
+              <br />
+              無料
+            </div>
             <FloatBadge icon="handshake" className="-left-44 top-24">
               単価交渉もおまかせ
             </FloatBadge>
@@ -447,7 +515,11 @@ export default function SecurityTalentPage({
       </section>
 
       {/* ========== 3. セキュプロの強み ========== */}
-      <section id="strength" className="relative isolate scroll-mt-20 overflow-hidden py-20 text-white md:py-28">
+      <section
+        id="strength"
+        className="relative isolate mx-2 scroll-mt-20 overflow-hidden rounded-[2.5rem] py-20 text-white md:mx-4 md:rounded-[4rem] md:py-28"
+      >
+        <Spotlight />
         <DarkBackdrop />
         <Container>
           <Reveal variant="up" className="text-center">
@@ -506,7 +578,10 @@ export default function SecurityTalentPage({
                       >
                         {item.no}
                       </span>
-                      <span aria-hidden="true" className="h-px max-w-[6rem] flex-1 bg-gradient-to-r from-[#F28BA6] to-transparent" />
+                      <span
+                        aria-hidden="true"
+                        className="h-px max-w-[6rem] flex-1 origin-left scale-x-0 bg-gradient-to-r from-[#F28BA6] to-transparent transition-transform delay-500 duration-1000 group-data-[visible=true]/reveal:scale-x-100"
+                      />
                       <span className={`${MONO} text-[11px] tracking-[0.2em] text-white/50`}>POINT</span>
                     </p>
                     <h3 className="mt-5 text-[clamp(1.3rem,2.6vw,1.75rem)] font-black leading-[1.55] [word-break:auto-phrase]">
@@ -514,7 +589,7 @@ export default function SecurityTalentPage({
                     </h3>
                     <p className="mt-4 text-[15px] leading-[2] text-white/70 md:text-base">{item.text}</p>
                   </div>
-                  <div className={i % 2 === 1 ? "md:order-1" : undefined}>{item.visual}</div>
+                  <Tilt className={i % 2 === 1 ? "md:order-1" : undefined}>{item.visual}</Tilt>
                 </Reveal>
               </li>
             ))}

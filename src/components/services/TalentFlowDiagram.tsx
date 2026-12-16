@@ -1,4 +1,5 @@
 import { SecuproMark } from "./SecuproMark";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
 /*
@@ -99,6 +100,17 @@ function VArrow({
         strokeDasharray={dashed ? "5 5" : "6 6"}
         className={dashed ? "animate-dash-flow [animation-direction:reverse]" : "animate-dash-flow"}
       />
+      {/* 矢印に沿って流れる光の粒 */}
+      <circle cx="8" r="3.2" fill="currentColor">
+        <animate
+          attributeName="cy"
+          from={dir === "down" ? 2 : 60}
+          to={dir === "down" ? 48 : 14}
+          dur="1.8s"
+          repeatCount="indefinite"
+        />
+        <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" repeatCount="indefinite" />
+      </circle>
       {dir === "down" ? (
         <path d="M2 48l6 12 6-12z" fill="currentColor" />
       ) : (
@@ -173,12 +185,21 @@ export function TalentFlowDiagram() {
     >
       {/* 上段: 案件の出どころ */}
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
-        <SourceBox title="事業会社・コンサル会社" caption="直接の案件" tone="deep" />
-        <SourceBox title="提携パートナー" caption="提携パートナーの案件" dashed tone="soft" />
+        <Reveal variant="up">
+          <SourceBox title="事業会社・コンサル会社" caption="直接の案件" tone="deep" />
+        </Reveal>
+        <Reveal variant="up" delay={150}>
+          <SourceBox title="提携パートナー" caption="提携パートナーの案件" dashed tone="soft" />
+        </Reveal>
       </div>
 
       {/* 中段: セキュプロ(専任の担当者) */}
-      <div className="overflow-hidden rounded-2xl ring-1 ring-brand-200 sm:flex">
+      <Reveal variant="scale" delay={300}>
+      <div className="group relative overflow-hidden rounded-2xl ring-1 ring-brand-200 sm:flex">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 animate-sheen bg-white/20"
+        />
         <div className="flex items-center justify-center gap-2.5 bg-[linear-gradient(135deg,#A83B57,#7A1E35)] px-6 py-4 text-white sm:w-[38%] sm:py-6">
           <SecuproMark ring className="h-10 w-10 sm:h-12 sm:w-12" />
           <span className="text-xl font-black tracking-wide sm:text-2xl">セキュプロ</span>
@@ -190,9 +211,10 @@ export function TalentFlowDiagram() {
           <span className="text-lg font-black text-ink sm:text-xl">専任の担当者</span>
         </div>
       </div>
+      </Reveal>
 
       {/* 担当者 ⇄ あなた */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-4 sm:gap-6 sm:py-5">
+      <Reveal variant="up" delay={450} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-4 sm:gap-6 sm:py-5">
         <div className="justify-self-end">
           <p className="mb-1.5 text-right text-[10px] font-bold tracking-wider text-brand-400 sm:text-[11px]">
             担当者から
@@ -227,9 +249,10 @@ export function TalentFlowDiagram() {
             ))}
           </ul>
         </div>
-      </div>
+      </Reveal>
 
       {/* 下段: あなた */}
+      <Reveal variant="scale" delay={600}>
       <div className="flex flex-col items-center">
         <span className="relative grid h-20 w-20 place-items-center rounded-full bg-[linear-gradient(135deg,#FBEAEE,#F3CDD6)] text-brand-500 ring-4 ring-white shadow-[0_12px_28px_-14px_rgba(122,30,53,0.6)]">
           <span className="absolute inset-0 animate-pulse-ring rounded-full ring-2 ring-brand-200" aria-hidden="true" />
@@ -237,6 +260,7 @@ export function TalentFlowDiagram() {
         </span>
         <span className="mt-2 text-lg font-black text-ink">あなた</span>
       </div>
+      </Reveal>
 
       <figcaption className="sr-only">
         事業会社・コンサル会社から直接いただく案件と、提携パートナーの案件が、セキュプロの専任の担当者に集まります。担当者からあなたへは、案件のご案内、条件・単価の交渉、契約を行います。あなたから担当者へは、案件の相談や次の案件の相談ができます。

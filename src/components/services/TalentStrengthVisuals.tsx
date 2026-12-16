@@ -82,7 +82,7 @@ export function VisualCreate() {
         </div>
 
         {/* セキュプロが提案 */}
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex translate-y-2 items-center justify-center gap-2 opacity-0 transition duration-700 [transition-delay:500ms] group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
           <SecuproMark className="h-10 w-10 shadow-[0_8px_20px_-10px_rgba(122,30,53,0.6)]" />
           <span className="rounded-full bg-[linear-gradient(135deg,#E0577D,#7A1E35)] px-3 py-1 text-[11px] font-bold text-white shadow-[0_0_18px_-4px_rgba(224,87,125,0.8)]">
             企業へ提案
@@ -94,7 +94,7 @@ export function VisualCreate() {
         </div>
 
         {/* 企業に新しい案件 */}
-        <div className="relative rounded-2xl bg-white p-4 shadow-[0_12px_30px_-18px_rgba(122,30,53,0.5)]">
+        <div className="relative translate-y-4 scale-95 rounded-2xl bg-white p-4 opacity-0 shadow-[0_12px_30px_-18px_rgba(122,30,53,0.5)] transition duration-700 [transition-delay:850ms] group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:scale-100 group-data-[visible=true]/reveal:opacity-100">
           <span className="absolute -right-2 -top-2 animate-float-y rounded-full bg-[linear-gradient(135deg,#A83B57,#7A1E35)] px-2.5 py-1 text-[10px] font-black text-white shadow">
             NEW
           </span>
@@ -143,8 +143,9 @@ export function VisualDefense() {
         {cases.map((c, i) => (
           <li
             key={c.t}
+            style={{ transitionDelay: `${300 + i * 180}ms` }}
             className={cn(
-              "flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_10px_26px_-18px_rgba(122,30,53,0.55)] sm:p-4",
+              "flex translate-x-8 items-center gap-3 rounded-2xl bg-white p-3 opacity-0 shadow-[0_10px_26px_-18px_rgba(122,30,53,0.55)] transition duration-700 hover:shadow-[0_16px_30px_-14px_rgba(224,87,125,0.6)] sm:p-4 group-data-[visible=true]/reveal:translate-x-0 group-data-[visible=true]/reveal:opacity-100",
               i === 1 && "sm:ml-6",
               i === 2 && "sm:ml-12",
             )}
@@ -207,18 +208,24 @@ export function VisualSideJob() {
               </span>
               <div className="flex h-36 w-full flex-col gap-1 rounded-lg bg-[#FAF6F7] p-1">
                 {i < 5 ? (
-                  <span className="grid flex-[3] place-items-center rounded-md bg-[#ECE6E8] text-[9px] font-bold text-ink/45 [writing-mode:vertical-rl]">
+                  <span
+                    style={{ transitionDelay: `${300 + i * 90}ms` }}
+                    className="grid flex-[3] origin-bottom scale-y-0 place-items-center rounded-md bg-[#ECE6E8] text-[9px] font-bold text-ink/45 transition-transform duration-700 [writing-mode:vertical-rl] group-data-[visible=true]/reveal:scale-y-100"
+                  >
                     本業
                   </span>
                 ) : (
                   <span className="flex-[3]" />
                 )}
                 {i === 1 || i === 3 ? (
-                  <span className="grid flex-1 place-items-center rounded-md bg-brand-400 text-[9px] font-bold text-white">
+                  <span
+                    style={{ transitionDelay: `${900 + i * 120}ms` }}
+                    className="grid flex-1 scale-0 place-items-center rounded-md bg-brand-400 text-[9px] font-bold text-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[visible=true]/reveal:scale-100"
+                  >
                     1h
                   </span>
                 ) : i === 5 ? (
-                  <span className="grid flex-[2] place-items-center rounded-md bg-[linear-gradient(180deg,#A83B57,#7A1E35)] text-[9px] font-bold text-white [writing-mode:vertical-rl]">
+                  <span className="grid flex-[2] scale-0 place-items-center rounded-md bg-[linear-gradient(180deg,#A83B57,#7A1E35)] text-[9px] font-bold text-white transition-transform delay-[1400ms] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] [writing-mode:vertical-rl] group-data-[visible=true]/reveal:scale-100">
                     案件
                   </span>
                 ) : (

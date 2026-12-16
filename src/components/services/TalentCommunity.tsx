@@ -150,7 +150,7 @@ export function TalentCommunity({ joinHref }: { joinHref: string }) {
               {activities.map((a) => (
                 <li
                   key={a.label}
-                  className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-4 text-[#F7A9BD] backdrop-blur transition hover:border-[#F28BA6]/50 hover:bg-white/[0.08] sm:flex-row sm:justify-center sm:px-3"
+                  className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-4 text-[#F7A9BD] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#F28BA6]/50 hover:bg-white/[0.08] sm:flex-row sm:justify-center sm:px-3"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F28BA6]/15">
                     <ActivityGlyph name={a.icon} />
@@ -163,8 +163,9 @@ export function TalentCommunity({ joinHref }: { joinHref: string }) {
 
           <a
             href={joinHref}
-            className="group mt-9 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 py-4 text-[15px] font-black text-white shadow-[0_0_34px_-6px_rgba(224,87,125,0.85)] ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:shadow-[0_0_44px_-4px_rgba(224,87,125,1)] sm:px-8 sm:text-base sm:w-auto"
+            className="group relative mt-9 inline-flex overflow-hidden w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 py-4 text-[15px] font-black text-white shadow-[0_0_34px_-6px_rgba(224,87,125,0.85)] ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:shadow-[0_0_44px_-4px_rgba(224,87,125,1)] sm:px-8 sm:text-base sm:w-auto"
           >
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-sheen bg-white/25" />
             コミュニティに参加する（無料）
             <span
               aria-hidden="true"
