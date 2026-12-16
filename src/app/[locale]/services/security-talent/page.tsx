@@ -4,6 +4,11 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SecuproMark } from "@/components/services/SecuproMark";
 import { TalentFlowDiagram } from "@/components/services/TalentFlowDiagram";
+import {
+  VisualCreate,
+  VisualDefense,
+  VisualSideJob,
+} from "@/components/services/TalentStrengthVisuals";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
 import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/path";
@@ -168,6 +173,7 @@ export default function SecurityTalentPage({
               {[
                 { href: "#top", label: "トップ" },
                 { href: "#structure", label: "案件が集まる仕組み" },
+                { href: "#strength", label: "セキュプロの強み" },
               ].map((n) => (
                 <li key={n.href}>
                   <a
@@ -342,6 +348,99 @@ export default function SecurityTalentPage({
               </Reveal>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* ========== 3. セキュプロの強み ========== */}
+      <section
+        id="strength"
+        className="relative isolate scroll-mt-20 overflow-hidden bg-white py-20 md:py-28"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-4 top-6 -z-10 select-none text-[clamp(4rem,12vw,9rem)] font-black leading-none tracking-tight text-brand-50"
+        >
+          Strength
+        </span>
+        <Container>
+          <Reveal variant="up" className="text-center">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-brand-400">
+              <span className="h-px w-6 bg-brand-300" aria-hidden="true" />
+              STRENGTH
+              <span className="h-px w-6 bg-brand-300" aria-hidden="true" />
+            </p>
+            <h2 className="mt-4 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5]">
+              <span className="text-brand-500">セキュプロ</span>の強み
+            </h2>
+          </Reveal>
+
+          <ol className="mx-auto mt-12 max-w-5xl space-y-16 md:mt-16 md:space-y-24">
+            {[
+              {
+                no: "01",
+                title: (
+                  <>
+                    あなたの経歴から、
+                    <br />
+                    <span className="text-brand-500">案件をつくりにいく</span>
+                  </>
+                ),
+                text: "届いた案件を待つだけではありません。あなたの経歴やスキルをもとに、当社から企業へ提案して案件を生み出します。1人1人の強みに向き合い、活躍できる場をつくります。",
+                visual: <VisualCreate />,
+              },
+              {
+                no: "02",
+                title: (
+                  <>
+                    セキュリティ専門だから、
+                    <br />
+                    <span className="text-brand-500">ほかでは出会えない案件</span>がある
+                  </>
+                ),
+                text: "規程づくり、監査、取引先チェックシート対応など、一般的なIT案件サイトでは少ない「守りの実務」の案件も扱っています。",
+                visual: <VisualDefense />,
+              },
+              {
+                no: "03",
+                title: (
+                  <>
+                    <span className="text-brand-500">本業があっても</span>
+                    <br />
+                    受けられる
+                  </>
+                ),
+                text: "1時間のスポット相談、月20時間から受けられる案件もあります。会社員の副業でも始められます。",
+                visual: <VisualSideJob />,
+              },
+            ].map((item, i) => (
+              <li key={item.no}>
+                <Reveal
+                  variant="up"
+                  className="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16"
+                >
+                  <div className={i % 2 === 1 ? "md:order-2" : undefined}>
+                    <p className="flex items-center gap-3">
+                      <span className="bg-[linear-gradient(135deg,#E4A0B0,#7A1E35)] bg-clip-text text-5xl font-black leading-none text-transparent md:text-6xl">
+                        {item.no}
+                      </span>
+                      <span className="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold tracking-[0.15em] text-brand-500">
+                        POINT
+                      </span>
+                    </p>
+                    <h3 className="mt-5 text-[clamp(1.3rem,2.6vw,1.75rem)] font-black leading-[1.55] [word-break:auto-phrase]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-4 text-[15px] leading-[2] text-ink/75 md:text-base">
+                      {item.text}
+                    </p>
+                  </div>
+                  <div className={i % 2 === 1 ? "md:order-1" : undefined}>
+                    {item.visual}
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
     </div>
