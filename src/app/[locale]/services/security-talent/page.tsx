@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { Logo } from "@/components/layout/Logo";
+import { Reveal } from "@/components/ui/Reveal";
+import { SecuproMark } from "@/components/services/SecuproMark";
+import { TalentFlowDiagram } from "@/components/services/TalentFlowDiagram";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
 import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionary";
 
 const PATH = "/services/security-talent";
 const FORM_ID = "register";
@@ -19,9 +20,9 @@ export function generateMetadata({
   if (!isLocale(params.locale)) return {};
   return {
     ...pageMetadata({
-      title: "セキュリティ人材に特化した案件紹介エージェント｜セールスボンド",
+      title: "セキュリティ人材に特化した案件紹介エージェント｜セキュプロ",
       description:
-        "セキュリティ人材に特化した案件紹介エージェント。エンジニアからコンサルタントまで、1時間のスポット相談から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
+        "セキュプロは、セキュリティ人材に特化した案件紹介エージェントです。エンジニアからコンサルタントまで、1時間のスポット相談から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
       path: PATH,
       locale: params.locale,
     }),
@@ -145,19 +146,40 @@ export default function SecurityTalentPage({
 }) {
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
-  const dict = getDictionary(locale);
 
   return (
     <div className="bg-white font-sans text-ink">
       {/* ========== LPヘッダー ========== */}
       <header className="sticky top-0 z-40 border-b border-brand-100/60 bg-white/85 backdrop-blur-md">
         <Container className="flex h-14 items-center gap-3 md:h-16">
-          <Logo locale={locale} dict={dict} size="h-9 md:h-10" />
-          <span className="hidden text-[13px] font-bold leading-tight text-ink/70 sm:block">
-            セキュリティ人材の
-            <br />
-            案件紹介エージェント
-          </span>
+          <a href="#top" className="flex shrink-0 items-center gap-2.5">
+            <SecuproMark className="h-9 w-9 md:h-10 md:w-10" />
+            <span className="leading-tight">
+              <span className="block whitespace-nowrap text-base font-black text-ink md:text-lg">
+                セキュプロ
+              </span>
+              <span className="hidden text-[10px] font-bold text-ink/55 sm:block">
+                セキュリティ人材の案件紹介エージェント
+              </span>
+            </span>
+          </a>
+          <nav aria-label="ページ内目次" className="ml-6 hidden md:block">
+            <ul className="flex items-center gap-1">
+              {[
+                { href: "#top", label: "トップ" },
+                { href: "#structure", label: "案件が集まる仕組み" },
+              ].map((n) => (
+                <li key={n.href}>
+                  <a
+                    href={n.href}
+                    className="rounded-full px-3.5 py-2 text-sm font-bold text-ink/70 transition hover:bg-brand-50 hover:text-brand-500"
+                  >
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <a
             href={`#${FORM_ID}`}
             className="group ml-auto inline-flex h-10 items-center gap-1.5 rounded-full bg-brand-500 px-5 text-sm font-bold text-white shadow-[0_10px_24px_-12px_rgba(122,30,53,0.8)] transition hover:bg-brand-600"
@@ -258,6 +280,67 @@ export default function SecurityTalentPage({
                 <TalentRegisterForm privacyHref={localePath("/privacy", locale)} />
               </div>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ========== 2. 案件が集まる仕組み ========== */}
+      <section
+        id="structure"
+        className="relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#FBF4F6_100%)] py-20 md:py-28"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-4 top-6 -z-10 select-none text-[clamp(4rem,12vw,9rem)] font-black leading-none tracking-tight text-brand-50"
+        >
+          Structure
+        </span>
+        <Container>
+          <Reveal variant="up" className="text-center">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-brand-400">
+              <span className="h-px w-6 bg-brand-300" aria-hidden="true" />
+              案件が集まる仕組み
+              <span className="h-px w-6 bg-brand-300" aria-hidden="true" />
+            </p>
+            <h2 className="mt-4 text-[clamp(1.45rem,3.4vw,2.35rem)] font-black leading-[1.55] [word-break:auto-phrase]">
+              あなたの<span className="text-brand-500">スキル</span>と
+              <span className="text-brand-500">働き方</span>に合う
+              <br />
+              セキュリティ案件をご紹介
+            </h2>
+          </Reveal>
+
+          <Reveal variant="up" className="mt-10 md:mt-14">
+            <TalentFlowDiagram />
+          </Reveal>
+
+          <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+            {[
+              {
+                no: "01",
+                title: "直接の案件も、パートナーの案件も",
+                text: "企業から直接いただく案件に加えて、提携パートナーの案件もまとめて扱っています。",
+              },
+              {
+                no: "02",
+                title: "面倒なやり取りは、すべて当社が窓口",
+                text: "案件探し、条件・単価の交渉、契約、請求のやり取りは、すべて当社が窓口になります。あなたは仕事に集中できます。",
+              },
+            ].map((c) => (
+              <Reveal
+                key={c.no}
+                variant="up"
+                className="relative rounded-3xl bg-white p-6 ring-1 ring-brand-100 md:p-7"
+              >
+                <span className="absolute right-6 top-5 text-3xl font-black text-brand-100" aria-hidden="true">
+                  {c.no}
+                </span>
+                <h3 className="pr-12 text-[17px] font-black leading-snug text-ink [word-break:auto-phrase]">
+                  {c.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.9] text-ink/75">{c.text}</p>
+              </Reveal>
+            ))}
           </div>
         </Container>
       </section>
