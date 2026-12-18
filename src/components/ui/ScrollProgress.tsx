@@ -1,10 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 /** 画面最上部に表示する、スクロール量に応じて伸びるプログレスバー */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
+  /* セキュリティ人材LPはグラデーションを使わず単色にする */
+  const solid = /\/services\/security-talent\/?$/.test(usePathname() ?? "");
 
   useEffect(() => {
     let frame = 0;
@@ -33,7 +36,9 @@ export function ScrollProgress() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand-700 via-brand-400 to-brand-200"
+      className={`pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 ${
+        solid ? "bg-brand-500" : "bg-gradient-to-r from-brand-700 via-brand-400 to-brand-200"
+      }`}
     />
   );
 }
