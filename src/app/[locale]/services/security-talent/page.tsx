@@ -10,7 +10,6 @@ import { TalentReasons } from "@/components/services/TalentReasons";
 import { SoftBlobs, TalentSectionTitle } from "@/components/services/TalentSectionTitle";
 import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Spotlight } from "@/components/services/TalentMotion";
 import { TalentFloatingCta } from "@/components/services/TalentFloatingCta";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
 import { pageMetadata } from "@/lib/seo";
@@ -94,9 +93,8 @@ function Icon({ name, className }: { name: IconName; className?: string }) {
 /** 薄いローズの、シンプルな背景 */
 function LightBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#FBF4F6]">
-      <div className="absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[#F7DDE4] opacity-70 blur-[110px]" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(122,30,53,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.045)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black,transparent)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#F5F5F5]">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black,transparent)]" />
     </div>
   );
 }
@@ -112,7 +110,7 @@ export default function SecurityTalentPage({
   const locale = params.locale;
 
   return (
-    <div className={`bg-[#FAF7F8] font-sans text-ink`}>
+    <div className="bg-white font-sans text-ink">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -190,9 +188,8 @@ export default function SecurityTalentPage({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#FAF7F8,transparent_22%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#FFFFFF,transparent_22%)]"
         />
-        <Spotlight />
         <Container className="flex min-h-[calc(100svh-3.5rem)] items-center py-16 md:min-h-[44rem] md:py-24">
           {/* ---- コピー ---- */}
           <div className="w-full min-w-0 max-w-3xl text-center lg:text-left">
@@ -206,7 +203,7 @@ export default function SecurityTalentPage({
                       aria-hidden="true"
                       viewBox="0 0 200 14"
                       preserveAspectRatio="none"
-                      className="absolute -bottom-2 left-0 h-3 w-full overflow-visible text-[#F28BA6]"
+                      className="absolute -bottom-2 left-0 h-3 w-full overflow-visible text-brand-500"
                     >
                       <path
                         d="M2 9 C 40 3, 70 12, 105 7 S 170 3, 198 8"
@@ -275,7 +272,7 @@ export default function SecurityTalentPage({
       </section>
 
       {/* ========== 3. セキュプロが選ばれる理由 ========== */}
-      <section id="reason" className="relative isolate scroll-mt-20 overflow-hidden bg-[#F7F1F3] py-20 md:py-28">
+      <section id="reason" className="relative isolate scroll-mt-20 overflow-hidden bg-[#F5F5F5] py-20 md:py-28">
         <TalentReasons />
       </section>
 
@@ -283,7 +280,7 @@ export default function SecurityTalentPage({
       <section id="project" className="relative isolate scroll-mt-20 overflow-hidden py-20 md:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.045)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
         />
         <Container>
           <TalentSectionTitle ja="プロジェクト" lead="あなたのスキルを活かせる案件の一例です" />
@@ -299,7 +296,7 @@ export default function SecurityTalentPage({
       </section>
 
       {/* ========== 3.8 契約について ========== */}
-      <section id="contract" className="relative isolate scroll-mt-20 bg-[#F7F1F3] py-16 md:py-20">
+      <section id="contract" className="relative isolate scroll-mt-20 bg-[#F5F5F5] py-16 md:py-20">
         <Container>
           <TalentContract />
         </Container>
@@ -309,7 +306,7 @@ export default function SecurityTalentPage({
       <section id="faq" className="relative isolate scroll-mt-20 overflow-hidden pb-24 pt-8 md:pb-32 md:pt-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_top,black,transparent_80%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_top,black,transparent_80%)]"
         />
         <Container>
           <TalentSectionTitle ja="よくある質問" />
@@ -334,21 +331,16 @@ export default function SecurityTalentPage({
             {/* 「登録無料」のステッカー */}
             <div
               aria-hidden="true"
-              className="absolute -right-3 -top-6 z-20 grid h-[4.5rem] w-[4.5rem] animate-sticker place-items-center rounded-full bg-[conic-gradient(from_90deg,#F28BA6,#E0577D,#A83B57,#F28BA6)] text-center text-[12px] font-black leading-tight text-white shadow-[0_12px_28px_-10px_rgba(224,87,125,0.9)] ring-4 ring-white md:-right-6"
+              className="absolute -right-3 -top-6 z-20 grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full bg-brand-500 text-center text-[12px] font-black leading-tight text-white ring-4 ring-white md:-right-6"
             >
               登録
               <br />
               無料
             </div>
 
-            {/* 光るグラデーションの枠 */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-6 -z-10 bg-[radial-gradient(closest-side,rgba(224,87,125,0.22),transparent)] blur-2xl"
-            />
-            <div className="bg-[linear-gradient(150deg,#F28BA6,rgba(242,139,166,0.2)_45%,#A83B57)] p-px shadow-[0_40px_80px_-40px_rgba(122,30,53,0.45)]">
+            <div className="border border-ink/15 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.25)]">
               <div className="relative bg-white p-6 md:p-8">
-                <p className="text-[11px] font-bold tracking-[0.2em] text-brand-400">REGISTER</p>
+                <p className="text-[11px] font-bold tracking-[0.2em] text-brand-500">REGISTER</p>
                 <h3 className="mt-3 text-[1.35rem] font-black leading-snug text-ink">まずは無料で登録</h3>
                 <p className="mt-1 text-[13px] text-ink/60">メールアドレスだけで登録できます</p>
                 <div className="mt-6">

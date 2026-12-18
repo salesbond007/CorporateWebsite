@@ -62,7 +62,7 @@ export function TalentReasons() {
               {/* 白いパネル(画面の端まで) */}
               <Reveal
                 variant={panelLeft ? "left" : "right"}
-                className={`relative bg-white px-6 py-10 shadow-[0_30px_60px_-50px_rgba(122,30,53,0.45)] sm:px-10 md:py-14 lg:px-16 ${
+                className={`relative bg-white px-6 py-10 shadow-[0_30px_60px_-50px_rgba(0,0,0,0.3)] sm:px-10 md:py-14 lg:px-16 ${
                   panelLeft ? "lg:order-1 lg:pl-[max(4rem,calc((100vw-72rem)/2))]" : "lg:pr-[max(4rem,calc((100vw-72rem)/2))]"
                 }`}
               >
@@ -78,7 +78,7 @@ export function TalentReasons() {
                   </h3>
                   <span
                     aria-hidden="true"
-                    className={`${NUM_FONT} -mt-1 shrink-0 bg-[linear-gradient(120deg,#7A1E35,#D2486F)] bg-clip-text text-[2.6rem] leading-none text-transparent md:text-[3.25rem]`}
+                    className={`${NUM_FONT} -mt-1 shrink-0 text-[2.6rem] leading-none text-brand-500 md:text-[3.25rem]`}
                   >
                     {r.no}
                   </span>

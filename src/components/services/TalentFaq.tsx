@@ -37,11 +37,11 @@ export function TalentFaq() {
         <details
           key={item.q}
           open={i === 0}
-          className="group bg-white ring-1 ring-ink/[0.07] transition duration-300 hover:-translate-y-0.5 hover:ring-brand-200 open:shadow-[0_24px_50px_-30px_rgba(122,30,53,0.45)] open:ring-brand-200 [&_summary::-webkit-details-marker]:hidden"
+          className="group bg-white ring-1 ring-ink/[0.07] transition duration-300 hover:-translate-y-0.5 hover:ring-ink/20 open:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.25)] open:ring-ink/20 [&_summary::-webkit-details-marker]:hidden"
         >
           <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 md:px-7">
             <span
-              className={`grid h-9 w-9 shrink-0 place-items-center bg-[linear-gradient(135deg,#E0577D,#7A1E35)] text-sm font-bold text-white shadow-[0_0_18px_-6px_rgba(224,87,125,0.8)]`}
+              className={`grid h-9 w-9 shrink-0 place-items-center bg-brand-500 text-sm font-bold text-white`}
             >
               Q
             </span>
@@ -50,7 +50,7 @@ export function TalentFaq() {
             </span>
             <span
               aria-hidden="true"
-              className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500 transition-transform duration-300 group-open:rotate-45"
+              className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#F2F2F2] text-ink/70 transition-transform duration-300 group-open:rotate-45"
             >
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5">
                 <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -59,7 +59,7 @@ export function TalentFaq() {
           </summary>
           <div className="flex gap-4 px-5 pb-6 group-open:animate-fade-up md:px-7">
             <span
-              className={`grid h-9 w-9 shrink-0 place-items-center bg-brand-50 text-sm font-bold text-brand-500 ring-1 ring-brand-100`}
+              className={`grid h-9 w-9 shrink-0 place-items-center bg-[#F2F2F2] text-sm font-bold text-ink/70 ring-1 ring-ink/10`}
             >
               A
             </span>

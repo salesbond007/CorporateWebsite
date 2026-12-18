@@ -9,12 +9,12 @@ export type FlatScene = "calendar" | "magnifier" | "proposal" | "proxy";
 const SKIN = "#F5CDBF";
 const HAIR = "#2F1C22";
 const WINE = "#7A1E35";
-const ROSE = "#C2416A";
-const PINK = "#F3DCE3";
-const PALE = "#FBF1F4";
-const PANTS = "#363A55";
+const ROSE = "#7A1E35";
+const PINK = "#E6E6E6";
+const PALE = "#F2F2F2";
+const PANTS = "#3A3A3F";
 const SHOE = "#1F2033";
-const LINE = "#E6CBD4";
+const LINE = "#D9D9D9";
 
 type Pt = [number, number];
 const pts = (a: Pt[]) => a.map((p) => p.join(",")).join(" ");
@@ -26,7 +26,7 @@ function Person({
   y,
   flip = false,
   jacket = WINE,
-  tie = "#F2A9BC",
+  tie = "#D9D9D9",
   skirt = false,
   longHair = false,
   armL,
@@ -98,9 +98,9 @@ const STAND_R: Pt[] = [[8, -98], [9, -52], [10, -5]];
 function Plant({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x},${y})`}>
-      <path d="M0 -6 Q-22 -40 -10 -70 Q4 -44 0 -6z" fill="#D98FA6" />
-      <path d="M2 -6 Q20 -36 30 -52 Q30 -22 2 -6z" fill="#E7AFC0" />
-      <path d="M-2 -6 Q-26 -24 -34 -40 Q-10 -36 -2 -6z" fill="#C97590" />
+      <path d="M0 -6 Q-22 -40 -10 -70 Q4 -44 0 -6z" fill="#9A9A9A" />
+      <path d="M2 -6 Q20 -36 30 -52 Q30 -22 2 -6z" fill="#B5B5B5" />
+      <path d="M-2 -6 Q-26 -24 -34 -40 Q-10 -36 -2 -6z" fill="#7E7E7E" />
       <path d="M-14 -8 h30 l-4 30 h-22z" fill={WINE} />
     </g>
   );
@@ -155,7 +155,7 @@ function SceneCalendar() {
             const on = c === 1 || c === 3;
             return (
               <g key={`${r}-${c}`} transform={`translate(${8 + c * 23.5},${42 + r * 29})`}>
-                <rect width="20" height="22" fill={on ? ROSE : "#F6ECEF"}>
+                <rect width="20" height="22" fill={on ? ROSE : "#F0F0F0"}>
                   {on ? <animate attributeName="opacity" values="0.55;1;0.55" dur="3s" begin={`${r * 0.35}s`} repeatCount="indefinite" /> : null}
                 </rect>
                 {on ? <path d="M5 11 l4 4 l7 -8" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /> : null}
@@ -230,7 +230,7 @@ function SceneProposal() {
       {/* 企業のビル */}
       <g transform="translate(300,64)">
         <rect width="84" height="204" fill={PINK} />
-        <rect x="84" y="10" width="16" height="194" fill="#E5BFCB" />
+        <rect x="84" y="10" width="16" height="194" fill="#D2D2D2" />
         {Array.from({ length: 6 }).map((_, r) =>
           [0, 1, 2].map((c) => <rect key={`${r}-${c}`} x={12 + c * 22} y={16 + r * 30} width="14" height="18" fill="#FFFFFF" />),
         )}
@@ -324,7 +324,7 @@ function SceneProxy() {
         x={236}
         y={266}
         lift={30}
-        jacket="#4A4E6E"
+        jacket="#55555C"
         tie={ROSE}
         armR={[[19, -154], [40, -134], [64, -134]]}
         armL={[[-19, -154], [6, -132], [58, -138]]}
