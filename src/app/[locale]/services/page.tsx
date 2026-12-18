@@ -78,7 +78,7 @@ export default function ServicesPage({
             <span className="mx-2">/</span>
             <span className="text-ink/80">サービス一覧</span>
           </nav>
-          <SectionTitle en="Service" ja="サービス一覧" className="mt-12 md:mt-16" />
+          <SectionTitle en="Service" ja="サービス一覧" as="h1" className="mt-12 md:mt-16" />
         </Container>
       </section>
 
