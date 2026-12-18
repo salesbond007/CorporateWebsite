@@ -89,7 +89,6 @@ export type NavKey =
   | "blog"
   | "news"
   | "company"
-  | "recruit"
   | "contact";
 
 /**
@@ -150,75 +149,69 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ai-security",
         number: "01",
-        title: "情報セキュリティ対策事業",
+        title: "セキュリティ対策事業",
         subtitle: "Security",
         summary:
-          "情報漏えいやサイバー攻撃などのリスクに備え、情報セキュリティのプロ人材とホームページの対策で、企業の情報と信頼を守るソリューションです。",
+          "情報漏えいやサイバー攻撃などのリスクに備え、セキュリティのプロ人材、認証の取得、社員研修、製品選びまで、企業の守りを一つの窓口で支えます。",
         features: [],
         image: "/services/cards/ai-solutions.jpg",
         children: [
           {
             slug: "ciso",
-            number: "01-1",
+            number: "01",
             title: "セキュプロ",
             href: "/services/ciso",
-            subtitle: "情報セキュリティのプロ人材活用サービス",
+            subtitle: "Security Professionals",
             summary:
-              "専任者を雇わずに、情報セキュリティのプロ人材を活用できるサービスです。情報セキュリティの相談役ひとりから、専門家チームまで。課題やフェーズに合わせて、必要なプロが対応します。",
+              "専任者を雇わずに、セキュリティのプロ人材を活用できるサービスです。相談役ひとりから専門家チームまで、課題やフェーズに合わせて必要なプロが対応します。",
             features: [],
             image: "/services/cards/ai-solutions.jpg",
           },
           {
+            slug: "scs",
+            number: "02",
+            title: "SCS評価制度取得支援",
+            subtitle: "SCS Evaluation",
+            summary:
+              "取引先から求められるセキュリティ対策の水準を示す「SCS評価制度」の取得に向けて、現状の確認から規程・体制の整備、審査への対応までを支援します。",
+            features: [],
+          },
+          {
+            slug: "training",
+            number: "03",
+            title: "企業向けセキュリティ研修",
+            subtitle: "Security Training",
+            summary:
+              "社員一人ひとりが情報漏えいやサイバー攻撃のリスクを理解し、日々の業務で正しく判断できるよう、企業の実情に合わせた研修を行います。",
+            features: [],
+          },
+          {
+            slug: "selection",
+            number: "04",
+            title: "セキュリティサービスの選定/導入支援",
+            subtitle: "Selection & Implementation",
+            summary:
+              "数多くあるセキュリティ製品・サービスの中から、企業の課題と予算に合うものを選び、導入と社内への定着までを支援します。",
+            features: [],
+          },
+          {
             slug: "web-security",
-            number: "01-2",
+            number: "05",
             title: "ホームページの情報セキュリティ対策",
             href: "/services/web-security",
             subtitle: "Website Security",
             summary:
               "問い合わせフォームや採用応募など、個人情報の入口になるホームページを守ります。「診断」「保守」「移行」の3つから必要なものだけを選べます。",
             features: [],
-            image: "/services/cards/ai-solutions.jpg",
-          },
-        ],
-      },
-      {
-        slug: "new-business-development",
-        number: "02",
-        title: "経営顧問事業",
-        href: "/services/sales",
-        subtitle: "Growth Advisory",
-        summary:
-          "事業グロースを担う経営顧問・COOの紹介と、新規開拓のプロによるアポイント創出で、ベンチャー企業や新規事業の成長を「攻め」の両面から支援するソリューションです。",
-        features: [],
-        image: "/services/cards/talent.jpg",
-        children: [
-          {
-            slug: "advisory",
-            number: "02-1",
-            title: "顧問・COO紹介",
-            href: "/services/advisory",
-            subtitle: "Executive Advisor / COO",
-            summary:
-              "3年の成長を1年で。元上場企業役員や元メガバンクCOOなど各業界のプロが経営に伴走し、販路開拓・アライアンス開拓・つながりの紹介でベンチャー企業や新規事業の早期グロースを支援します。",
-            features: [],
-            image: "/services/cards/talent.jpg",
-          },
-          {
-            slug: "apokomi",
-            number: "02-2",
-            title: "アポコミ（新規開拓支援）",
-            href: "/services/apokomi",
-            subtitle: "Inside Sales",
-            summary:
-              "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
-            features: [],
-            image: "/services/cards/talent.jpg",
           },
         ],
       },
     ],
   },
 ];
+
+/** 個人(セキュリティ人材)向けの登録ページ。コーポレートサイトからは別タブで開く */
+export const talentLpPath = "/services/security-talent";
 
 /** カテゴリを問わず全サービスを横断的に扱いたい場合用のフラット配列(子サービスも含む) */
 export const services: Service[] = serviceCategories.flatMap((c) =>

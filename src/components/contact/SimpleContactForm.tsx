@@ -30,7 +30,7 @@ const inquiryTypeLabels: Record<InquiryType, string> = {
 };
 
 const serviceOptions = [
-  { id: "ai-security", label: "情報セキュリティ対策事業" },
+  { id: "ai-security", label: "セキュリティ対策事業" },
   { id: "new-business-development", label: "経営顧問事業" },
   { id: "web-security", label: "ホームページの情報セキュリティ対策" },
   { id: "other-service", label: "その他" },
@@ -39,7 +39,7 @@ const serviceOptions = [
 type ServiceId = (typeof serviceOptions)[number]["id"];
 
 const partnerOptions = [
-  { id: "security-partner", label: "情報セキュリティ対策事業のパートナー" },
+  { id: "security-partner", label: "セキュリティ対策事業のパートナー" },
   { id: "new-business-partner", label: "経営顧問事業のパートナー" },
 ] as const;
 

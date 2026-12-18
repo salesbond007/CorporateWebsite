@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { ExternalIcon } from "@/components/services/LpFooter";
 import { localePath } from "@/i18n/path";
-import { serviceCategories, site } from "@/lib/site";
+import { serviceCategories, site, talentLpPath } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -11,119 +12,67 @@ type Props = {
   dict: Dictionary;
 };
 
-type FooterLink = { label: string; href: string; child?: boolean };
+type FooterLink = { label: string; href: string };
 
+/**
+ * サイト共通のフッター。ワインレッドを地に、白の文字で
+ * CORPORATE / SERVICE の2列と、個人の方(セキュリティ人材)向けの入口を並べる。
+ */
 export function Footer({ locale, dict }: Props) {
   const year = new Date().getFullYear();
   const home = localePath("/", locale);
 
-  // 見出し付きのリンク列
-  const columns: { title: string; links: FooterLink[] }[] = [
-    {
-      title: "セールスボンドについて",
-      links: [
-        { label: dict.nav.about, href: `${home}#mission` },
-        { label: "会社概要", href: localePath("/company", locale) },
-      ],
-    },
-    {
-      title: "サービス",
-      links: [
-        { label: "サービス一覧", href: localePath("/services", locale) },
-        ...serviceCategories
-          .flatMap((c) => c.services)
-          .flatMap((s) => [
-            {
-              label: s.title,
-              href: s.href
-                ? localePath(s.href, locale)
-                : localePath("/services", locale),
-            },
-            ...(s.children ?? []).map((ch) => ({
-              label: ch.title,
-              href: ch.href
-                ? localePath(ch.href, locale)
-                : localePath("/services", locale),
-              child: true,
-            })),
-          ]),
-      ],
-    },
-    {
-      title: "採用・パートナー",
-      links: [
-        { label: dict.nav.recruit, href: localePath("/recruit", locale) },
-        { label: dict.nav.partner, href: localePath("/partner", locale) },
-      ],
-    },
-  ];
-
-  // 見出しだけで並べる単独リンク
-  const singles: FooterLink[] = [
+  const corporate: FooterLink[] = [
     { label: dict.nav.top, href: home },
+    { label: dict.nav.about, href: `${home}#about` },
+    { label: "サービス", href: localePath("/services", locale) },
+    { label: "会社概要", href: localePath("/company", locale) },
     { label: dict.nav.news, href: localePath("/news", locale) },
     { label: dict.nav.contact, href: localePath("/contact", locale) },
   ];
 
-  const legalLinks: FooterLink[] =
-    locale === "ja"
-      ? [
-          {
-            href: localePath("/privacy", locale),
-            label: "プライバシーポリシー",
-          },
-          { href: localePath("/terms", locale), label: "利用規約" },
-        ]
-      : [
-          { href: localePath("/privacy", locale), label: "Privacy Policy" },
-          { href: localePath("/terms", locale), label: "Terms of Service" },
-        ];
+  const service: FooterLink[] = serviceCategories
+    .flatMap((c) => c.services)
+    .flatMap((s) => s.children ?? [s])
+    .map((s) => ({
+      label: s.title,
+      href: s.href ? localePath(s.href, locale) : `${localePath("/services", locale)}#${s.slug}`,
+    }));
 
-  // 見出し行・各リンク行の高さを全列で揃え、横のラインを通す
-  const headRow = "flex h-8 items-center whitespace-nowrap";
-  const linkRow = "flex h-12 items-center";
+  const legal: FooterLink[] = [
+    { href: localePath("/privacy", locale), label: locale === "ja" ? "プライバシーポリシー" : "Privacy Policy" },
+    { href: localePath("/terms", locale), label: locale === "ja" ? "利用規約" : "Terms of Service" },
+  ];
+
+  const head = "text-[clamp(1.25rem,2vw,1.5rem)] font-black tracking-[0.06em] text-white";
+  const link =
+    "inline-flex items-center gap-2 text-[15px] tracking-[0.06em] text-white/80 transition-colors hover:text-white";
 
   return (
-    <footer className="mt-32 bg-black text-white">
-      <Container className="pb-10 pt-16 md:pt-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <footer className="mt-32 bg-brand-500 text-white">
+      <Container className="pb-10 pt-16 md:pt-24">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           {/* 会社情報 */}
-          <div className="lg:col-span-3">
-            <Link
-              href={home}
-              className="inline-flex items-center gap-3"
-              aria-label={dict.site.name}
-            >
-              <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-md bg-white">
-                <Image
-                  src="/logo-square.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="h-full w-full object-contain"
-                />
+          <div className="lg:col-span-4">
+            <Link href={home} className="inline-flex items-center gap-3" aria-label={dict.site.name}>
+              <span className="grid h-11 w-11 place-items-center overflow-hidden bg-white">
+                <Image src="/logo-square.png" alt="" width={44} height={44} className="h-full w-full object-contain" />
               </span>
-              <span className="whitespace-nowrap text-lg font-bold tracking-[0.06em]">
-                {site.legalName}
-              </span>
+              <span className="whitespace-nowrap text-lg font-bold tracking-[0.06em]">{site.legalName}</span>
             </Link>
-            <address className="mt-10 not-italic text-base leading-[1.75] tracking-[0.04em]">
+            <address className="mt-8 not-italic text-[15px] leading-[1.9] tracking-[0.04em] text-white/80">
               〒{site.address.postalCode}
               <br />
               東京都新宿区西新宿3-3-13
               <br />
               西新宿水間ビル2F
             </address>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base">
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
               {site.media.map((m) => (
                 <li key={m.url}>
-                  <a
-                    href={m.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-brand-200 transition-colors hover:text-white"
-                  >
+                  <a href={m.url} target="_blank" rel="noopener noreferrer" className={link}>
                     {m.name}
+                    <ExternalIcon className="h-3 w-3" />
                     <span className="sr-only">(新しいタブで開く)</span>
                   </a>
                 </li>
@@ -131,75 +80,61 @@ export function Footer({ locale, dict }: Props) {
             </ul>
           </div>
 
-          {/* リンク列 */}
-          <nav
-            aria-label="フッター"
-            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-9 lg:flex lg:justify-between lg:gap-10 lg:pl-10"
-          >
-            {columns.map((col) => (
-              <div key={col.title}>
-                <p
-                  className={`${headRow} text-[15px] font-bold tracking-[0.04em] sm:text-base sm:tracking-[0.06em]`}
-                >
-                  {col.title}
-                </p>
-                <ul className="mt-3">
-                  {col.links.map((l) => (
-                    <li
-                      key={l.label}
-                      className={
-                        l.child ? "flex min-h-12 items-center pl-5" : linkRow
-                      }
-                    >
-                      <Link
-                        href={l.href}
-                        className={
-                          l.child
-                            ? "group inline-flex items-start gap-2 border-l border-white/25 pl-3 text-sm leading-snug tracking-[0.04em] text-white/80 transition-colors hover:text-brand-200"
-                            : "group inline-flex items-center gap-3 text-base tracking-[0.04em] transition-colors hover:text-brand-200"
-                        }
-                      >
-                        {l.child ? null : <Chevron />}
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            {/* 単独リンク: 1つ目は見出し行、以降はリンク行に揃える */}
-            <ul>
-              {singles.map((l, i) => (
-                <li
-                  key={l.label}
-                  className={
-                    i === 0 ? headRow : linkRow + (i === 1 ? " mt-3" : "")
-                  }
-                >
-                  <Link
-                    href={l.href}
-                    className="text-base font-bold tracking-[0.06em] transition-colors hover:text-brand-200"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* リンク */}
+          <nav aria-label="フッター" className="grid gap-12 sm:grid-cols-2 lg:col-span-5">
+            <div>
+              <p className={head}>CORPORATE</p>
+              <ul className="mt-6 space-y-4">
+                {corporate.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className={link}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className={head}>SERVICE</p>
+              <ul className="mt-6 space-y-4">
+                {service.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className={link}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
+
+          {/* 個人の方の入口 */}
+          <div className="lg:col-span-3">
+            <p className={head}>FOR PROFESSIONALS</p>
+            <p className="mt-6 text-[14px] leading-[1.9] tracking-[0.04em] text-white/80">
+              セキュリティ人材の方へ、案件のご紹介を行っています。
+            </p>
+            <a
+              href={localePath(talentLpPath, locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 flex h-16 items-center justify-between gap-3 bg-white px-6 text-[15px] font-bold tracking-[0.04em] text-ink transition-colors hover:bg-ink hover:text-white"
+            >
+              個人の方（セキュリティ人材）はこちら
+              <ExternalIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="sr-only">(新しいタブで開く)</span>
+            </a>
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse gap-4 border-t border-white/20 pt-7 text-sm tracking-[0.04em] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col-reverse gap-4 border-t border-white/25 pt-7 text-sm tracking-[0.04em] text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {dict.site.name}. {dict.footer.rights}
           </p>
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
-            {legalLinks.map((l) => (
+            {legal.map((l) => (
               <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="transition-colors hover:text-white"
-                >
+                <Link href={l.href} className="transition-colors hover:text-white">
                   {l.label}
                 </Link>
               </li>
@@ -208,26 +143,5 @@ export function Footer({ locale, dict }: Props) {
         </div>
       </Container>
     </footer>
-  );
-}
-
-function Chevron() {
-  return (
-    <svg
-      width="8"
-      height="12"
-      viewBox="0 0 8 12"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M1.5 1.5L6 6l-4.5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

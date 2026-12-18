@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { localePath } from "@/i18n/path";
-import { site } from "@/lib/site";
+import { site, talentLpPath } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -48,9 +48,7 @@ export function SiteMenu({ locale, dict }: Props) {
     { label: dict.nav.services, href: localePath("/services", locale) },
     { label: dict.nav.news, href: localePath("/news", locale) },
     { label: dict.nav.company, href: localePath("/company", locale) },
-    { label: dict.nav.about, href: `${home}#mission` },
-    { label: dict.nav.recruit, href: localePath("/recruit", locale) },
-    { label: dict.nav.partner, href: localePath("/partner", locale) },
+    { label: dict.nav.about, href: `${home}#about` },
     { label: dict.nav.contact, href: localePath("/contact", locale) },
   ];
 
@@ -64,22 +62,23 @@ export function SiteMenu({ locale, dict }: Props) {
     {
       ja: "私たちについて",
       en: "About Us",
-      href: `${home}#mission`,
+      href: `${home}#about`,
       image: "/hero/slide-2.png",
     },
     {
-      ja: "採用情報",
-      en: "Recruitment",
-      href: localePath("/recruit", locale),
+      ja: "会社概要",
+      en: "Company",
+      href: localePath("/company", locale),
       image: "/services/cards/ai-media.jpg",
     },
     {
-      ja: "パートナー募集",
-      en: "Business Partner",
-      href: localePath("/partner", locale),
+      ja: "個人の方はこちら",
+      en: "For Security Professionals",
+      href: localePath(talentLpPath, locale),
       image: "/services/cards/talent.jpg",
+      external: true,
     },
-  ];
+  ] as { ja: string; en: string; href: string; image: string; external?: boolean }[];
 
   const pills = [
     {
@@ -159,7 +158,7 @@ export function SiteMenu({ locale, dict }: Props) {
                       onClick={close}
                       style={stagger(i)}
                       className={cn(
-                        "inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold tracking-[0.06em] text-ink shadow-[4px_4px_0_rgba(0,0,0,0.35)] transition-colors hover:bg-brand-50 sm:h-12 sm:px-7 sm:text-base",
+                        "inline-flex h-11 items-center gap-2 bg-white px-4 text-sm font-bold tracking-[0.06em] text-ink transition-colors hover:bg-brand-500 hover:text-white sm:h-12 sm:px-7 sm:text-base",
                         itemAnim,
                       )}
                     >
@@ -244,6 +243,7 @@ export function SiteMenu({ locale, dict }: Props) {
                         <Link
                           href={c.href}
                           onClick={close}
+                          {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           className="group/card flex h-28 overflow-hidden bg-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] md:h-36"
                         >
                           <span className="relative w-2/5 shrink-0 overflow-hidden lg:w-[36%]">

@@ -37,7 +37,6 @@ const config: Config = {
           muted: "#6B6B6B",
           line: "#E6E6E6",
         },
-        cream: "#FAF7F2",
       },
       fontFamily: {
         sans: [
