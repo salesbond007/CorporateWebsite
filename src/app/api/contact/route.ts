@@ -406,9 +406,7 @@ export async function POST(req: Request) {
       if (senderEmail) {
         const autoReplyText =
           type === "talent_register"
-            ? `${addressee} 様
-
-はじめまして。
+            ? `${addressee ? `${addressee} 様\n\n` : ""}はじめまして。
 （削除済み）
 
 （削除済み）
