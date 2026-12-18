@@ -194,7 +194,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
         disabled={sending}
         className="mt-2 flex w-full items-center justify-center gap-2 bg-brand-500 px-6 py-4 text-base font-black tracking-wide text-white transition-colors hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
       >
-        {sending ? "送信中…" : "無料で登録する"}
+        {sending ? "送信中…" : "無料登録"}
         {sending ? null : (
           <span
             aria-hidden="true"

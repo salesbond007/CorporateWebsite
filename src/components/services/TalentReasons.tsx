@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { TalentFlatIllust } from "./TalentFlatIllust";
-import { SCRIPT_FONT, SoftBlobs, TalentSectionTitle } from "./TalentSectionTitle";
+import { NUM_FONT, SoftBlobs, TalentSectionTitle } from "./TalentSectionTitle";
 
 /*
  * セキュリティ人材LP「セキュプロが選ばれる理由」。
@@ -78,7 +78,7 @@ export function TalentReasons() {
                   </h3>
                   <span
                     aria-hidden="true"
-                    className={`${SCRIPT_FONT} -mt-3 shrink-0 bg-[linear-gradient(120deg,#7A1E35,#D2486F)] bg-clip-text text-[3.5rem] leading-none text-transparent md:text-[4.5rem]`}
+                    className={`${NUM_FONT} -mt-1 shrink-0 bg-[linear-gradient(120deg,#7A1E35,#D2486F)] bg-clip-text text-[2.6rem] leading-none text-transparent md:text-[3.25rem]`}
                   >
                     {r.no}
                   </span>

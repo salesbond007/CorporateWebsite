@@ -1,8 +1,8 @@
 import type React from "react";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** 手書き風の数字(01 など)に使う書体。ページ側で --font-lp-script を読み込む */
-export const SCRIPT_FONT = "[font-family:var(--font-lp-script),cursive]";
+/** 番号(01 など)の書体。ゴシック体の太字で、詰め気味にする */
+export const NUM_FONT = "font-sans font-black tracking-[-0.02em] tabular-nums";
 
 /**
  * セキュリティ人材LPの見出し。ワインのグラデーション文字 + 点線。
