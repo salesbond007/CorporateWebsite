@@ -41,7 +41,11 @@
     "line2Prefix": "Offense: ",
     "line2Highlight": "Growth Advisory",
     "line2Suffix": ".",
-    "lead": "Powered by professionals."
+    "lead": "Powered by professionals.",
+    "kicker": "No company left behind in AI-era security.",
+    "titleLine1": "Security concerns? ",
+    "titleHighlight": "Come to us",
+    "titleLine2": " first."
   },
   "blog": {
     "search": "Search articles",

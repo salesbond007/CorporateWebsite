@@ -189,7 +189,7 @@ const enumLabels: Record<string, Record<string, string>> = {
     estimate: "お見積り依頼",
   },
   serviceTypes: {
-    "ai-security": "情報セキュリティ対策事業",
+    "ai-security": "セキュリティ対策事業",
     "new-business-development": "経営顧問事業",
     "web-security": "ホームページの情報セキュリティ対策",
     "other-service": "その他",
@@ -216,7 +216,7 @@ const enumLabels: Record<string, Record<string, string>> = {
   ),
   area: Object.fromEntries(talentAreaOptions.map((o) => [o.value, o.label])),
   partnerTypes: {
-    "security-partner": "情報セキュリティ対策事業のパートナー",
+    "security-partner": "セキュリティ対策事業のパートナー",
     "new-business-partner": "経営顧問事業のパートナー",
   },
 };

@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/Hero";
 import { ClientLogos } from "@/components/home/ClientLogos";
-import { MissionSection } from "@/components/home/MissionSection";
+import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { NewsSection } from "@/components/home/NewsSection";
-import { CompanySection } from "@/components/company/CompanySection";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -35,10 +34,9 @@ export default function HomePage({
     <>
       <Hero locale={locale} dict={dict} />
       <ClientLogos />
-      <MissionSection />
+      <AboutSection locale={locale} />
       <ServicesSection locale={locale} dict={dict} />
       <NewsSection locale={locale} dict={dict} />
-      <CompanySection />
     </>
   );
 }
