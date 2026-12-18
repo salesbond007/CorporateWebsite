@@ -3,10 +3,8 @@ import { Reveal } from "@/components/ui/Reveal";
 /*
  * セキュリティ人材LP「収入アップ」。
  * 会社員時代とフリーランスの受取額を、同ランクで比べたイメージを棒グラフで見せる。
- * 具体的な金額は出さず、「約2倍」だけを伝える。
+ * 具体的な金額は出さず、「約2倍」だけを伝える。グラフだけを置く。
  */
-
-const MONO = "[font-family:var(--font-lp-mono),ui-monospace,monospace]";
 
 function Chart() {
   return (
@@ -63,59 +61,17 @@ function Chart() {
           コンサル
         </span>
       </div>
+      <p className="mt-5 text-center text-[11px] leading-relaxed text-ink/45">
+        ※ 100%稼働時の報酬で比べたイメージです。案件や稼働時間によって異なります。
+      </p>
     </figure>
   );
 }
 
 export function TalentIncome() {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-      <Reveal variant="left" className="order-2 lg:order-1">
-        <Chart />
-      </Reveal>
-
-      <Reveal variant="right" className="order-1 text-center lg:order-2 lg:text-left">
-        <p className={`${MONO} flex items-center justify-center gap-3 text-[11px] font-medium tracking-[0.22em] text-brand-400 lg:justify-start`}>
-          <span>[04]</span>
-          <span
-            aria-hidden="true"
-            className="h-px w-8 origin-left scale-x-0 bg-current opacity-50 transition-transform delay-300 duration-700 group-data-[visible=true]/reveal:scale-x-100"
-          />
-          <span>INCOME</span>
-        </p>
-        <h2 className="mt-5 text-[clamp(1.5rem,3.4vw,2.35rem)] font-black leading-[1.55] [word-break:auto-phrase]">
-          フリーランスなら、
-          <br />
-          受け取る額は会社員時代の
-          <span className="whitespace-nowrap">
-          <span className="relative isolate inline-block text-brand-500">
-            約2倍
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-1 -z-10 h-3 origin-left scale-x-0 bg-[#F7D3DD] transition-transform delay-500 duration-700 group-data-[visible=true]/reveal:scale-x-100"
-            />
-          </span>
-          に
-          </span>
-        </h2>
-        <ul className="mx-auto mt-7 max-w-xl space-y-3 text-left lg:mx-0">
-          {[
-            "高単価なフリーランスのセキュリティコンサル・エンジニア案件のご紹介も可能です。",
-            "コンサル・SIer・SE在籍時と比べたときの受取額は、フリーランスの方が「2倍」近い結果となっています。",
-          ].map((t) => (
-            <li key={t} className="flex gap-3 text-[15px] leading-[1.9] text-ink/80">
-              <span
-                aria-hidden="true"
-                className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-[linear-gradient(135deg,#E0577D,#7A1E35)]"
-              />
-              {t}
-            </li>
-          ))}
-        </ul>
-        <p className="mx-auto mt-5 max-w-xl text-left text-[12px] leading-relaxed text-ink/50 lg:mx-0">
-          ※ 100%稼働時の報酬で比べたイメージです。案件や稼働時間によって異なります。
-        </p>
-      </Reveal>
-    </div>
+    <Reveal variant="up" className="mx-auto max-w-xl">
+      <Chart />
+    </Reveal>
   );
 }
