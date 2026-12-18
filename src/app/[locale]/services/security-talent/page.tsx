@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,8 +9,9 @@ import { TalentFlowDiagram } from "@/components/services/TalentFlowDiagram";
 import { TalentCommunity } from "@/components/services/TalentCommunity";
 import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Parallax, Spotlight, Tilt } from "@/components/services/TalentMotion";
+import { Spotlight, Tilt } from "@/components/services/TalentMotion";
 import { TalentIsoIllust } from "@/components/services/TalentIsoIllust";
+import { TalentFloatingCta } from "@/components/services/TalentFloatingCta";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
 import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/path";
@@ -26,7 +28,7 @@ const PATH = "/services/security-talent";
 const FORM_ID = "register";
 /**
  * コミュニティの参加先。参加用のページ(Slack・Discord・申し込みフォームなど)ができたら差し替える。
- * それまではLP上部の登録フォームへ案内する。
+ * それまではLP下部の登録フォームへ案内する。
  */
 const COMMUNITY_JOIN_HREF = `#${FORM_ID}`;
 
@@ -188,80 +190,6 @@ function Tag({
   );
 }
 
-/** フォームの横に浮かぶガラス風の吹き出し(PCのみ) */
-function FloatBadge({
-  icon,
-  children,
-  className,
-}: {
-  icon: IconName;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <Parallax depth={22} className={`absolute z-10 hidden xl:block ${className ?? ""}`}>
-      <div
-        aria-hidden="true"
-        className="flex animate-float-y items-center gap-2 border border-white/15 bg-[#2A0C18]/75 px-3.5 py-2.5 text-[13px] font-bold text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-      >
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
-          <Icon name={icon} className="h-4 w-4" />
-        </span>
-        {children}
-      </div>
-    </Parallax>
-  );
-}
-
-/** 得意な領域が流れていく帯 */
-function AreaTicker() {
-  const items = [
-    "脆弱性診断",
-    "ペネトレーションテスト",
-    "SOC",
-    "CSIRT",
-    "インシデント対応",
-    "クラウドセキュリティ",
-    "ISMS",
-    "Pマーク",
-    "CISO支援",
-    "規程づくり",
-    "監査対応",
-    "取引先チェックシート",
-  ];
-  const row = (list: string[]) => (
-    <ul className="flex shrink-0 items-center gap-3 pr-3">
-      {list.map((t) => (
-        <li
-          key={t}
-          className="whitespace-nowrap border border-white/10 bg-white/[0.05] px-4 py-1.5 text-[13px] font-bold text-white/65"
-        >
-          <span className="mr-1.5 text-[#F28BA6]">#</span>
-          {t}
-        </li>
-      ))}
-    </ul>
-  );
-  const half = Math.ceil(items.length / 2);
-  const first = items.slice(0, half);
-  const second = [...items.slice(half), ...items.slice(0, 2)];
-  return (
-    <div
-      aria-hidden="true"
-      className="relative space-y-2.5 py-6 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
-    >
-      <div className="flex w-max animate-marquee-slow">
-        {row([...first, ...first])}
-        {row([...first, ...first])}
-      </div>
-      <div className="flex w-max animate-marquee-reverse">
-        {row([...second, ...second])}
-        {row([...second, ...second])}
-      </div>
-    </div>
-  );
-}
-
 /** 大きな文字が左右に流れる帯(2段・逆方向) */
 function BigMarquee() {
   const word = (
@@ -364,15 +292,31 @@ export default function SecurityTalentPage({
       </header>
 
       {/* ========== 1. ファーストビュー ========== */}
-      <section
-        id="top"
-        className="relative isolate overflow-hidden text-white"
-      >
-        <DarkBackdrop floor />
+      <section id="top" className="relative isolate overflow-hidden bg-[#1A0710] text-white">
+        {/* 背景の写真(少しぼかして、ゆっくり動かす) */}
+        <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
+          <Image
+            src="/services/security-talent/hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="animate-kenburns object-cover object-center blur-[3px] motion-reduce:animate-none"
+          />
+        </div>
+        {/* 文字を読みやすくするための重ね色 */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(26,7,16,0.94)_0%,rgba(26,7,16,0.82)_45%,rgba(60,12,30,0.55)_75%,rgba(60,12,30,0.4)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(26,7,16,0.5),rgba(26,7,16,0.8)_45%,rgba(26,7,16,0.9))]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#1A0710,transparent_35%)]"
+        />
         <Spotlight />
-        <Container className="grid items-center gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-14 xl:gap-20">
+        <Container className="flex min-h-[calc(100svh-3.5rem)] items-center py-16 md:min-h-[44rem] md:py-24">
           {/* ---- コピー ---- */}
-          <div className="min-w-0 text-center lg:text-left">
+          <div className="min-w-0 max-w-3xl text-center lg:text-left">
             <p
               className={`${MONO} inline-flex animate-pop-in items-center gap-2.5 border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] tracking-[0.2em] text-white/75 backdrop-blur`}
             >
@@ -421,7 +365,7 @@ export default function SecurityTalentPage({
               </span>
             </h1>
 
-            <p className="mx-auto mt-7 max-w-xl animate-fade-up text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-white/70 [animation-delay:0.6s] lg:mx-0">
+            <p className="mx-auto mt-7 max-w-xl animate-fade-up text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-white/85 [animation-delay:0.6s] [text-shadow:0_2px_16px_rgba(20,4,10,0.8)] lg:mx-0">
               <span className="font-bold text-white">エンジニアからコンサルタントまで。</span>
               <br />
               1時間のスポット相談から、
@@ -441,50 +385,30 @@ export default function SecurityTalentPage({
               <Tag icon="clock" delay={1050}>1時間のスポット相談</Tag>
               <Tag icon="yen" delay={1150}>長期の高単価案件</Tag>
             </ul>
-          </div>
 
-          {/* ---- 登録フォーム ---- */}
-          <div className="relative mx-auto w-full max-w-[25rem] animate-fade-up [animation-delay:0.45s]">
-            {/* 「登録無料」のステッカー */}
-            <div
-              aria-hidden="true"
-              className="absolute -right-3 -top-6 z-20 grid h-[4.5rem] w-[4.5rem] animate-sticker place-items-center rounded-full bg-[conic-gradient(from_90deg,#F28BA6,#E0577D,#A83B57,#F28BA6)] text-center text-[12px] font-black leading-tight text-white shadow-[0_12px_28px_-10px_rgba(224,87,125,0.9)] ring-4 ring-white md:-right-6"
-            >
-              登録
-              <br />
-              無料
-            </div>
-            <FloatBadge icon="handshake" className="-left-44 top-24">
-              単価交渉もおまかせ
-            </FloatBadge>
-            <FloatBadge icon="spark" className="-bottom-5 -right-12 [animation-delay:-1.5s]">
-              働き方はあなたに合わせて
-            </FloatBadge>
-
-            {/* 光るグラデーションの枠 */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-6 -z-10 bg-[radial-gradient(closest-side,rgba(224,87,125,0.45),transparent)] blur-2xl"
-            />
-            <div className="bg-[linear-gradient(150deg,rgba(255,255,255,0.7),rgba(242,139,166,0.7)_40%,rgba(255,255,255,0.08)_75%,rgba(242,139,166,0.5))] p-px shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
-              <div id={FORM_ID} className="relative scroll-mt-24 bg-white p-6 md:p-8">
-                <div className="flex items-center justify-between">
-                  <p className={`${MONO} text-[10px] tracking-[0.2em] text-brand-400`}>REGISTER</p>
-                  <p className="inline-flex items-center gap-1 bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
-                    <Icon name="spark" className="h-3 w-3" />
-                    3項目だけ
-                  </p>
-                </div>
-                <h2 className="mt-3 text-[1.35rem] font-black leading-snug text-ink">まずは無料で登録</h2>
-                <p className="mt-1 text-[13px] text-ink/60">あなたに合う案件をご紹介します</p>
-                <div className="mt-6">
-                  <TalentRegisterForm privacyHref={localePath("/privacy", locale)} />
-                </div>
-              </div>
+            {/* 下の登録フォームへ */}
+            <div id="hero-cta" className="mt-10 flex animate-fade-up flex-col items-center gap-3 [animation-delay:1.2s] sm:flex-row lg:justify-start">
+              <a
+                href={`#${FORM_ID}`}
+                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-9 py-5 text-[17px] font-black text-white shadow-[0_0_40px_-6px_rgba(224,87,125,0.9)] ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:shadow-[0_0_52px_-4px_rgba(224,87,125,1)] sm:w-auto"
+              >
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-white/25" />
+                無料で登録する
+                <span
+                  aria-hidden="true"
+                  className="grid h-7 w-7 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-y-0.5"
+                >
+                  ↓
+                </span>
+              </a>
+              <p className="text-[13px] font-bold text-white/75">
+                <Icon name="spark" className="mr-1 inline h-3.5 w-3.5 text-[#F28BA6]" />
+                入力は3項目だけ・約1分
+              </p>
             </div>
           </div>
+
         </Container>
-        <AreaTicker />
       </section>
 
       {/* ========== 2. 案件が集まる仕組み ========== */}
@@ -510,36 +434,6 @@ export default function SecurityTalentPage({
             </div>
           </Reveal>
 
-          <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
-            {[
-              {
-                no: "01",
-                title: "直接の案件も、パートナーの案件も",
-                text: "企業から直接いただく案件に加えて、提携パートナーの案件もまとめて扱っています。",
-              },
-              {
-                no: "02",
-                title: "面倒なやり取りは、すべて当社が窓口",
-                text: "案件探し、条件・単価の交渉、契約、請求のやり取りは、すべて当社が窓口になります。あなたは仕事に集中できます。",
-              },
-            ].map((c) => (
-              <Reveal
-                key={c.no}
-                variant="up"
-                className="group relative overflow-hidden bg-white p-6 ring-1 ring-ink/[0.07] transition hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(122,30,53,0.5)] md:p-7"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[linear-gradient(90deg,#F28BA6,#7A1E35)] transition-transform duration-500 group-hover:scale-x-100"
-                />
-                <span className={`${MONO} text-xs tracking-[0.2em] text-brand-400`}>/{c.no}</span>
-                <h3 className="mt-2 text-[17px] font-black leading-snug text-ink [word-break:auto-phrase]">
-                  {c.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-[1.9] text-ink/75">{c.text}</p>
-              </Reveal>
-            ))}
-          </div>
         </Container>
       </section>
 
@@ -699,6 +593,67 @@ export default function SecurityTalentPage({
           </Reveal>
         </Container>
       </section>
+
+      {/* ========== 6. 無料登録 ========== */}
+      <section id={FORM_ID} className="relative isolate scroll-mt-14 overflow-hidden py-20 text-white md:scroll-mt-16 md:py-28">
+        <DarkBackdrop floor />
+        <Spotlight />
+        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16">
+          <Reveal variant="blur" className="text-center lg:text-left">
+            <div className="lg:[&>div]:items-start">
+              <Eyebrow no="06" en="REGISTER" ja="無料登録" dark />
+            </div>
+            <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5] [word-break:auto-phrase]">
+              あなたに合う案件を、
+              <br />
+              <span className="bg-[linear-gradient(100deg,#FFD3DE,#F28BA6)] bg-clip-text text-transparent">まずは無料で</span>
+              ご紹介します
+            </h2>
+            <ul className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
+              <Tag icon="spark" delay={200}>入力は3項目だけ</Tag>
+              <Tag icon="handshake" delay={300}>単価交渉もおまかせ</Tag>
+              <Tag icon="clock" delay={400}>働き方はあなたに合わせて</Tag>
+            </ul>
+          </Reveal>
+          <Reveal variant="up" delay={150}>
+          <div className="relative mx-auto w-full max-w-[25rem] ">
+            {/* 「登録無料」のステッカー */}
+            <div
+              aria-hidden="true"
+              className="absolute -right-3 -top-6 z-20 grid h-[4.5rem] w-[4.5rem] animate-sticker place-items-center rounded-full bg-[conic-gradient(from_90deg,#F28BA6,#E0577D,#A83B57,#F28BA6)] text-center text-[12px] font-black leading-tight text-white shadow-[0_12px_28px_-10px_rgba(224,87,125,0.9)] ring-4 ring-white md:-right-6"
+            >
+              登録
+              <br />
+              無料
+            </div>
+
+            {/* 光るグラデーションの枠 */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 -z-10 bg-[radial-gradient(closest-side,rgba(224,87,125,0.45),transparent)] blur-2xl"
+            />
+            <div className="bg-[linear-gradient(150deg,rgba(255,255,255,0.7),rgba(242,139,166,0.7)_40%,rgba(255,255,255,0.08)_75%,rgba(242,139,166,0.5))] p-px shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+              <div className="relative bg-white p-6 md:p-8">
+                <div className="flex items-center justify-between">
+                  <p className={`${MONO} text-[10px] tracking-[0.2em] text-brand-400`}>REGISTER</p>
+                  <p className="inline-flex items-center gap-1 bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
+                    <Icon name="spark" className="h-3 w-3" />
+                    3項目だけ
+                  </p>
+                </div>
+                <h3 className="mt-3 text-[1.35rem] font-black leading-snug text-ink">まずは無料で登録</h3>
+                <p className="mt-1 text-[13px] text-ink/60">あなたに合う案件をご紹介します</p>
+                <div className="mt-6">
+                  <TalentRegisterForm privacyHref={localePath("/privacy", locale)} />
+                </div>
+              </div>
+            </div>
+          </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <TalentFloatingCta targetId={FORM_ID} hideWhileVisibleId="hero-cta" />
     </div>
   );
 }

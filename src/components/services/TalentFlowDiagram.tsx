@@ -175,6 +175,22 @@ function SourceBox({
   );
 }
 
+/* ------------------------------------------------------------ 図の中の説明 */
+
+function Note({ no, title, children }: { no: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3 sm:gap-4">
+      <span className="grid h-8 w-8 shrink-0 place-items-center bg-[linear-gradient(135deg,#E0577D,#7A1E35)] text-[12px] font-black text-white [font-family:var(--font-lp-mono),ui-monospace,monospace] sm:h-9 sm:w-9">
+        {no}
+      </span>
+      <div className="min-w-0">
+        <p className="text-[15px] font-black leading-snug text-ink [word-break:auto-phrase] sm:text-base">{title}</p>
+        <p className="mt-1 text-[13px] leading-[1.85] text-ink/70 sm:text-sm">{children}</p>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ 本体 */
 
 export function TalentFlowDiagram() {
@@ -183,6 +199,13 @@ export function TalentFlowDiagram() {
       aria-label="案件が集まる仕組みの図"
       className="relative bg-white p-5 shadow-[0_30px_70px_-40px_rgba(122,30,53,0.45)] sm:p-8 md:p-10"
     >
+      {/* 説明1: 案件の出どころ */}
+      <Reveal variant="up" className="mb-8 border-l-2 border-brand-200 bg-brand-50/50 py-4 pl-4 pr-4 sm:mb-10 sm:pl-5">
+        <Note no="01" title="直接の案件も、パートナーの案件も">
+          企業から直接いただく案件に加えて、提携パートナーの案件もまとめて扱っています。
+        </Note>
+      </Reveal>
+
       {/* 上段: 案件の出どころ */}
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
         <Reveal variant="up">
@@ -211,6 +234,13 @@ export function TalentFlowDiagram() {
           <span className="text-lg font-black text-ink sm:text-xl">専任の担当者</span>
         </div>
       </div>
+      </Reveal>
+
+      {/* 説明2: やり取りの窓口(セキュプロの帯にくっつけて置く) */}
+      <Reveal variant="up" delay={380} className="border-x border-b border-brand-200 bg-white px-4 py-4 sm:px-6">
+        <Note no="02" title="面倒なやり取りは、すべて当社が窓口">
+          案件探し、条件・単価の交渉、契約、請求のやり取りは、すべて当社が窓口になります。あなたは仕事に集中できます。
+        </Note>
       </Reveal>
 
       {/* 担当者 ⇄ あなた */}
