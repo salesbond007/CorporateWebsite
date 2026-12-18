@@ -57,10 +57,7 @@ export function TalentIdeal() {
             <li key={it.no} className={i > 0 ? "mt-10 border-t border-dotted border-ink/20 pt-10 md:mt-12 md:pt-12" : ""}>
               <div className="mx-auto grid max-w-xl items-center gap-6 lg:max-w-none lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-12">
                 {/* イラスト(斜めに切ったパネル) */}
-                <Reveal
-                  variant={right ? "right" : "left"}
-                  className={`${right ? "lg:order-2" : ""}`}
-                >
+                <Reveal variant="fade" className={`${right ? "lg:order-2" : ""}`}>
                   <div
                     className={`relative aspect-[16/9] overflow-hidden bg-[#EEEEEE] lg:aspect-[2/1] ${
                       right
@@ -73,7 +70,14 @@ export function TalentIdeal() {
                       alt={it.alt}
                       fill
                       sizes="(min-width: 1024px) 34rem, 100vw"
-                      className={`object-cover ${it.pos}`}
+                      className={`scale-110 object-cover transition-transform duration-[1800ms] ease-out group-data-[visible=true]/reveal:scale-100 ${it.pos}`}
+                    />
+                    {/* 表示時に幕が横へ抜けて写真が現れる */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-0 bg-[#F5F5F5] transition-transform duration-[900ms] ease-[cubic-bezier(.7,0,.25,1)] group-data-[visible=true]/reveal:scale-x-0 ${
+                        right ? "origin-left" : "origin-right"
+                      }`}
                     />
                   </div>
                 </Reveal>
@@ -83,8 +87,8 @@ export function TalentIdeal() {
                   <div className={`relative ${right ? "pl-24 md:pl-32" : "pr-24 md:pr-32"}`}>
                     <span
                       aria-hidden="true"
-                      className={`${NUM_FONT} pointer-events-none absolute top-1/2 -translate-y-1/2 select-none text-[3.75rem] leading-none text-ink/15 md:text-[5rem] ${
-                        right ? "left-0" : "right-0"
+                      className={`${NUM_FONT} pointer-events-none absolute top-1/2 -translate-y-1/2 select-none text-[3.75rem] leading-none text-ink/15 opacity-0 transition-all delay-500 duration-700 group-data-[visible=true]/reveal:translate-x-0 group-data-[visible=true]/reveal:opacity-100 md:text-[5rem] ${
+                        right ? "left-0 -translate-x-4" : "right-0 translate-x-4"
                       }`}
                     >
                       {it.no}
@@ -94,9 +98,10 @@ export function TalentIdeal() {
                       {it.lead}
                       <br />
                       <span className="relative isolate mr-2 inline-block px-4 py-0.5 text-white">
+                        {/* マーカーを引くように帯が伸びる */}
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 -z-10 -skew-x-12 bg-brand-500"
+                          className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-brand-500 transition-transform delay-300 duration-700 ease-out group-data-[visible=true]/reveal:scale-x-100"
                         />
                         {it.mark}
                       </span>
