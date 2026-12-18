@@ -9,11 +9,7 @@ import { TalentCommunity } from "@/components/services/TalentCommunity";
 import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Parallax, Spotlight, Tilt } from "@/components/services/TalentMotion";
-import {
-  VisualCreate,
-  VisualDefense,
-  VisualSideJob,
-} from "@/components/services/TalentStrengthVisuals";
+import { TalentIsoIllust } from "@/components/services/TalentIsoIllust";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
 import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/path";
@@ -266,6 +262,39 @@ function AreaTicker() {
   );
 }
 
+/** 大きな文字が左右に流れる帯(2段・逆方向) */
+function BigMarquee() {
+  const word = (
+    <span className="flex shrink-0 items-center gap-8 pr-8">
+      <span>SECUPRO</span>
+      <span className="text-[#F28BA6]">✦</span>
+      <span className="text-transparent [-webkit-text-stroke:1.5px_#A83B57]">SECURITY TALENT AGENT</span>
+      <span className="text-[#F28BA6]">✦</span>
+    </span>
+  );
+  return (
+    <div
+      aria-hidden="true"
+      className={`${MONO} select-none overflow-hidden py-10 text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-none tracking-tight text-brand-500 md:py-14`}
+    >
+      <div className="flex w-max animate-marquee">
+        {word}
+        {word}
+        {word}
+        {word}
+      </div>
+      <div className="mt-3 flex w-max animate-marquee-reverse text-[0.55em] text-ink/15">
+        {word}
+        {word}
+        {word}
+        {word}
+        {word}
+        {word}
+      </div>
+    </div>
+  );
+}
+
 /* ================================================================ ページ */
 
 export default function SecurityTalentPage({
@@ -465,7 +494,7 @@ export default function SecurityTalentPage({
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
         />
         <Container>
-          <Reveal variant="up" className="text-center">
+          <Reveal variant="blur" className="text-center">
             <Eyebrow no="02" en="STRUCTURE" ja="案件が集まる仕組み" />
             <h2 className="mt-5 text-[clamp(1.45rem,3.4vw,2.35rem)] font-black leading-[1.55] [word-break:auto-phrase]">
               あなたの<span className="text-brand-500">スキル</span>と
@@ -514,6 +543,9 @@ export default function SecurityTalentPage({
         </Container>
       </section>
 
+      {/* 大きな文字が流れる帯 */}
+      <BigMarquee />
+
       {/* ========== 3. セキュプロの強み ========== */}
       <section
         id="strength"
@@ -522,7 +554,7 @@ export default function SecurityTalentPage({
         <Spotlight />
         <DarkBackdrop />
         <Container>
-          <Reveal variant="up" className="text-center">
+          <Reveal variant="blur" className="text-center">
             <Eyebrow no="03" en="STRENGTH" ja="セキュプロの強み" dark />
             <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5]">
               <span className="bg-[linear-gradient(100deg,#FFD3DE,#F28BA6)] bg-clip-text text-transparent">セキュプロ</span>
@@ -530,7 +562,7 @@ export default function SecurityTalentPage({
             </h2>
           </Reveal>
 
-          <ol className="mx-auto mt-12 max-w-5xl space-y-16 md:mt-16 md:space-y-24">
+          <ol className="mx-auto mt-12 max-w-5xl space-y-8 md:mt-16 md:space-y-10">
             {[
               {
                 no: "01",
@@ -538,11 +570,13 @@ export default function SecurityTalentPage({
                   <>
                     あなたの経歴から、
                     <br />
-                    <span className="text-[#F7A9BD]">案件をつくりにいく</span>
+                    <em className="not-italic text-brand-500">案件をつくりにいく</em>
                   </>
                 ),
                 text: "届いた案件を待つだけではありません。あなたの経歴やスキルをもとに、当社から企業へ提案して案件を生み出します。1人1人の強みに向き合い、活躍できる場をつくります。",
-                visual: <VisualCreate />,
+                chips: ["経歴・スキル", "企業へ提案", "活躍できる場"],
+                badge: "企業へ提案",
+                scene: "create" as const,
               },
               {
                 no: "02",
@@ -550,46 +584,87 @@ export default function SecurityTalentPage({
                   <>
                     セキュリティ専門だから、
                     <br />
-                    <span className="text-[#F7A9BD]">ほかでは出会えない案件</span>がある
+                    <em className="not-italic text-brand-500">ほかでは出会えない案件</em>がある
                   </>
                 ),
                 text: "規程づくり、監査、取引先チェックシート対応など、一般的なIT案件サイトでは少ない「守りの実務」の案件も扱っています。",
-                visual: <VisualDefense />,
+                chips: ["規程づくり", "監査", "取引先チェックシート対応"],
+                badge: "守りの実務",
+                scene: "defense" as const,
               },
               {
                 no: "03",
                 title: (
                   <>
-                    <span className="text-[#F7A9BD]">本業があっても</span>
+                    <em className="not-italic text-brand-500">本業があっても</em>
                     <br />
                     受けられる
                   </>
                 ),
                 text: "1時間のスポット相談、月20時間から受けられる案件もあります。会社員の副業でも始められます。",
-                visual: <VisualSideJob />,
+                chips: ["1時間のスポット相談", "月20時間から", "副業でもOK"],
+                badge: "本業と両立",
+                scene: "sidejob" as const,
               },
             ].map((item, i) => (
               <li key={item.no}>
-                <Reveal variant="up" className="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
-                  <div className={i % 2 === 1 ? "md:order-2" : undefined}>
-                    <p className="flex items-center gap-4">
-                      <span
-                        className={`${MONO} bg-[linear-gradient(135deg,#FFFFFF,#F28BA6)] bg-clip-text text-5xl font-bold leading-none text-transparent md:text-6xl`}
-                      >
-                        {item.no}
-                      </span>
+                <Reveal variant={i % 2 === 1 ? "right" : "left"}>
+                  <Tilt max={3}>
+                    <article className="group/box relative grid overflow-hidden border border-white/10 bg-[#FBF8F9] text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] md:grid-cols-[1fr_1.05fr]">
+                      {/* 上のアクセントライン(表示時とホバーで伸びる) */}
                       <span
                         aria-hidden="true"
-                        className="h-px max-w-[6rem] flex-1 origin-left scale-x-0 bg-gradient-to-r from-[#F28BA6] to-transparent transition-transform delay-500 duration-1000 group-data-[visible=true]/reveal:scale-x-100"
+                        className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-[linear-gradient(90deg,#F28BA6,#A83B57,#7A1E35)] transition-transform duration-1000 group-data-[visible=true]/reveal:scale-x-100"
                       />
-                      <span className={`${MONO} text-[11px] tracking-[0.2em] text-white/50`}>POINT</span>
-                    </p>
-                    <h3 className="mt-5 text-[clamp(1.3rem,2.6vw,1.75rem)] font-black leading-[1.55] [word-break:auto-phrase]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-4 text-[15px] leading-[2] text-white/70 md:text-base">{item.text}</p>
-                  </div>
-                  <Tilt className={i % 2 === 1 ? "md:order-1" : undefined}>{item.visual}</Tilt>
+                      {/* 文章 */}
+                      <div
+                        className={`flex flex-col justify-center p-7 sm:p-9 md:p-11 ${i % 2 === 1 ? "md:order-2" : ""}`}
+                      >
+                        <p className="flex items-center gap-3">
+                          <span className={`${MONO} text-[11px] tracking-[0.22em] text-brand-400`}>POINT</span>
+                          <span
+                            className={`${MONO} bg-[linear-gradient(135deg,#E0577D,#7A1E35)] bg-clip-text text-5xl font-bold leading-none text-transparent`}
+                          >
+                            {item.no}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="h-px max-w-[5rem] flex-1 origin-left scale-x-0 bg-gradient-to-r from-[#E0577D] to-transparent transition-transform delay-500 duration-1000 group-data-[visible=true]/reveal:scale-x-100"
+                          />
+                        </p>
+                        <h3 className="mt-5 text-[clamp(1.3rem,2.4vw,1.7rem)] font-black leading-[1.55] [word-break:auto-phrase]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-4 text-[15px] leading-[2] text-ink/75">{item.text}</p>
+                        <ul className="mt-6 flex flex-wrap gap-2">
+                          {item.chips.map((c, ci) => (
+                            <li
+                              key={c}
+                              style={{ transitionDelay: `${600 + ci * 120}ms` }}
+                              className="translate-y-2 border border-brand-100 bg-white px-3 py-1.5 text-[12px] font-bold text-brand-500 opacity-0 transition duration-500 hover:-translate-y-0.5 hover:border-brand-300 group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100"
+                            >
+                              {c}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      {/* イラスト */}
+                      <div
+                        className={`relative overflow-hidden bg-[#F3EEF0] ${i % 2 === 1 ? "md:order-1" : ""}`}
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-[linear-gradient(rgba(122,30,53,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.06)_1px,transparent_1px)] [background-size:28px_28px]"
+                        />
+                        <div className="relative scale-90 opacity-0 transition duration-1000 group-data-[visible=true]/reveal:scale-100 group-data-[visible=true]/reveal:opacity-100 group-hover/box:scale-[1.03]">
+                          <TalentIsoIllust scene={item.scene} className="mx-auto block w-full max-w-[30rem]" />
+                        </div>
+                        <span className="absolute right-4 top-4 animate-float-y bg-[linear-gradient(135deg,#E0577D,#7A1E35)] px-3 py-1.5 text-[12px] font-black text-white shadow-[0_10px_24px_-10px_rgba(122,30,53,0.8)]">
+                          {item.badge}
+                        </span>
+                      </div>
+                    </article>
+                  </Tilt>
                 </Reveal>
               </li>
             ))}
@@ -613,7 +688,7 @@ export default function SecurityTalentPage({
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_top,black,transparent_80%)]"
         />
         <Container>
-          <Reveal variant="up" className="text-center">
+          <Reveal variant="blur" className="text-center">
             <Eyebrow no="05" en="FAQ" />
             <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5]">
               よくある<span className="text-brand-500">質問</span>
