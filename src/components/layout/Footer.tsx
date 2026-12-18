@@ -49,7 +49,7 @@ export function Footer({ locale, dict }: Props) {
     "inline-flex items-center gap-2 text-[15px] tracking-[0.06em] text-white/80 transition-colors hover:text-white";
 
   return (
-    <footer className="mt-32 bg-brand-500 text-white">
+    <footer className="bg-brand-500 text-white">
       <Container className="pb-10 pt-16 md:pt-24">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           {/* 会社情報 */}

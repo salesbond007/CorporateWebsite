@@ -145,7 +145,7 @@ export function SiteMenu({ locale, dict }: Props) {
                   sizes="100vw"
                   className="object-cover opacity-25"
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-brand-900/80 backdrop-blur-sm" />
+                <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
               </div>
 
               <div className="container py-4 md:py-6">
