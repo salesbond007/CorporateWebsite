@@ -137,6 +137,7 @@ export default function SecurityTalentPage({
             <ul className="flex items-center gap-2">
               {[
                 { href: "#reason", label: "選ばれる理由" },
+                { href: "#project", label: "案件例" },
                 { href: "#faq", label: "よくある質問" },
               ].map((n) => (
                 <li key={n.href}>
@@ -323,13 +324,10 @@ export default function SecurityTalentPage({
         <LightBackdrop />
         <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16">
           <Reveal variant="blur" className="text-center lg:text-left">
-            <p className="text-[13px] font-bold tracking-[0.14em] text-brand-500">無料登録</p>
-            <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5] [word-break:auto-phrase]">
-              あなたに合う案件を、
-              <br />
-              <span className="text-brand-500">まずは無料で</span>
-              ご紹介します
-            </h2>
+            <h2 className="text-[clamp(1.75rem,4vw,2.6rem)] font-black leading-[1.4] tracking-[0.08em] text-brand-500">無料登録</h2>
+            <p className="mx-auto mt-6 max-w-xl text-[15px] leading-[2.1] tracking-[0.04em] text-ink/80 lg:mx-0">
+              ご登録のメールアドレスに、運営からのお知らせやシステムからの通知など、あなたの活動状況に応じた役立つ情報をメールで送ります。
+            </p>
           </Reveal>
           <Reveal variant="up" delay={150}>
           <div className="relative mx-auto w-full max-w-[25rem] ">
