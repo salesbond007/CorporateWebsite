@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SecuproMark } from "./SecuproMark";
 
 /*
@@ -37,64 +38,29 @@ function ActivityGlyph({ name }: { name: ActivityIcon }) {
   );
 }
 
-/** 人がつながるイラスト(中央にセキュプロ、まわりにメンバー) */
+/** コミュニティのイラスト(白い額に入れて、吹き出しを浮かべる) */
 function CommunityIllust() {
-  const people = [
-    { x: 60, y: 70, r: 26, c: "#F3CDD6" },
-    { x: 250, y: 52, r: 22, c: "#FBEAEE" },
-    { x: 290, y: 190, r: 28, c: "#F3CDD6" },
-    { x: 180, y: 280, r: 22, c: "#E4A0B0" },
-    { x: 40, y: 220, r: 24, c: "#FBEAEE" },
-  ];
-  const lines: [number, number][] = [
-    [0, 1],
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [4, 0],
-    [0, 2],
-    [1, 4],
-  ];
   return (
-    <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[16rem] sm:max-w-[22rem]">
-      <svg viewBox="0 0 330 330" className="absolute inset-0 h-full w-full">
-        <circle cx="165" cy="165" r="150" fill="none" stroke="#fff" strokeOpacity="0.15" strokeDasharray="3 8" />
-        {lines.map(([a, b]) => (
-          <line
-            key={`${a}-${b}`}
-            x1={people[a].x}
-            y1={people[a].y}
-            x2={people[b].x}
-            y2={people[b].y}
-            stroke="#fff"
-            strokeOpacity="0.25"
-            strokeWidth="1.5"
-          />
-        ))}
-        {people.map((p) => (
-          <line key={`c-${p.x}`} x1="165" y1="165" x2={p.x} y2={p.y} stroke="#fff" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 5" className="animate-dash-flow" />
-        ))}
-        {people.map((p, i) => (
-          <g key={i} className="animate-float-y" style={{ animationDelay: `${-i * 0.6}s`, transformBox: "fill-box" }}>
-            <circle cx={p.x} cy={p.y} r={p.r} fill={p.c} />
-            <circle cx={p.x} cy={p.y - p.r * 0.22} r={p.r * 0.3} fill="#7A1E35" />
-            <path
-              d={`M${p.x - p.r * 0.55} ${p.y + p.r * 0.6} a${p.r * 0.55} ${p.r * 0.5} 0 0 1 ${p.r * 1.1} 0z`}
-              fill="#7A1E35"
-            />
-          </g>
-        ))}
-      </svg>
-      {/* 中央のロゴ */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/40" />
-        <SecuproMark ring className="relative h-20 w-20 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]" />
+    <div className="relative mx-auto w-full max-w-xl">
+      <div
+        aria-hidden="true"
+        className="absolute -inset-5 -z-10 bg-[radial-gradient(closest-side,rgba(242,139,166,0.35),transparent)] blur-2xl"
+      />
+      <div className="group relative overflow-hidden bg-white p-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/20 sm:p-3">
+        <Image
+          src="/services/security-talent/community.webp"
+          alt="セキュリティ人材が集まり、ノートパソコンを囲んで話し合っている様子のイラスト"
+          width={1671}
+          height={941}
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          className="h-auto w-full transition duration-700 group-hover:scale-[1.03]"
+        />
       </div>
       {/* 吹き出し */}
-      <span className="absolute left-[30%] top-0 animate-float-y bg-white px-3 py-1.5 text-[11px] font-bold text-brand-500 shadow-lg [animation-delay:-1s]">
+      <span className="absolute -top-4 left-4 animate-float-y bg-white px-3 py-1.5 text-[12px] font-bold text-brand-500 shadow-lg ring-1 ring-brand-100 [animation-delay:-1s] sm:left-8">
         独立したいんです
       </span>
-      <span className="absolute bottom-[14%] right-0 animate-float-y bg-white px-3 py-1.5 text-[11px] font-bold text-brand-500 shadow-lg">
+      <span className="absolute -bottom-4 right-4 animate-float-y bg-[linear-gradient(135deg,#E0577D,#A83B57)] px-3 py-1.5 text-[12px] font-bold text-white shadow-lg sm:right-8">
         この案件、一緒にどう？
       </span>
     </div>
@@ -124,7 +90,7 @@ export function TalentCommunity({ joinHref }: { joinHref: string }) {
             参加無料
           </p>
           <p className="mt-6 text-[11px] tracking-[0.22em] text-[#F28BA6] [font-family:var(--font-lp-mono),ui-monospace,monospace]">
-            [04] ── COMMUNITY
+            [05] ── COMMUNITY
           </p>
           <h2 className="mt-2 text-[clamp(1.75rem,4vw,2.75rem)] font-black leading-[1.3] tracking-[0.02em]">
             セキュプロ
