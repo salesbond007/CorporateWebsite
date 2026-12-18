@@ -81,6 +81,10 @@ const config: Config = {
         xl4: "2.5rem",
       },
       keyframes: {
+        kenburns: {
+          "0%": { transform: "scale(1.08) translate3d(0,0,0)" },
+          "100%": { transform: "scale(1.16) translate3d(-1.5%,-1%,0)" },
+        },
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
@@ -161,6 +165,7 @@ const config: Config = {
         },
       },
       animation: {
+        kenburns: "kenburns 24s ease-in-out infinite alternate",
         "fade-up": "fadeUp 0.7s ease-out both",
         marquee: "marquee 34.6s linear infinite",
         wiggle: "wiggle 1.6s ease-in-out infinite",
