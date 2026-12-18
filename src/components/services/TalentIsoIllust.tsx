@@ -4,7 +4,7 @@
  * 01: 経歴カード → 企業へ提案 / 02: 盾と書類の確認 / 03: 昼は本業・夜は案件
  */
 
-type Scene = "create" | "defense" | "sidejob";
+type Scene = "create" | "defense" | "sidejob" | "proxy";
 
 const C = Math.cos(Math.PI / 6); // 0.866
 
@@ -432,6 +432,59 @@ function SceneSideJob() {
   );
 }
 
+/* ================================================================ 04 すべて代行 */
+
+function SceneProxy() {
+  const tasks = ["案件開拓", "単価交渉", "契約", "請求"];
+  return (
+    <g>
+      {/* 担当者の机(左奥) */}
+      <Box x={10} y={110} z={0} w={70} d={60} h={44} top="#FFFFFF" left="#EFE7EA" right="#E2D6DB" />
+      {/* 書類の山 */}
+      {[0, 1, 2].map((i) => (
+        <Box key={i} x={24} y={124} z={44 + i * 7} w={30} d={24} h={6} top="#FFFFFF" left={i % 2 ? "#F3CDD6" : "#E4A0B0"} right={i % 2 ? "#E9C3CE" : "#D07189"} />
+      ))}
+      <StandingAdvisor x={60} y={150} />
+
+      {/* 担当者が引き受ける仕事の札(順にチェックが入る) */}
+      {tasks.map((t, i) => (
+        <g key={t} transform={`translate(${196 + (i % 2) * 22},${54 + i * 40})`}>
+          <g className="animate-float-y" style={{ animationDelay: `${-i * 0.8}s`, animationDuration: "3.6s" }}>
+            <rect x="-6" y="-15" width="116" height="30" fill="#FFFFFF" stroke="#F3CDD6" />
+            <rect x="-6" y="-15" width="30" height="30" fill="#A83B57" />
+            <path
+              d="M2 0 l5 5 l9 -10"
+              stroke="#fff"
+              strokeWidth="3"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              strokeDasharray="1"
+              className="animate-draw"
+              style={{ animationDelay: `${0.4 + i * 0.5}s` }}
+            />
+            <text x="66" y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#4A1020">
+              {t}
+            </text>
+          </g>
+        </g>
+      ))}
+      {/* 札からあなたへ向かう点線 */}
+      <path d="M180 200 Q160 260 230 300" fill="none" stroke="#D07189" strokeWidth="2.5" strokeDasharray="6 6" className="animate-dash-flow" />
+
+      {/* 専門業務に集中するあなた */}
+      <Desk x={150} y={70} />
+      <Box x={196} y={92} z={57} w={30} d={40} h={2} top="#E6DBDF" left="#D6C8CE" right="#CBBCC2" />
+      <Box x={194} y={92} z={59} w={3} d={40} h={28} top="#5A1A2C" left="#4A1020" right="#3A0C19" />
+      <g transform={faceX(197.2, 130, 85)}>
+        <rect x="3" y="3" width="32" height="20" fill="#E4A0B0" className="animate-pulse" style={{ animationDuration: "2s" }} />
+      </g>
+      <SeatedWorker x={330} y={290} />
+    </g>
+  );
+}
+
 /** 時計(針が回る) */
 function Clock({ x, y }: { x: number; y: number }) {
   return (
@@ -466,16 +519,16 @@ export function TalentIsoIllust({ scene, className }: { scene: Scene; className?
           <stop offset="0" stopColor="#E0577D" />
           <stop offset="1" stopColor="#7A1E35" />
         </linearGradient>
-        <radialGradient id={`${id}-blob`} cx="0.3" cy="0.7" r="0.8">
+        <radialGradient id={`${id}-blob`} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#F3CDD6" stopOpacity="0.9" />
           <stop offset="1" stopColor="#F3CDD6" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* 背景のやわらかい形 */}
-      <path d="M-20 300 Q60 240 150 290 Q230 336 200 420 L-20 420z" fill={`url(#${id}-blob)`} className="animate-blob" style={{ transformBox: "fill-box", transformOrigin: "center" }} />
+      {/* 床のやわらかい影 */}
+      <ellipse cx="210" cy="330" rx="190" ry="70" fill={`url(#${id}-blob)`} />
 
-      {scene === "create" ? <SceneCreate /> : scene === "defense" ? <SceneDefense /> : <SceneSideJob />}
+      {scene === "create" ? <SceneCreate /> : scene === "defense" ? <SceneDefense /> : scene === "proxy" ? <SceneProxy /> : <SceneSideJob />}
     </svg>
   );
 }
