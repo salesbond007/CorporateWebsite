@@ -103,7 +103,7 @@ export default function LocaleLayout({
         </a>
         <div id="page-wrapper" className="overflow-x-clip">
           <Header locale={locale} dict={dict} />
-          <main id="main">{children}</main>
+          <main id="main" className="min-h-[70vh]">{children}</main>
           <HideOnLp>
             <Footer locale={locale} dict={dict} />
           </HideOnLp>
