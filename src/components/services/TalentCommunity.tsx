@@ -21,7 +21,7 @@ export function TalentCommunity({ joinHref }: { joinHref: string }) {
   ];
   return (
     <div className="relative">
-      <TalentSectionTitle en="COMMUNITY" ja="セキュプロコミュニティ" />
+      <TalentSectionTitle ja="セキュプロコミュニティ" />
 
       <Reveal variant="up" className="mt-12 md:mt-16">
         <div className="grid bg-white shadow-[0_30px_70px_-50px_rgba(122,30,53,0.5)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">

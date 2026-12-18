@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
-import { TalentIsoIllust } from "./TalentIsoIllust";
+import { TalentFlatIllust } from "./TalentFlatIllust";
 import { SCRIPT_FONT, SoftBlobs, TalentSectionTitle } from "./TalentSectionTitle";
 
 /*
@@ -10,22 +10,22 @@ import { SCRIPT_FONT, SoftBlobs, TalentSectionTitle } from "./TalentSectionTitle
 const reasons = [
   {
     no: "01",
-    title: "週1日から、希望の条件で",
-    text: "週1日のスポット案件から長期のフル稼働まで、多様な案件をご用意しています。働き方とご希望の報酬に合わせてご提案します。",
-    scene: "sidejob" as const,
+    title: "週2日から、希望の条件で",
+    text: "週2日からのスポット案件から長期のフル稼働まで、多様な案件をご用意しています。働き方とご希望の報酬に合わせてご提案します。",
+    scene: "calendar" as const,
   },
   {
     no: "02",
     title: "セキュリティ専門の案件だけを扱う",
     text: "セキュリティ領域に特化しているからこそ、多種多様な案件が集まります。一般的なIT案件サイトでは出会えない案件も、エンジニアからコンサルタントまで幅広くご紹介します。",
-    scene: "defense" as const,
+    scene: "magnifier" as const,
   },
   {
     no: "03",
     title: "案件は、セキュプロが取りにいく",
     text: "ご希望に合う案件が現時点でなくても、当社の営業担当が企業へ直接提案し、案件を創出します。※",
     note: "※ご希望に添えない場合もございます。",
-    scene: "create" as const,
+    scene: "proposal" as const,
   },
   {
     no: "04",
@@ -40,7 +40,7 @@ export function TalentReasons() {
     <div className="relative isolate">
       <SoftBlobs flip />
       <div className="px-4">
-        <TalentSectionTitle en="REASON" ja="セキュプロが選ばれる理由" />
+        <TalentSectionTitle ja="セキュプロが選ばれる理由" />
       </div>
 
       <ol className="mt-12 space-y-10 md:mt-16 md:space-y-14">
@@ -56,7 +56,7 @@ export function TalentReasons() {
                 variant="scale"
                 className={`mx-auto w-full max-w-[22rem] px-6 sm:max-w-[26rem] lg:max-w-[30rem] ${panelLeft ? "lg:order-2" : ""}`}
               >
-                <TalentIsoIllust scene={r.scene} className="block w-full" />
+                <TalentFlatIllust scene={r.scene} className="block w-full" />
               </Reveal>
 
               {/* 白いパネル(画面の端まで) */}

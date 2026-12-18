@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SecuproMark } from "@/components/services/SecuproMark";
 import { TalentCommunity } from "@/components/services/TalentCommunity";
 import { TalentIdeal } from "@/components/services/TalentIdeal";
+import { TalentProjects } from "@/components/services/TalentProjects";
 import { TalentReasons } from "@/components/services/TalentReasons";
 import { SoftBlobs, TalentSectionTitle } from "@/components/services/TalentSectionTitle";
 import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
@@ -51,7 +52,7 @@ export function generateMetadata({
     ...pageMetadata({
       title: "セキュリティ人材に特化した案件紹介エージェント｜セキュプロ",
       description:
-        "セキュプロは、セキュリティ人材に特化した案件紹介エージェントです。エンジニアからコンサルタントまで、1時間のスポット相談から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
+        "セキュプロは、セキュリティ人材に特化した案件紹介エージェントです。エンジニアからコンサルタントまで、短時間のスポット案件から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
       path: PATH,
       locale: params.locale,
     }),
@@ -191,6 +192,7 @@ export default function SecurityTalentPage({
                 { href: "#top", label: "トップ" },
                 { href: "#ideal", label: "理想の働き方" },
                 { href: "#reason", label: "選ばれる理由" },
+                { href: "#project", label: "プロジェクト" },
                 { href: "#community", label: "コミュニティ" },
                 { href: "#faq", label: "よくある質問" },
               ].map((n) => (
@@ -284,7 +286,7 @@ export default function SecurityTalentPage({
             <p className="mx-auto mt-7 max-w-xl animate-fade-up text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-ink/80 [animation-delay:0.6s] [text-shadow:0_1px_14px_rgba(255,255,255,0.95)] lg:mx-0">
               エンジニアからコンサルタントまで、
               <br />
-              1時間のスポット相談から
+              短時間のスポット案件から
               <br className="sm:hidden" />
               長期の高単価案件まで。
               <br />
@@ -294,23 +296,19 @@ export default function SecurityTalentPage({
             </p>
 
             {/* 下の登録フォームへ */}
-            <div id="hero-cta" className="mt-10 flex animate-fade-up flex-col items-center gap-3 [animation-delay:1.2s] sm:flex-row sm:justify-center lg:justify-start">
+            <div id="hero-cta" className="mt-10 animate-fade-up [animation-delay:1.2s]">
               <a
                 href={`#${FORM_ID}`}
-                className="inline-flex w-full items-center justify-center gap-2.5 bg-brand-500 px-9 py-5 text-[17px] font-black text-white transition-colors hover:bg-brand-600 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-4 bg-brand-500 px-10 py-5 text-white transition-colors hover:bg-brand-600 sm:w-auto sm:min-w-[22rem] sm:px-14 sm:py-6"
               >
-                無料で登録する
-                <span
-                  aria-hidden="true"
-                  className="grid h-7 w-7 place-items-center rounded-full bg-white/20"
-                >
+                <span className="flex flex-col items-center leading-tight">
+                  <span className="text-[clamp(1.15rem,2.2vw,1.4rem)] font-black tracking-[0.06em]">無料で登録する</span>
+                  <span className="mt-1.5 text-[12px] font-bold tracking-[0.04em] text-white/85">入力は3項目だけ・約1分</span>
+                </span>
+                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20 text-lg">
                   ↓
                 </span>
               </a>
-              <p className="text-[13px] font-bold text-ink/70">
-                <Icon name="spark" className="mr-1 inline h-3.5 w-3.5 text-[#F28BA6]" />
-                入力は3項目だけ・約1分
-              </p>
             </div>
           </div>
 
@@ -330,6 +328,25 @@ export default function SecurityTalentPage({
         <TalentReasons />
       </section>
 
+      {/* ========== 3.5 プロジェクト(案件の例) ========== */}
+      <section id="project" className="relative isolate scroll-mt-20 overflow-hidden py-20 md:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.045)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+        />
+        <Container>
+          <TalentSectionTitle ja="プロジェクト" lead="あなたのスキルを活かせる案件の一例です" />
+        </Container>
+        <Reveal variant="up" className="mt-10 md:mt-12">
+          <TalentProjects />
+        </Reveal>
+        <Container>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-[12px] leading-[1.9] text-ink/55">
+            ※掲載している案件はイメージです。単価・業務内容・稼働条件はいずれも例であり、実際の条件は案件やご経験により異なります。
+          </p>
+        </Container>
+      </section>
+
       {/* ========== 4. セキュプロコミュニティ ========== */}
       <section id="community" className="relative isolate scroll-mt-20 overflow-hidden py-20 md:py-28">
         <SoftBlobs />
@@ -345,7 +362,7 @@ export default function SecurityTalentPage({
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(122,30,53,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(122,30,53,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_top,black,transparent_80%)]"
         />
         <Container>
-          <TalentSectionTitle en="FAQ" ja="よくある質問" />
+          <TalentSectionTitle ja="よくある質問" />
           <Reveal variant="up" className="mt-10 md:mt-14">
             <TalentFaq />
           </Reveal>
