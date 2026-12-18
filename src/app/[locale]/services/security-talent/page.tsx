@@ -4,9 +4,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { SecuproMark } from "@/components/services/SecuproMark";
 import { TalentCommunity } from "@/components/services/TalentCommunity";
 import { TalentIdeal } from "@/components/services/TalentIdeal";
+import { TalentContract } from "@/components/services/TalentContract";
 import { TalentProjects } from "@/components/services/TalentProjects";
 import { TalentReasons } from "@/components/services/TalentReasons";
 import { SoftBlobs, TalentSectionTitle } from "@/components/services/TalentSectionTitle";
@@ -175,47 +175,48 @@ export default function SecurityTalentPage({
         }}
       />
       {/* ========== LPヘッダー ========== */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0E0407]/95 text-white backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 text-ink backdrop-blur">
         <Container className="flex h-14 items-center gap-3 md:h-16">
-          <a href="#top" className="flex shrink-0 items-center gap-2.5">
-            <SecuproMark ring className="h-9 w-9 md:h-10 md:w-10" />
-            <span className="leading-tight">
-              <span className="block whitespace-nowrap text-base font-black md:text-lg">セキュプロ</span>
-              <span className={`${MONO} hidden text-[9px] tracking-[0.18em] text-white/50 sm:block`}>
-                SECURITY TALENT AGENT
-              </span>
+          <a href="#top" className="flex shrink-0 items-center gap-2 transition-colors hover:text-brand-500">
+            <span className="whitespace-nowrap text-lg font-black tracking-[0.04em] md:text-xl">セキュプロ</span>
+            <span className="whitespace-nowrap border border-brand-500 px-1.5 py-px text-[10px] font-bold text-brand-500 md:text-[11px]">
+              個人向け
             </span>
           </a>
-          <nav aria-label="ページ内目次" className="ml-6 hidden lg:block">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="ページ内目次" className="ml-8 hidden lg:block">
+            <ul className="flex items-center gap-2">
               {[
-                { href: "#top", label: "トップ" },
-                { href: "#ideal", label: "理想の働き方" },
                 { href: "#reason", label: "選ばれる理由" },
-                { href: "#project", label: "プロジェクト" },
                 { href: "#community", label: "コミュニティ" },
                 { href: "#faq", label: "よくある質問" },
               ].map((n) => (
                 <li key={n.href}>
-                  <a
-                    href={n.href}
-                    className="px-3.5 py-2 text-sm font-bold text-white/65 transition hover:bg-white/10 hover:text-white"
-                  >
+                  <a href={n.href} className="px-3 py-2 text-sm font-bold text-ink transition-colors hover:text-brand-500">
                     {n.label}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <a
-            href={`#${FORM_ID}`}
-            className="ml-auto inline-flex h-10 items-center gap-1.5 bg-brand-500 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-600"
-          >
-            無料で登録する
-            <span aria-hidden="true">
-              →
-            </span>
-          </a>
+          <div className="ml-auto flex items-center gap-2 md:gap-3">
+            <a
+              href={localePath("/services/ciso", locale)}
+              className="inline-flex h-10 items-center whitespace-nowrap border border-ink/25 px-3 text-[13px] font-bold text-ink transition-colors hover:border-brand-500 hover:text-brand-500 md:px-4 md:text-sm"
+            >
+              法人の方<span className="hidden sm:inline">はこちら</span>
+            </a>
+            <a
+              href={`#${FORM_ID}`}
+              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap bg-brand-500 px-3 text-[13px] font-bold text-white transition-colors hover:bg-brand-600 md:px-5 md:text-sm"
+            >
+              <span>
+                無料で登録<span className="hidden sm:inline">する</span>
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline">
+                →
+              </span>
+            </a>
+          </div>
         </Container>
       </header>
 
@@ -344,6 +345,13 @@ export default function SecurityTalentPage({
           <p className="mx-auto mt-8 max-w-3xl text-center text-[12px] leading-[1.9] text-ink/55">
             ※掲載している案件はイメージです。単価・業務内容・稼働条件はいずれも例であり、実際の条件は案件やご経験により異なります。
           </p>
+        </Container>
+      </section>
+
+      {/* ========== 3.8 契約について ========== */}
+      <section id="contract" className="relative isolate scroll-mt-20 bg-[#F7F1F3] py-16 md:py-20">
+        <Container>
+          <TalentContract />
         </Container>
       </section>
 
