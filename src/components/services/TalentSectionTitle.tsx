@@ -25,7 +25,7 @@ export function TalentSectionTitle({
       {lead ? <p className="mt-4 text-[clamp(0.95rem,1.8vw,1.05rem)] font-medium leading-[1.9] tracking-[0.08em] text-ink/70">{lead}</p> : null}
       <span
         aria-hidden="true"
-        className="mx-auto mt-6 block h-px w-[min(34rem,80%)] border-t border-dotted border-ink/25"
+        className="mx-auto mt-6 block h-px w-[min(34rem,80%)] origin-center scale-x-0 border-t border-dotted border-ink/25 transition-transform delay-300 duration-1000 ease-out group-data-[visible=true]/reveal:scale-x-100"
       />
     </Reveal>
   );
@@ -35,7 +35,7 @@ export function TalentSectionTitle({
 export function SoftBlobs({ flip = false }: { flip?: boolean }) {
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${flip ? "-scale-x-100" : ""}`}>
-      <svg viewBox="0 0 400 300" className="absolute -right-24 -top-16 w-[28rem] max-w-[70vw] opacity-80">
+      <svg viewBox="0 0 400 300" className="absolute -right-24 -top-16 w-[28rem] max-w-[70vw] animate-blob opacity-80 motion-reduce:animate-none">
         <defs>
           <linearGradient id="blob-a" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#F3F3F3" />
@@ -44,7 +44,7 @@ export function SoftBlobs({ flip = false }: { flip?: boolean }) {
         </defs>
         <path d="M120 10 C 210 -20 330 10 380 80 C 420 140 390 240 300 270 C 220 296 180 230 130 200 C 70 165 10 140 30 80 C 45 40 80 22 120 10z" fill="url(#blob-a)" />
       </svg>
-      <svg viewBox="0 0 400 300" className="absolute -bottom-24 -left-28 w-[26rem] max-w-[65vw] opacity-70">
+      <svg viewBox="0 0 400 300" className="absolute -bottom-24 -left-28 w-[26rem] max-w-[65vw] animate-blob opacity-70 [animation-delay:-9s] motion-reduce:animate-none">
         <defs>
           <linearGradient id="blob-b" x1="0" y1="1" x2="1" y2="0">
             <stop offset="0" stopColor="#EFEFEF" />

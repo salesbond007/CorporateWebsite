@@ -29,7 +29,7 @@ export function generateMetadata({
     ...pageMetadata({
       title: "セキュリティ人材に特化した案件紹介エージェント｜セキュプロ",
       description:
-        "セキュプロは、セキュリティ人材に特化した案件紹介エージェントです。エンジニアからコンサルタントまで、短時間のスポット案件から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
+        "セキュプロは、セキュリティ人材に特化した案件紹介エージェントです。現場のエンジニアから、コンサルタント、CISOまで。短時間のスポット案件から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
       path: PATH,
       locale: params.locale,
     }),
@@ -232,7 +232,9 @@ export default function SecurityTalentPage({
             </h1>
 
             <p className="mx-auto mt-7 max-w-xl animate-fade-up text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-ink/80 [animation-delay:0.6s] [text-shadow:0_1px_14px_rgba(255,255,255,0.95)] lg:mx-0">
-              エンジニアからコンサルタントまで、
+              現場のエンジニアから、
+              <br className="sm:hidden" />
+              コンサルタント、CISOまで
               <br />
               短時間のスポット案件から
               <br className="sm:hidden" />

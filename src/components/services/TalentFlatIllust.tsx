@@ -109,6 +109,7 @@ function Plant({ x, y }: { x: number; y: number }) {
 function Tag({ x, y, w, label }: { x: number; y: number; w: number; label: string }) {
   return (
     <g transform={`translate(${x},${y})`}>
+      <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -4;0 0" dur="3.2s" repeatCount="indefinite" />
       <rect width={w} height="24" fill={WINE} />
       <text x={w / 2} y="16.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FFFFFF" letterSpacing="1">
         {label}
@@ -137,7 +138,10 @@ function SceneCalendar() {
       {/* 時計 */}
       <g transform="translate(76,74)">
         <circle r="22" fill="#FFFFFF" stroke={ROSE} strokeWidth="4" />
-        <path d="M0 -12 V0 L9 6" fill="none" stroke={WINE} strokeWidth="3" strokeLinecap="round" />
+        <path d="M0 0 L9 6" fill="none" stroke={WINE} strokeWidth="3" strokeLinecap="round" />
+        <path d="M0 -13 V0" fill="none" stroke={WINE} strokeWidth="3" strokeLinecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />
+        </path>
       </g>
       {/* カレンダー */}
       <g transform="translate(212,48)">

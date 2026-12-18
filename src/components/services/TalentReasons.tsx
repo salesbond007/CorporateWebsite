@@ -56,7 +56,9 @@ export function TalentReasons() {
                 variant="scale"
                 className={`mx-auto w-full max-w-[22rem] px-6 sm:max-w-[26rem] lg:max-w-[30rem] ${panelLeft ? "lg:order-2" : ""}`}
               >
-                <TalentFlatIllust scene={r.scene} className="block w-full" />
+                <div className="animate-float-y [animation-duration:6s] motion-reduce:animate-none" style={{ animationDelay: `${i * -1.5}s` }}>
+                  <TalentFlatIllust scene={r.scene} className="block w-full" />
+                </div>
               </Reveal>
 
               {/* 白いパネル(画面の端まで) */}
@@ -78,7 +80,7 @@ export function TalentReasons() {
                   </h3>
                   <span
                     aria-hidden="true"
-                    className={`${NUM_FONT} -mt-1 shrink-0 text-[2.6rem] leading-none text-brand-500 md:text-[3.25rem]`}
+                    className={`${NUM_FONT} -mt-1 shrink-0 translate-y-3 text-[2.6rem] leading-none text-brand-500 opacity-0 transition-all delay-500 duration-700 group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100 md:text-[3.25rem]`}
                   >
                     {r.no}
                   </span>
