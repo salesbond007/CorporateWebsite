@@ -11,6 +11,8 @@ type Props = {
   align?: "left" | "center";
   /** 狭いカラムに置く場合は "sm" */
   size?: "md" | "sm";
+  /** ページ見出しとして使う場合は "h1" */
+  as?: "h1" | "h2";
 };
 
 /**
@@ -24,6 +26,7 @@ export function SectionTitle({
   tone = "light",
   align = "left",
   size = "md",
+  as: Heading = "h2",
 }: Props) {
   const words = en.split(" ");
   let charIndex = 0;
@@ -33,7 +36,7 @@ export function SectionTitle({
       variant="none"
       className={cn(align === "center" && "text-center", className)}
     >
-      <h2
+      <Heading
         className={cn(
           "flex items-center gap-3 text-sm font-bold tracking-[0.12em] md:text-base",
           align === "center" && "justify-center",
@@ -45,7 +48,7 @@ export function SectionTitle({
           className="h-px w-10 origin-left scale-x-0 bg-current transition-transform delay-200 duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100"
         />
         {ja}
-      </h2>
+      </Heading>
       <p
         aria-hidden="true"
         className={cn(
