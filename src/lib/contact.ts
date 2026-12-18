@@ -277,13 +277,14 @@ export const talentAreaOptions = [
 
 /**
  * セキュリティ人材の案件紹介LP の登録フォーム。
- * お名前 / メールアドレス / 得意な領域
+ * 現在はメールアドレスのみ。お名前・得意な領域は任意(以前のフォームとの互換用)
  */
 export const talentRegisterSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")),
-  name: z.string().trim().min(1, "お名前を入力してください").max(100),
+  name: z.string().trim().max(100).optional().or(z.literal("")),
   email: z.string().trim().email("正しいメールアドレスを入力してください"),
-  area: z.enum(
+  area: z
+    .enum(
     [
       "engineering",
       "assessment",
@@ -293,8 +294,9 @@ export const talentRegisterSchema = z.object({
       "governance",
       "other",
     ],
-    { errorMap: () => ({ message: "得意な領域を選択してください" }) },
-  ),
+      { errorMap: () => ({ message: "得意な領域を選択してください" }) },
+    )
+    .optional(),
 });
 
 export type ProfessionalContactInput = z.infer<

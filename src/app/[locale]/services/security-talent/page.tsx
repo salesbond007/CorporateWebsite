@@ -101,32 +101,6 @@ function LightBackdrop() {
   );
 }
 
-/** 暗い背景の上のガラス風タグ */
-function Tag({
-  icon,
-  children,
-  delay = 0,
-  light = false,
-}: {
-  icon: IconName;
-  children: React.ReactNode;
-  delay?: number;
-  /** 明るい背景の上で使うとき */
-  light?: boolean;
-}) {
-  return (
-    <li
-      style={{ animationDelay: `${delay}ms` }}
-      className={`inline-flex animate-pop-in items-center gap-2 border py-1.5 pl-1.5 pr-4 text-[13px] font-bold backdrop-blur-md transition hover:-translate-y-0.5 ${light ? "border-brand-100 bg-white/85 text-ink hover:border-brand-300" : "border-white/[0.12] bg-white/[0.06] text-white/85 hover:border-[#F28BA6]/50 hover:bg-white/10"}`}
-    >
-      <span className="grid h-6 w-6 place-items-center rounded-full bg-[linear-gradient(135deg,#F28BA6,#A83B57)] text-white">
-        <Icon name={icon} className="h-3.5 w-3.5" />
-      </span>
-      {children}
-    </li>
-  );
-}
-
 /* ================================================================ ページ */
 
 export default function SecurityTalentPage({
@@ -279,7 +253,7 @@ export default function SecurityTalentPage({
               >
                 <span className="flex flex-col items-center leading-tight">
                   <span className="text-[clamp(1.15rem,2.2vw,1.4rem)] font-black tracking-[0.06em]">無料登録</span>
-                  <span className="mt-1.5 text-[12px] font-bold tracking-[0.04em] text-white/85">入力は3項目だけ・約1分</span>
+                  <span className="mt-1.5 text-[12px] font-bold tracking-[0.04em] text-white/85">メールアドレスだけで登録できます</span>
                 </span>
                 <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20 text-lg">
                   ↓
@@ -356,11 +330,6 @@ export default function SecurityTalentPage({
               <span className="text-brand-500">まずは無料で</span>
               ご紹介します
             </h2>
-            <ul className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
-              <Tag light icon="spark" delay={200}>入力は3項目だけ</Tag>
-              <Tag light icon="handshake" delay={300}>単価交渉もおまかせ</Tag>
-              <Tag light icon="clock" delay={400}>働き方はあなたに合わせて</Tag>
-            </ul>
           </Reveal>
           <Reveal variant="up" delay={150}>
           <div className="relative mx-auto w-full max-w-[25rem] ">
@@ -381,15 +350,9 @@ export default function SecurityTalentPage({
             />
             <div className="bg-[linear-gradient(150deg,#F28BA6,rgba(242,139,166,0.2)_45%,#A83B57)] p-px shadow-[0_40px_80px_-40px_rgba(122,30,53,0.45)]">
               <div className="relative bg-white p-6 md:p-8">
-                <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-bold tracking-[0.2em] text-brand-400">REGISTER</p>
-                  <p className="inline-flex items-center gap-1 bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
-                    <Icon name="spark" className="h-3 w-3" />
-                    3項目だけ
-                  </p>
-                </div>
+                <p className="text-[11px] font-bold tracking-[0.2em] text-brand-400">REGISTER</p>
                 <h3 className="mt-3 text-[1.35rem] font-black leading-snug text-ink">まずは無料で登録</h3>
-                <p className="mt-1 text-[13px] text-ink/60">あなたに合う案件をご紹介します</p>
+                <p className="mt-1 text-[13px] text-ink/60">メールアドレスだけで登録できます</p>
                 <div className="mt-6">
                   <TalentRegisterForm privacyHref={localePath("/privacy", locale)} />
                 </div>
