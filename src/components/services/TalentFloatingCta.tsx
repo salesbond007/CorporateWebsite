@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /**
- * 画面右下に常に出る「無料で登録する」ボタン。
+ * 画面右下に常に出る「無料登録」ボタン。
  * 登録フォームや、ファーストビューの登録ボタンが画面に入っている間だけ、重ならないように隠す。
  */
 export function TalentFloatingCta({
@@ -47,7 +47,7 @@ export function TalentFloatingCta({
         hidden ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      無料で登録する
+      無料登録
       <span
         aria-hidden="true"
         className="grid h-6 w-6 place-items-center rounded-full bg-white/20 text-sm"

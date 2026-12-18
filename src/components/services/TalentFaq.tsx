@@ -6,7 +6,7 @@
 export const talentFaqItems = [
   {
     q: "利用料金はかかりますか？",
-    a: "一切かかりません。登録、面談、案件のご案内、コミュニティへの参加まで、すべて無料でご利用いただけます。",
+    a: "一切かかりません。登録、面談、案件のご案内まで、すべて無料でご利用いただけます。",
   },
   {
     q: "リモート案件はありますか？",
@@ -26,11 +26,9 @@ export const talentFaqItems = [
   },
   {
     q: "独立を考えている段階でも相談できますか？",
-    a: "はい。セキュプロコミュニティでは、独立の相談や情報交換会も行っています。お気軽にご参加ください。",
+    a: "はい。独立に向けたご相談も承っています。まずはお気軽にご登録ください。",
   },
 ] as const;
-
-const MONO = "[font-family:var(--font-lp-mono),ui-monospace,monospace]";
 
 export function TalentFaq() {
   return (
@@ -43,7 +41,7 @@ export function TalentFaq() {
         >
           <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 md:px-7">
             <span
-              className={`${MONO} grid h-9 w-9 shrink-0 place-items-center bg-[linear-gradient(135deg,#E0577D,#7A1E35)] text-sm font-bold text-white shadow-[0_0_18px_-6px_rgba(224,87,125,0.8)]`}
+              className={`grid h-9 w-9 shrink-0 place-items-center bg-[linear-gradient(135deg,#E0577D,#7A1E35)] text-sm font-bold text-white shadow-[0_0_18px_-6px_rgba(224,87,125,0.8)]`}
             >
               Q
             </span>
@@ -61,7 +59,7 @@ export function TalentFaq() {
           </summary>
           <div className="flex gap-4 px-5 pb-6 group-open:animate-fade-up md:px-7">
             <span
-              className={`${MONO} grid h-9 w-9 shrink-0 place-items-center bg-brand-50 text-sm font-bold text-brand-500 ring-1 ring-brand-100`}
+              className={`grid h-9 w-9 shrink-0 place-items-center bg-brand-50 text-sm font-bold text-brand-500 ring-1 ring-brand-100`}
             >
               A
             </span>

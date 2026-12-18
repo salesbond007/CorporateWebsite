@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
-import { SCRIPT_FONT } from "./TalentSectionTitle";
+import { NUM_FONT } from "./TalentSectionTitle";
 
 /*
  * セキュリティ人材LP「時間も報酬も 納得できる働き方を」。
@@ -83,7 +83,7 @@ export function TalentIdeal() {
                   <div className={`relative ${right ? "pl-24 md:pl-32" : "pr-24 md:pr-32"}`}>
                     <span
                       aria-hidden="true"
-                      className={`${SCRIPT_FONT} pointer-events-none absolute top-1/2 -translate-y-1/2 select-none text-[5rem] leading-none text-ink/15 md:text-[7rem] ${
+                      className={`${NUM_FONT} pointer-events-none absolute top-1/2 -translate-y-1/2 select-none text-[3.75rem] leading-none text-ink/15 md:text-[5rem] ${
                         right ? "left-0" : "right-0"
                       }`}
                     >

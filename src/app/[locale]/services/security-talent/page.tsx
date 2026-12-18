@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Caveat, JetBrains_Mono } from "next/font/google";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { TalentCommunity } from "@/components/services/TalentCommunity";
 import { TalentIdeal } from "@/components/services/TalentIdeal";
 import { TalentContract } from "@/components/services/TalentContract";
 import { TalentProjects } from "@/components/services/TalentProjects";
@@ -19,29 +17,9 @@ import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-lp-mono",
-  display: "swap",
-});
-
 /** 手書き風の数字(01 など) */
-const script = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-lp-script",
-  display: "swap",
-});
-
 const PATH = "/services/security-talent";
 const FORM_ID = "register";
-/**
- * コミュニティの参加先。参加用のページ(Slack・Discord・申し込みフォームなど)ができたら差し替える。
- * それまではLP下部の登録フォームへ案内する。
- */
-const COMMUNITY_JOIN_HREF = `#${FORM_ID}`;
-
 export function generateMetadata({
   params,
 }: {
@@ -111,8 +89,6 @@ function Icon({ name, className }: { name: IconName; className?: string }) {
 
 /* ------------------------------------------------------------ 共通の部品 */
 
-/** 英字ラベル用の等幅フォント(ページのルートで --font-lp-mono を設定) */
-const MONO = "[font-family:var(--font-lp-mono),ui-monospace,monospace]";
 
 /** 暗い背景: オーロラ状の光 + グリッド線 + 奥行きのある床のグリッド */
 /** 薄いローズの、シンプルな背景 */
@@ -162,7 +138,7 @@ export default function SecurityTalentPage({
   const locale = params.locale;
 
   return (
-    <div className={`${mono.variable} ${script.variable} bg-[#FAF7F8] font-sans text-ink`}>
+    <div className={`bg-[#FAF7F8] font-sans text-ink`}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -187,7 +163,6 @@ export default function SecurityTalentPage({
             <ul className="flex items-center gap-2">
               {[
                 { href: "#reason", label: "選ばれる理由" },
-                { href: "#community", label: "コミュニティ" },
                 { href: "#faq", label: "よくある質問" },
               ].map((n) => (
                 <li key={n.href}>
@@ -210,7 +185,7 @@ export default function SecurityTalentPage({
               className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap bg-brand-500 px-3 text-[13px] font-bold text-white transition-colors hover:bg-brand-600 md:px-5 md:text-sm"
             >
               <span>
-                無料で登録<span className="hidden sm:inline">する</span>
+                無料登録
               </span>
               <span aria-hidden="true" className="hidden sm:inline">
                 →
@@ -303,7 +278,7 @@ export default function SecurityTalentPage({
                 className="inline-flex w-full items-center justify-center gap-4 bg-brand-500 px-10 py-5 text-white transition-colors hover:bg-brand-600 sm:w-auto sm:min-w-[22rem] sm:px-14 sm:py-6"
               >
                 <span className="flex flex-col items-center leading-tight">
-                  <span className="text-[clamp(1.15rem,2.2vw,1.4rem)] font-black tracking-[0.06em]">無料で登録する</span>
+                  <span className="text-[clamp(1.15rem,2.2vw,1.4rem)] font-black tracking-[0.06em]">無料登録</span>
                   <span className="mt-1.5 text-[12px] font-bold tracking-[0.04em] text-white/85">入力は3項目だけ・約1分</span>
                 </span>
                 <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20 text-lg">
@@ -352,14 +327,6 @@ export default function SecurityTalentPage({
       <section id="contract" className="relative isolate scroll-mt-20 bg-[#F7F1F3] py-16 md:py-20">
         <Container>
           <TalentContract />
-        </Container>
-      </section>
-
-      {/* ========== 4. セキュプロコミュニティ ========== */}
-      <section id="community" className="relative isolate scroll-mt-20 overflow-hidden py-20 md:py-28">
-        <SoftBlobs />
-        <Container>
-          <TalentCommunity joinHref={COMMUNITY_JOIN_HREF} />
         </Container>
       </section>
 
@@ -415,7 +382,7 @@ export default function SecurityTalentPage({
             <div className="bg-[linear-gradient(150deg,#F28BA6,rgba(242,139,166,0.2)_45%,#A83B57)] p-px shadow-[0_40px_80px_-40px_rgba(122,30,53,0.45)]">
               <div className="relative bg-white p-6 md:p-8">
                 <div className="flex items-center justify-between">
-                  <p className={`${MONO} text-[10px] tracking-[0.2em] text-brand-400`}>REGISTER</p>
+                  <p className="text-[11px] font-bold tracking-[0.2em] text-brand-400">REGISTER</p>
                   <p className="inline-flex items-center gap-1 bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-500">
                     <Icon name="spark" className="h-3 w-3" />
                     3項目だけ
