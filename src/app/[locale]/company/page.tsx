@@ -109,7 +109,7 @@ export default function CompanyPage({
             <span className="mx-2">/</span>
             <span className="text-ink/80">会社概要</span>
           </nav>
-          <SectionTitle en="Company" ja="会社概要" className="mt-12 md:mt-16" />
+          <SectionTitle en="Company" ja="会社概要" as="h1" className="mt-12 md:mt-16" />
           <Reveal variant="up" delay={300}>
             <p className="mt-8 max-w-2xl text-[15px] leading-[2] text-ink/75 md:text-base">
               「AI時代のセキュリティに、取り残される会社をなくす」を使命に、企業とセキュリティのプロをつなぐ会社です。
