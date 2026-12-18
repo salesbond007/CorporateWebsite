@@ -43,19 +43,14 @@ export function TalentFloatingCta({
       href={`#${targetId}`}
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : undefined}
-      className={`group fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 overflow-hidden bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] py-3.5 pl-5 pr-4 text-[15px] font-black text-white shadow-[0_18px_40px_-12px_rgba(122,30,53,0.9),0_0_0_1px_rgba(255,255,255,0.25)] transition duration-500 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-10px_rgba(224,87,125,0.95)] md:bottom-6 md:right-6 md:py-4 md:pl-6 md:text-base ${
-        hidden ? "pointer-events-none translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+      className={`fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 bg-brand-500 py-3.5 pl-5 pr-4 text-[15px] font-black text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.35)] transition-[opacity,background-color] duration-300 hover:bg-brand-600 md:bottom-6 md:right-6 md:py-4 md:pl-6 md:text-base ${
+        hidden ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-white/25" />
-      <span className="relative flex h-2 w-2" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-      </span>
       無料で登録する
       <span
         aria-hidden="true"
-        className="grid h-6 w-6 place-items-center rounded-full bg-white/20 text-sm transition-transform group-hover:translate-x-0.5"
+        className="grid h-6 w-6 place-items-center rounded-full bg-white/20 text-sm"
       >
         ↓
       </span>

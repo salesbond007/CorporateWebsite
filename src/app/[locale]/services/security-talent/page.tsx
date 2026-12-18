@@ -233,11 +233,10 @@ export default function SecurityTalentPage({
           </nav>
           <a
             href={`#${FORM_ID}`}
-            className="group relative ml-auto inline-flex h-10 items-center gap-1.5 overflow-hidden bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-5 text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(224,87,125,0.7)] transition hover:scale-[1.03] hover:shadow-[0_0_32px_-2px_rgba(224,87,125,0.9)]"
+            className="ml-auto inline-flex h-10 items-center gap-1.5 bg-brand-500 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-600"
           >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-white/25" />
             無料で登録する
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+            <span aria-hidden="true">
               →
             </span>
           </a>
@@ -269,22 +268,12 @@ export default function SecurityTalentPage({
         <Spotlight />
         <Container className="flex min-h-[calc(100svh-3.5rem)] items-center py-16 md:min-h-[44rem] md:py-24">
           {/* ---- コピー ---- */}
-          <div className="min-w-0 max-w-3xl text-center lg:text-left">
-            <p
-              className={`${MONO} inline-flex animate-pop-in items-center gap-2.5 border border-brand-100 bg-white/80 px-4 py-1.5 text-[11px] tracking-[0.2em] text-brand-500 backdrop-blur`}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F28BA6] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F28BA6]" />
-              </span>
-              FOR SECURITY PROFESSIONALS
-            </p>
-
-            <h1 className="mt-7 [word-break:auto-phrase]">
+          <div className="w-full min-w-0 max-w-3xl text-center lg:text-left">
+            <h1 className="[word-break:auto-phrase]">
               <span className="block overflow-hidden pb-2">
-                <span className="block animate-line-up text-[clamp(1.25rem,4.6vw,1.9rem)] font-bold leading-[1.5] tracking-[0.04em] text-ink [animation-delay:0.15s]">
-                  <span className="relative inline-block">
-                    セキュリティ人材
+                <span className="block animate-line-up text-[clamp(1.9rem,4.8vw,3.25rem)] font-black leading-[1.35] tracking-[0.02em] text-ink [animation-delay:0.15s]">
+                  <span className="relative inline-block text-brand-500">
+                    セキュリティ専門
                     {/* 手書き風の下線 */}
                     <svg
                       aria-hidden="true"
@@ -304,52 +293,42 @@ export default function SecurityTalentPage({
                       />
                     </svg>
                   </span>
-                  に特化した
+                  の
+                  <br className="sm:hidden" />
+                  案件を紹介
                 </span>
               </span>
               <span className="block overflow-hidden">
-                <span className="mt-1 block animate-line-up [animation-delay:0.35s]">
-                  <span className="block animate-gradient-pan bg-[linear-gradient(100deg,#7A1E35_0%,#A83B57_25%,#E0577D_50%,#A83B57_75%,#7A1E35_100%)] bg-[length:220%_auto] bg-clip-text pb-1 text-[clamp(2.2rem,8.4vw,4rem)] lg:whitespace-nowrap font-black leading-[1.2] tracking-[0.01em] text-transparent">
-                    案件紹介
-                    <br className="sm:hidden" />
-                    エージェント
-                  </span>
+                <span className="mt-3 block animate-line-up text-[clamp(1.05rem,2.4vw,1.5rem)] font-bold leading-[1.6] text-ink [animation-delay:0.35s]">
+                  案件探しから単価交渉まで
+                  <br className="sm:hidden" />
+                  一気通貫でサポート
                 </span>
               </span>
             </h1>
 
             <p className="mx-auto mt-7 max-w-xl animate-fade-up text-[clamp(0.95rem,1.6vw,1.075rem)] font-medium leading-[2] text-ink/80 [animation-delay:0.6s] [text-shadow:0_1px_14px_rgba(255,255,255,0.95)] lg:mx-0">
-              <span className="font-bold text-ink">エンジニアからコンサルタントまで。</span>
+              エンジニアからコンサルタントまで、
               <br />
-              1時間のスポット相談から、
+              1時間のスポット相談から
               <br className="sm:hidden" />
               長期の高単価案件まで。
               <br />
-              案件探しから単価交渉まで
+              ご経験とご希望の働き方に合わせて、
               <br className="sm:hidden" />
-              一気通貫でサポートし、
-              <br />
-              <span className="font-bold text-brand-500">働き方はあなたに合わせます。</span>
+              案件をご紹介します。
             </p>
-
-            <ul className="mt-9 flex flex-wrap justify-center gap-2 lg:justify-start">
-              <Tag light icon="code" delay={850}>エンジニア</Tag>
-              <Tag light icon="briefcase" delay={950}>コンサルタント</Tag>
-              <Tag light icon="clock" delay={1050}>1時間のスポット相談</Tag>
-              <Tag light icon="yen" delay={1150}>長期の高単価案件</Tag>
-            </ul>
 
             {/* 下の登録フォームへ */}
             <div id="hero-cta" className="mt-10 flex animate-fade-up flex-col items-center gap-3 [animation-delay:1.2s] sm:flex-row sm:justify-center lg:justify-start">
               <a
                 href={`#${FORM_ID}`}
-                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-9 py-5 text-[17px] font-black text-white shadow-[0_0_40px_-6px_rgba(224,87,125,0.9)] ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:shadow-[0_0_52px_-4px_rgba(224,87,125,1)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2.5 bg-brand-500 px-9 py-5 text-[17px] font-black text-white transition-colors hover:bg-brand-600 sm:w-auto"
               >
-                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-white/25" />
                 無料で登録する
                 <span
                   aria-hidden="true"
-                  className="grid h-7 w-7 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-y-0.5"
+                  className="grid h-7 w-7 place-items-center rounded-full bg-white/20"
                 >
                   ↓
                 </span>

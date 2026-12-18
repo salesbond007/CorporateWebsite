@@ -192,18 +192,13 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
       <button
         type="submit"
         disabled={sending}
-        className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden bg-[linear-gradient(135deg,#A83B57_0%,#7A1E35_55%,#61162A_100%)] px-6 py-4 text-base font-black tracking-wide text-white shadow-[0_14px_30px_-12px_rgba(122,30,53,0.75)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-12px_rgba(122,30,53,0.85)] disabled:cursor-wait disabled:opacity-70"
+        className="mt-2 flex w-full items-center justify-center gap-2 bg-brand-500 px-6 py-4 text-base font-black tracking-wide text-white transition-colors hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
       >
-        {/* 光が流れるハイライト */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-sheen bg-white/20"
-        />
         {sending ? "送信中…" : "無料で登録する"}
         {sending ? null : (
           <span
             aria-hidden="true"
-            className="grid h-6 w-6 place-items-center rounded-full bg-white/20 text-sm transition-transform group-hover:translate-x-0.5"
+            className="grid h-6 w-6 place-items-center rounded-full bg-white/20 text-sm"
           >
             →
           </span>
