@@ -4,6 +4,7 @@ import { Noto_Sans_JP } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/layout/Header";
+import { HideOnLp } from "@/components/layout/HideOnLp";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -103,7 +104,9 @@ export default function LocaleLayout({
         <div id="page-wrapper" className="overflow-x-clip">
           <Header locale={locale} dict={dict} />
           <main id="main">{children}</main>
-          <Footer locale={locale} dict={dict} />
+          <HideOnLp>
+            <Footer locale={locale} dict={dict} />
+          </HideOnLp>
         </div>
         <ScrollProgress />
         <JsonLd

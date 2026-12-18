@@ -10,6 +10,7 @@ import { TalentReasons } from "@/components/services/TalentReasons";
 import { SoftBlobs, TalentSectionTitle } from "@/components/services/TalentSectionTitle";
 import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LpFooter } from "@/components/services/LpFooter";
 import { TalentFloatingCta } from "@/components/services/TalentFloatingCta";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
 import { pageMetadata } from "@/lib/seo";
@@ -149,9 +150,12 @@ export default function SecurityTalentPage({
           <div className="ml-auto flex items-center gap-2 md:gap-3">
             <a
               href={localePath("/services/ciso", locale)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-10 items-center whitespace-nowrap border border-ink/25 px-3 text-[13px] font-bold text-ink transition-colors hover:border-brand-500 hover:text-brand-500 md:px-4 md:text-sm"
             >
               法人の方<span className="hidden sm:inline">はこちら</span>
+              <span className="sr-only">(新しいタブで開く)</span>
             </a>
             <a
               href={`#${FORM_ID}`}
@@ -356,6 +360,18 @@ export default function SecurityTalentPage({
       </section>
 
       <TalentFloatingCta targetId={FORM_ID} hideWhileVisibleId="hero-cta" />
+
+      <LpFooter
+        audience="個人向け"
+        links={[
+          { href: "#reason", label: "選ばれる理由" },
+          { href: "#project", label: "案件例" },
+          { href: "#faq", label: "よくある質問" },
+          { href: `#${FORM_ID}`, label: "無料登録" },
+        ]}
+        cross={{ href: localePath("/services/ciso", locale), label: "法人の方はこちら" }}
+        operatorHref={localePath("/", locale)}
+      />
     </div>
   );
 }

@@ -13,9 +13,12 @@ export type LpNavItem = { href: string; label: string };
 export function LpNav({
   items,
   variant,
+  align = "right",
 }: {
   items: LpNavItem[];
   variant: "desktop" | "mobile";
+  /** PC表示の位置。"left" はロゴのすぐ右に並べる */
+  align?: "right" | "left";
 }) {
   const [active, setActive] = useState<string | null>(null);
   const listRef = useRef<HTMLUListElement | null>(null);
@@ -53,7 +56,7 @@ export function LpNav({
 
   if (variant === "desktop") {
     return (
-      <nav aria-label="ページ内メニュー" className="ml-auto hidden lg:block">
+      <nav aria-label="ページ内メニュー" className={`${align === "left" ? "ml-6 xl:ml-8" : "ml-auto"} hidden lg:block`}>
         <ul className="flex items-center">
           {items.map((n) => (
             <li key={n.href}>
