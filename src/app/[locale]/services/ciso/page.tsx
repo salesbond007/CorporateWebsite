@@ -15,7 +15,7 @@ import {
 import { CisoIssueMap } from "@/components/services/CisoIssueMap";
 import { CisoHeroWorries } from "@/components/services/CisoHeroWorries";
 import { CisoHeroBg } from "@/components/services/CisoHeroBg";
-import { SecuproMark } from "@/components/services/SecuproMark";
+import { LpFooter } from "@/components/services/LpFooter";
 import { AiCheckForm } from "@/components/contact/AiCheckForm";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -228,32 +228,32 @@ export default function CisoPage({ params }: { params: { locale: string } }) {
       />
 
       {/* ========== 1. ヘッダー ========== */}
-      <header className="sticky top-0 z-40 border-b border-[#EEE5E8] bg-white/95 backdrop-blur">
-        <Container className="flex h-16 items-center gap-4 md:h-[4.5rem] xl:gap-6">
-          <a href="#top" className="flex shrink-0 items-center gap-2.5">
-            <SecuproMark className="h-10 w-10" />
-            <span className="leading-tight">
-              <span className="block whitespace-nowrap text-base font-black text-ink sm:text-lg">
-                セキュプロ
-              </span>
-              <span className="hidden text-[10px] font-bold text-ink/55 sm:block lg:hidden xl:block">
-                情報セキュリティのプロ人材活用サービス
-              </span>
+      <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 text-ink backdrop-blur">
+        <Container className="flex h-14 items-center gap-3 md:h-16 xl:gap-6">
+          <a href="#top" className="flex shrink-0 items-center gap-2 transition-colors hover:text-brand-500">
+            <span className="whitespace-nowrap text-lg font-black tracking-[0.04em] md:text-xl">セキュプロ</span>
+            <span className="whitespace-nowrap border border-brand-500 px-1.5 py-px text-[10px] font-bold text-brand-500 md:text-[11px]">
+              法人向け
             </span>
           </a>
-          <LpNav items={nav} variant="desktop" />
-          <a
-            href={localePath("/services/security-talent", locale)}
-            className="ml-auto inline-flex h-10 shrink-0 items-center whitespace-nowrap border border-ink/25 px-3 text-[13px] font-bold text-ink transition-colors hover:border-[#E64A2E] hover:text-[#E64A2E] sm:px-4 sm:text-sm lg:ml-2"
-          >
-            個人の方<span className="hidden sm:inline">はこちら</span>
-          </a>
-          <a
-            href={`#${FORM_ID}`}
-            className="inline-flex h-10 shrink-0 items-center rounded-none bg-[linear-gradient(100deg,#FF7A55,#E64A2E)] px-4 text-sm font-bold text-white shadow-[0_8px_18px_-10px_rgba(230,74,46,0.9)] sm:px-5 lg:ml-2"
-          >
-            無料相談
-          </a>
+          <LpNav items={nav} variant="desktop" align="left" />
+          <div className="ml-auto flex items-center gap-2 md:gap-3">
+            <a
+              href={localePath("/services/security-talent", locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center whitespace-nowrap border border-ink/25 px-3 text-[13px] font-bold text-ink transition-colors hover:border-brand-500 hover:text-brand-500 md:px-4 md:text-sm"
+            >
+              個人の方<span className="hidden sm:inline">はこちら</span>
+              <span className="sr-only">(新しいタブで開く)</span>
+            </a>
+            <a
+              href={`#${FORM_ID}`}
+              className="inline-flex h-10 items-center whitespace-nowrap bg-brand-500 px-3 text-[13px] font-bold text-white transition-colors hover:bg-brand-600 md:px-5 md:text-sm"
+            >
+              無料相談
+            </a>
+          </div>
         </Container>
         <LpNav items={nav} variant="mobile" />
       </header>
@@ -543,6 +543,13 @@ export default function CisoPage({ params }: { params: { locale: string } }) {
           無料相談
         </span>
       </a>
+
+      <LpFooter
+        audience="法人向け"
+        links={nav.filter((n) => n.href !== "#top")}
+        cross={{ href: localePath("/services/security-talent", locale), label: "個人の方はこちら" }}
+        operatorHref={localePath("/", locale)}
+      />
     </div>
   );
 }
