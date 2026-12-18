@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 const inputClass =
-  "w-full border border-[#EADDE1] bg-[#FDFAFB] px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-400/15";
+  "w-full border border-[#DDDDDD] bg-[#FAFAFA] px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10";
 
 function Label({ text, htmlFor }: { text: string; htmlFor: string }) {
   return (
@@ -13,7 +13,7 @@ function Label({ text, htmlFor }: { text: string; htmlFor: string }) {
       className="mb-1.5 flex items-center gap-2 text-[13px] font-bold text-ink"
     >
       {text}
-      <span className="bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-500">
+      <span className="bg-[#F2F2F2] px-2 py-0.5 text-[10px] font-bold text-brand-500">
         必須
       </span>
     </label>
@@ -75,7 +75,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
   if (sent) {
     return (
       <div className="py-8 text-center" role="status">
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-50 text-brand-500">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#F2F2F2] text-brand-500">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M5 12l5 5L20 7"
@@ -125,7 +125,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
       />
 
       {error ? (
-        <p role="alert" className="bg-brand-50 px-3 py-2 text-sm font-bold text-brand-600">
+        <p role="alert" className="bg-[#F2F2F2] px-3 py-2 text-sm font-bold text-brand-600">
           {error}
         </p>
       ) : null}

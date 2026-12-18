@@ -80,7 +80,7 @@ function Link({ label, strong = false }: { label: string; strong?: boolean }) {
 export function TalentContract() {
   return (
     <Reveal variant="up">
-      <div className="grid items-center gap-10 bg-white px-6 py-10 shadow-[0_30px_60px_-50px_rgba(122,30,53,0.4)] sm:px-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-12 lg:px-14">
+      <div className="grid items-center gap-10 bg-white px-6 py-10 shadow-[0_30px_60px_-50px_rgba(0,0,0,0.3)] sm:px-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-12 lg:px-14">
         <div>
           <h2 className="text-[clamp(1.4rem,3vw,1.85rem)] font-black tracking-[0.08em] text-ink">契約について</h2>
           <p className="mt-6 text-[15px] leading-[2.1] tracking-[0.05em] text-ink/80">

@@ -43,7 +43,7 @@ export function TalentIdeal() {
   return (
     <div className="relative">
       <Reveal variant="up" className="text-center">
-        <h2 className="bg-[linear-gradient(100deg,#7A1E35,#B23A5C_55%,#D2667F)] bg-clip-text text-[clamp(1.9rem,5vw,3.1rem)] font-black leading-[1.4] tracking-[0.06em] text-transparent">
+        <h2 className="text-[clamp(1.9rem,5vw,3.1rem)] font-black leading-[1.4] tracking-[0.06em] text-ink">
           時間も報酬も
           <br />
           納得できる働き方を
@@ -62,7 +62,7 @@ export function TalentIdeal() {
                   className={`${right ? "lg:order-2" : ""}`}
                 >
                   <div
-                    className={`relative aspect-[16/9] overflow-hidden bg-[#F3E6EA] lg:aspect-[2/1] ${
+                    className={`relative aspect-[16/9] overflow-hidden bg-[#EEEEEE] lg:aspect-[2/1] ${
                       right
                         ? "[clip-path:polygon(6%_0,100%_0,100%_100%,0_100%)]"
                         : "[clip-path:polygon(0_0,100%_0,94%_100%,0_100%)]"
@@ -96,7 +96,7 @@ export function TalentIdeal() {
                       <span className="relative isolate mr-2 inline-block px-4 py-0.5 text-white">
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 -z-10 -skew-x-12 bg-[linear-gradient(100deg,#7A1E35,#C2416A)]"
+                          className="absolute inset-0 -z-10 -skew-x-12 bg-brand-500"
                         />
                         {it.mark}
                       </span>

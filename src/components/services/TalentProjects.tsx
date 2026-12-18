@@ -58,7 +58,7 @@ function ProjectCard({ p, active }: { p: Project; active: boolean }) {
   return (
     <article
       className={`flex h-full flex-col border border-ink/10 bg-white px-6 py-7 transition-[opacity,box-shadow] duration-500 sm:px-9 sm:py-8 ${
-        active ? "opacity-100 shadow-[0_30px_60px_-40px_rgba(122,30,53,0.45)]" : "opacity-55"
+        active ? "opacity-100 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.3)]" : "opacity-55"
       }`}
     >
       <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.1em]">
@@ -94,7 +94,7 @@ function ProjectCard({ p, active }: { p: Project; active: boolean }) {
       </ul>
 
       <p className="mt-6 text-[14px] font-black tracking-[0.1em] text-ink">業務内容</p>
-      <p className="mt-2 flex-1 bg-[#F4F1F2] px-5 py-4 text-[13.5px] leading-[1.9] tracking-[0.04em] text-ink/75">・{p.desc}</p>
+      <p className="mt-2 flex-1 bg-[#F5F5F5] px-5 py-4 text-[13.5px] leading-[1.9] tracking-[0.04em] text-ink/75">・{p.desc}</p>
     </article>
   );
 }
