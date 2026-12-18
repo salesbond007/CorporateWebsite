@@ -514,7 +514,7 @@ export default function SecurityTalentPage({
       </section>
 
       {/* ========== 4. 収入アップ ========== */}
-      <section id="income" className="relative isolate scroll-mt-20 overflow-hidden bg-white py-20 md:py-28">
+      <section id="income" className="relative isolate scroll-mt-20 overflow-hidden bg-white py-14 md:py-20">
         <Container>
           <TalentIncome />
         </Container>
@@ -537,7 +537,7 @@ export default function SecurityTalentPage({
         />
         <Container>
           <Reveal variant="blur" className="text-center">
-            <Eyebrow no="06" en="FAQ" />
+            <Eyebrow no="05" en="FAQ" />
             <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5]">
               よくある<span className="text-brand-500">質問</span>
             </h2>
@@ -554,7 +554,7 @@ export default function SecurityTalentPage({
         <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16">
           <Reveal variant="blur" className="text-center lg:text-left">
             <div className="lg:[&>div]:items-start">
-              <Eyebrow no="07" en="REGISTER" ja="無料登録" />
+              <Eyebrow no="06" en="REGISTER" ja="無料登録" />
             </div>
             <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5] [word-break:auto-phrase]">
               あなたに合う案件を、

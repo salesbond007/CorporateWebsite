@@ -90,7 +90,7 @@ export function TalentCommunity({ joinHref }: { joinHref: string }) {
             参加無料
           </p>
           <p className="mt-6 text-[11px] tracking-[0.22em] text-[#F28BA6] [font-family:var(--font-lp-mono),ui-monospace,monospace]">
-            [05] ── COMMUNITY
+            [04] ── COMMUNITY
           </p>
           <h2 className="mt-2 text-[clamp(1.75rem,4vw,2.75rem)] font-black leading-[1.3] tracking-[0.02em]">
             セキュプロ
