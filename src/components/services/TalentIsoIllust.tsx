@@ -1,7 +1,7 @@
 /*
  * セキュリティ人材LP「セキュプロの強み」のアイソメトリック(斜め上から見た立体)イラスト。
- * いただいた参考画像(大きな画面・チェックマーク・説明する人・デスクで作業する人)の構図をもとに、
- * セキュプロのワインレッドの配色でオリジナルに描いている。
+ * いただいた参考画像のタッチをもとに、3つの理由それぞれで違う場面をオリジナルに描いている。
+ * 01: 経歴カード → 企業へ提案 / 02: 盾と書類の確認 / 03: 昼は本業・夜は案件
  */
 
 type Scene = "create" | "defense" | "sidejob";
@@ -62,6 +62,12 @@ function Box({
 function faceX(x: number, yLeft: number, zTop: number) {
   const [X, Y] = iso(x, yLeft, zTop);
   return `matrix(${C.toFixed(3)},-0.5,0,1,${X.toFixed(1)},${Y.toFixed(1)})`;
+}
+
+/** y = 一定 の面(左前を向いた縦の面)に平面の絵を貼るための変換。u: 左端から右へ, v: 上端から下へ */
+function faceY(y: number, xLeft: number, zTop: number) {
+  const [X, Y] = iso(xLeft, y, zTop);
+  return `matrix(${C.toFixed(3)},0.5,0,1,${X.toFixed(1)},${Y.toFixed(1)})`;
 }
 
 /* ------------------------------------------------------------ 人物(平面) */
@@ -159,66 +165,7 @@ function CheckBadge({ x, y, delay = "0s" }: { x: number; y: number; delay?: stri
   );
 }
 
-/** デスク(天板 + 脚)とモニター。モニターの中のタイルが順に光る */
-function DeskWithMonitor({ x, y }: { x: number; y: number }) {
-  const legs: [number, number][] = [
-    [x + 2, y + 2],
-    [x + 104, y + 2],
-    [x + 2, y + 66],
-    [x + 104, y + 66],
-  ];
-  return (
-    <g>
-      {legs.map(([lx, ly]) => (
-        <Box key={`${lx}-${ly}`} x={lx} y={ly} z={0} w={4} d={4} h={52} top="#EFE7EA" left="#E2D6DB" right="#D6C8CE" />
-      ))}
-      <Box x={x} y={y} z={52} w={110} d={72} h={5} top="#FFFFFF" left="#EFE7EA" right="#E2D6DB" />
-      {/* キーボード */}
-      <Box x={x + 56} y={y + 12} z={57} w={20} d={34} h={2} top="#E6DBDF" left="#D6C8CE" right="#CBBCC2" />
-      {/* マウス */}
-      <Box x={x + 62} y={y + 2} z={57} w={8} d={6} h={2} top="#F3CDD6" left="#E4A0B0" right="#D07189" />
-      {/* モニター(スタンド・画面) */}
-      <Box x={x + 26} y={y + 20} z={57} w={6} d={6} h={18} top="#D6C8CE" left="#CBBCC2" right="#BFAFB6" />
-      <Box x={x + 20} y={y - 2} z={70} w={6} d={52} h={40} top="#5A1A2C" left="#4A1020" right="#3A0C19" />
-      <g transform={faceX(x + 26.2, y + 47, 106)}>
-        {[0, 1, 2, 3].map((i) => (
-          <rect
-            key={i}
-            x={4 + (i % 2) * 22}
-            y={4 + Math.floor(i / 2) * 15}
-            width="19"
-            height="12"
-            fill="#E4A0B0"
-            className="animate-pulse"
-            style={{ animationDelay: `${i * 0.35}s`, animationDuration: "2.4s" }}
-          />
-        ))}
-      </g>
-    </g>
-  );
-}
-
-/** 大きな画面(奥に立つ)。中身は場面ごとに変える */
-function BigScreen({ children }: { children: React.ReactNode }) {
-  // 画面の左右(y): 200 → 40 / 高さ(z): 0 → 190
-  return (
-    <g>
-      <Box x={0} y={40} z={0} w={10} d={160} h={190} top="#C97E93" left="#B7627A" right="#D07189" />
-      {/* 画面の枠と白い面 */}
-      <g transform={faceX(10.1, 200, 190)}>
-        <rect x="6" y="6" width="148" height="178" fill="#E4A0B0" />
-        <rect x="12" y="14" width="136" height="150" fill="#FFFFFF" />
-        <rect x="12" y="14" width="136" height="14" fill="#FBEAEE" />
-        {[0, 1, 2].map((i) => (
-          <circle key={i} cx={20 + i * 8} cy="21" r="2.4" fill="#E4A0B0" />
-        ))}
-        {children}
-      </g>
-    </g>
-  );
-}
-
-/** 画面の中の、順に書かれていく線 */
+/** 順に書かれていく線 */
 function TypingLine({ x, y, w, delay, color = "#E4A0B0" }: { x: number; y: number; w: number; delay: number; color?: string }) {
   return (
     <line
@@ -236,99 +183,267 @@ function TypingLine({ x, y, w, delay, color = "#E4A0B0" }: { x: number; y: numbe
   );
 }
 
-/* ------------------------------------------------------------ 場面 */
-
-function ScreenCreate() {
-  // 経歴カード → 企業へ提案
+/** 机の脚と天板 */
+function Desk({ x, y }: { x: number; y: number }) {
+  const legs: [number, number][] = [
+    [x + 2, y + 2],
+    [x + 104, y + 2],
+    [x + 2, y + 66],
+    [x + 104, y + 66],
+  ];
   return (
     <g>
-      <circle cx="34" cy="50" r="11" fill="#F3CDD6" />
-      <circle cx="34" cy="47" r="4" fill="#A83B57" />
-      <path d="M26 58 Q34 51 42 58z" fill="#A83B57" />
-      <TypingLine x={52} y={45} w={70} delay={0} color="#D07189" />
-      <TypingLine x={52} y={56} w={48} delay={0.3} />
-      <TypingLine x={24} y={80} w={104} delay={0.6} />
-      <TypingLine x={24} y={92} w={84} delay={0.9} />
-      <TypingLine x={24} y={104} w={96} delay={1.2} />
-      <rect x="24" y="122" width="58" height="22" fill="#A83B57" />
-      <path d="M36 133h30M60 128l6 5-6 5" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {legs.map(([lx, ly]) => (
+        <Box key={`${lx}-${ly}`} x={lx} y={ly} z={0} w={4} d={4} h={52} top="#EFE7EA" left="#E2D6DB" right="#D6C8CE" />
+      ))}
+      <Box x={x} y={y} z={52} w={110} d={72} h={5} top="#FFFFFF" left="#EFE7EA" right="#E2D6DB" />
     </g>
   );
 }
 
-function ScreenDefense() {
-  // 盾のアイコン + チェックリスト
+/* ================================================================ 01 経歴から案件をつくる */
+
+function SceneCreate() {
   return (
     <g>
-      <path d="M44 38 l16 6 v12 c0 10 -7 17 -16 21 c-9 -4 -16 -11 -16 -21 v-12z" fill="#A83B57" />
-      <path d="M37 56 l5 5 l9 -10" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <TypingLine x={70} y={48} w={56} delay={0} color="#D07189" />
-      <TypingLine x={70} y={60} w={40} delay={0.3} />
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <rect x="24" y={92 + i * 20} width="11" height="11" fill="#FBEAEE" stroke="#E4A0B0" />
+      {/* 経歴カード(奥に立つパネル) */}
+      <Box x={0} y={60} z={0} w={8} d={140} h={150} top="#E9C3CE" left="#D9A5B4" right="#E4A0B0" />
+      <g transform={faceX(8.1, 200, 150)}>
+        <rect x="6" y="6" width="128" height="138" fill="#FFFFFF" />
+        <rect x="6" y="6" width="128" height="30" fill="#FBEAEE" />
+        <circle cx="30" cy="40" r="15" fill="#F3CDD6" stroke="#fff" strokeWidth="3" />
+        <circle cx="30" cy="36" r="5.5" fill="#A83B57" />
+        <path d="M20 50 Q30 40 40 50z" fill="#A83B57" />
+        <TypingLine x={52} y={46} w={62} delay={0} color="#D07189" />
+        <TypingLine x={18} y={70} w={96} delay={0.3} />
+        <TypingLine x={18} y={82} w={74} delay={0.6} />
+        {/* スキルのタグ */}
+        {[0, 1, 2].map((i) => (
+          <rect
+            key={i}
+            x={18 + i * 34}
+            y="98"
+            width="28"
+            height="12"
+            fill={i === 0 ? "#A83B57" : "#F3CDD6"}
+            className="animate-pulse"
+            style={{ animationDelay: `${i * 0.4}s`, animationDuration: "2.4s" }}
+          />
+        ))}
+        <TypingLine x={18} y={124} w={88} delay={0.9} />
+      </g>
+
+      {/* 企業のビル */}
+      <Box x={150} y={-30} z={0} w={60} d={60} h={170} top="#F3CDD6" left="#FFFFFF" right="#F1E4E8" />
+      <g transform={faceY(30, 150, 170)}>
+        {Array.from({ length: 12 }).map((_, i) => (
+          <rect
+            key={i}
+            x={8 + (i % 3) * 17}
+            y={14 + Math.floor(i / 3) * 34}
+            width="11"
+            height="22"
+            fill="#E4A0B0"
+            className="animate-pulse"
+            style={{ animationDelay: `${(i % 5) * 0.45}s`, animationDuration: "3s" }}
+          />
+        ))}
+      </g>
+      <g transform={faceX(210, 30, 170)}>
+        {Array.from({ length: 12 }).map((_, i) => (
+          <rect key={i} x={8 + (i % 3) * 17} y={14 + Math.floor(i / 3) * 34} width="11" height="22" fill="#D9A5B4" />
+        ))}
+      </g>
+      <Box x={170} y={-10} z={170} w={20} d={20} h={14} top="#E4A0B0" left="#D07189" right="#B7627A" />
+
+      {/* 経歴 → 企業へ、提案書が飛んでいく */}
+      <path id="create-path" d="M150 120 Q230 20 318 96" fill="none" stroke="#D07189" strokeWidth="2.5" strokeDasharray="6 6" className="animate-dash-flow" />
+      <g>
+        <animateMotion dur="3.2s" repeatCount="indefinite" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+          <mpath href="#create-path" />
+        </animateMotion>
+        <rect x="-13" y="-16" width="26" height="32" fill="#FFFFFF" stroke="#A83B57" strokeWidth="2" />
+        <path d="M-7 -7h14M-7 -1h14M-7 5h9" stroke="#E4A0B0" strokeWidth="2.4" />
+        <rect x="-13" y="-16" width="26" height="7" fill="#A83B57" />
+      </g>
+      {/* 「提案」の吹き出し */}
+      <g transform="translate(206,28)">
+        <g className="animate-float-y" style={{ animationDuration: "3s" }}>
+          <rect x="-44" y="-14" width="88" height="26" fill="#A83B57" />
+          <path d="M-6 12 L0 20 L6 12z" fill="#A83B57" />
+          <text x="0" y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff">企業へ提案</text>
+        </g>
+      </g>
+
+      <CheckBadge x={352} y={26} delay="-1s" />
+      <StandingAdvisor x={176} y={196} />
+    </g>
+  );
+}
+
+/* ================================================================ 02 守りの実務 */
+
+function SceneDefense() {
+  const docs = [
+    { label: "規程", x: 74, y: 120, color: "#A83B57" },
+    { label: "監査", x: 344, y: 92, color: "#D07189" },
+    { label: "チェックシート", x: 118, y: 340, color: "#8E2441" },
+  ];
+  return (
+    <g>
+      {/* 床の台 */}
+      <Box x={20} y={20} z={0} w={180} d={160} h={10} top="#FBF3F5" left="#EFE0E5" right="#E6D3DA" />
+
+      {/* 書類の束(左手前) */}
+      {[0, 1, 2, 3].map((i) => (
+        <Box
+          key={i}
+          x={44 + (i % 2) * 3}
+          y={118}
+          z={10 + i * 9}
+          w={44}
+          d={34}
+          h={8}
+          top="#FFFFFF"
+          left={["#F3CDD6", "#E4A0B0", "#F3CDD6", "#D9A5B4"][i]}
+          right={["#E9C3CE", "#D07189", "#E9C3CE", "#C97E93"][i]}
+        />
+      ))}
+
+      {/* 盾(光の輪つき) */}
+      <g transform="translate(206,150)">
+        <circle r="78" fill="none" stroke="#F3CDD6" strokeWidth="2">
+          <animate attributeName="r" values="62;92" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.9;0" dur="2.6s" repeatCount="indefinite" />
+        </circle>
+        <circle r="66" fill="#FBEAEE" />
+        <g className="animate-float-y" style={{ animationDuration: "4s" }}>
+          <path d="M6 -54 L58 -36 V2 C58 34 36 56 6 68 C-24 56 -46 34 -46 2 V-36z" fill="#7A1E35" opacity="0.35" />
+          <path d="M0 -58 L52 -40 V-2 C52 30 30 52 0 64 C-30 52 -52 30 -52 -2 V-40z" fill="url(#shield)" />
+          <path d="M0 -44 L38 -31 V-3 C38 21 22 38 0 47z" fill="#FFFFFF" opacity="0.16" />
           <path
-            d={`M26 ${98 + i * 20} l3 3 l5 -6`}
-            stroke="#A83B57"
-            strokeWidth="2.2"
+            d="M-22 2 L-6 18 L24 -16"
             fill="none"
+            stroke="#fff"
+            strokeWidth="9"
             strokeLinecap="round"
+            strokeLinejoin="round"
             pathLength={1}
             strokeDasharray="1"
             className="animate-draw"
-            style={{ animationDelay: `${0.6 + i * 0.5}s`, animationDuration: "0.8s" }}
+            style={{ animationDelay: "0.3s" }}
           />
-          <TypingLine x={44} y={97 + i * 20} w={[80, 64, 72][i]} delay={0.4 + i * 0.5} />
+        </g>
+      </g>
+
+      {/* 虫めがね(書類を確認して回る) */}
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="120 200; 160 222; 132 246; 120 200"
+          dur="5s"
+          repeatCount="indefinite"
+        />
+        <circle r="17" fill="#FFFFFF" fillOpacity="0.55" stroke="#4A1020" strokeWidth="5" />
+        <path d="M12 12 L28 28" stroke="#4A1020" strokeWidth="7" strokeLinecap="round" />
+      </g>
+
+      {/* 守りの実務の札 */}
+      {docs.map((d, i) => (
+        <g key={d.label} transform={`translate(${d.x},${d.y})`}>
+          <g className="animate-float-y" style={{ animationDelay: `${-i * 1.1}s`, animationDuration: "3.6s" }}>
+            <rect x={-(d.label.length * 7 + 16)} y="-14" width={d.label.length * 14 + 32} height="28" fill="#FFFFFF" stroke="#F3CDD6" />
+            <rect x={-(d.label.length * 7 + 16)} y="-14" width="5" height="28" fill={d.color} />
+            <text x="3" y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#4A1020">
+              {d.label}
+            </text>
+          </g>
         </g>
       ))}
+
+      <StandingAdvisor x={304} y={196} />
     </g>
   );
 }
 
-function ScreenSideJob() {
-  // 1週間の予定(本業と案件)
-  const days = 7;
+/* ================================================================ 03 本業と両立 */
+
+function SceneSideJob() {
   return (
     <g>
-      {Array.from({ length: days }).map((_, i) => (
-        <g key={i}>
-          <rect x={22 + i * 17} y="40" width="13" height="6" fill={i >= 5 ? "#E4A0B0" : "#EAD9DF"} />
-          {i < 5 ? (
-            <rect x={22 + i * 17} y="52" width="13" height="56" fill="#F1E8EB" />
-          ) : null}
-          {i === 1 || i === 3 ? (
-            <rect
-              x={22 + i * 17}
-              y="112"
-              width="13"
-              height="14"
-              fill="#D07189"
-              className="animate-pulse"
-              style={{ animationDelay: `${i * 0.3}s` }}
-            />
-          ) : null}
-          {i === 5 ? (
-            <rect x={22 + i * 17} y="92" width="13" height="34" fill="#A83B57" className="animate-pulse" style={{ animationDuration: "2.6s" }} />
-          ) : null}
+      {/* 奥の窓: 左が昼(本業)、右が夜(案件) */}
+      <Box x={0} y={50} z={20} w={8} d={150} h={160} top="#E9C3CE" left="#D9A5B4" right="#E4A0B0" />
+      <g transform={faceX(8.1, 200, 180)}>
+        <rect x="6" y="6" width="68" height="148" fill="#FDF1F4" />
+        <rect x="76" y="6" width="68" height="148" fill="#5A1A2C" />
+        {/* 昼 */}
+        <circle cx="40" cy="46" r="15" fill="#F7C6A5">
+          <animate attributeName="r" values="14;17;14" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <rect x="18" y="98" width="44" height="40" fill="#F3CDD6" />
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} x={24 + (i % 2) * 18} y={106 + Math.floor(i / 2) * 14} width="10" height="8" fill="#fff" />
+        ))}
+        {/* 夜 */}
+        <path d="M118 34 a14 14 0 1 0 12 22 a11 11 0 1 1 -12 -22z" fill="#F7D9E1" />
+        {[
+          [92, 30],
+          [104, 70],
+          [130, 88],
+          [96, 110],
+          [126, 128],
+        ].map(([cx, cy], i) => (
+          <circle key={i} cx={cx} cy={cy} r="2" fill="#FBEAEE">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur={`${1.6 + i * 0.4}s`} repeatCount="indefinite" />
+          </circle>
+        ))}
+      </g>
+      <g transform={faceX(8.1, 200, 18)}>
+        <text x="40" y="0" textAnchor="middle" fontSize="12" fontWeight="800" fill="#A83B57">本業</text>
+        <text x="110" y="0" textAnchor="middle" fontSize="12" fontWeight="800" fill="#A83B57">案件</text>
+      </g>
+
+      {/* カバン(本業) */}
+      <Box x={44} y={150} z={0} w={34} d={12} h={26} top="#8E2441" left="#7A1E35" right="#5A1A2C" />
+      <path d={`M${iso(54, 162, 26)[0]} ${iso(54, 162, 26)[1]} q6 -12 14 -4`} fill="none" stroke="#4A1020" strokeWidth="3" />
+
+      {/* 机とノートPC */}
+      <Desk x={150} y={70} />
+      <Box x={196} y={92} z={57} w={30} d={40} h={2} top="#E6DBDF" left="#D6C8CE" right="#CBBCC2" />
+      <Box x={194} y={92} z={59} w={3} d={40} h={28} top="#5A1A2C" left="#4A1020" right="#3A0C19" />
+      <g transform={faceX(197.2, 130, 85)}>
+        <rect x="3" y="3" width="32" height="20" fill="#E4A0B0" className="animate-pulse" style={{ animationDuration: "2s" }} />
+      </g>
+      {/* マグカップ */}
+      <Box x={240} y={110} z={57} w={8} d={8} h={10} top="#F3CDD6" left="#FFFFFF" right="#EFE7EA" />
+
+      {/* 時計と「1時間〜」 */}
+      <Clock x={312} y={62} />
+      <g transform="translate(352,108)">
+        <g className="animate-float-y" style={{ animationDuration: "3.2s", animationDelay: "-1.5s" }}>
+          <rect x="-36" y="-13" width="72" height="26" fill="#A83B57" />
+          <text x="0" y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff">1時間〜</text>
         </g>
-      ))}
-      <TypingLine x={22} y={140} w={64} delay={0.2} color="#D07189" />
+      </g>
+
+      <SeatedWorker x={330} y={290} />
     </g>
   );
 }
 
-/** 時計(秒針が回る) */
+/** 時計(針が回る) */
 function Clock({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x},${y})`}>
       <g className="animate-float-y" style={{ animationDuration: "3.6s", animationDelay: "-1s" }}>
-        <circle r="20" fill="#FFFFFF" stroke="#E4A0B0" strokeWidth="4" />
-        <path d="M0 0 V-11" stroke="#4A1020" strokeWidth="2.6" strokeLinecap="round" />
+        <circle r="24" fill="#FFFFFF" stroke="#E4A0B0" strokeWidth="4" />
+        <path d="M0 0 V-13" stroke="#4A1020" strokeWidth="2.8" strokeLinecap="round" />
         <g>
           <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite" />
-          <path d="M0 0 L9 6" stroke="#A83B57" strokeWidth="2" strokeLinecap="round" />
+          <path d="M0 0 L11 7" stroke="#A83B57" strokeWidth="2.2" strokeLinecap="round" />
         </g>
-        <circle r="2.4" fill="#4A1020" />
+        <circle r="2.6" fill="#4A1020" />
       </g>
     </g>
   );
@@ -347,6 +462,10 @@ export function TalentIsoIllust({ scene, className }: { scene: Scene; className?
           <stop offset="0" stopColor="#D07189" />
           <stop offset="1" stopColor="#8E2441" />
         </linearGradient>
+        <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E0577D" />
+          <stop offset="1" stopColor="#7A1E35" />
+        </linearGradient>
         <radialGradient id={`${id}-blob`} cx="0.3" cy="0.7" r="0.8">
           <stop offset="0" stopColor="#F3CDD6" stopOpacity="0.9" />
           <stop offset="1" stopColor="#F3CDD6" stopOpacity="0" />
@@ -355,21 +474,8 @@ export function TalentIsoIllust({ scene, className }: { scene: Scene; className?
 
       {/* 背景のやわらかい形 */}
       <path d="M-20 300 Q60 240 150 290 Q230 336 200 420 L-20 420z" fill={`url(#${id}-blob)`} className="animate-blob" style={{ transformBox: "fill-box", transformOrigin: "center" }} />
-      <circle cx="380" cy="120" r="70" fill="#FBEAEE" opacity="0.7" />
 
-      <BigScreen>
-        {scene === "create" ? <ScreenCreate /> : scene === "defense" ? <ScreenDefense /> : <ScreenSideJob />}
-      </BigScreen>
-
-      <CheckBadge x={18} y={282} />
-
-      <StandingAdvisor x={128} y={170} />
-
-      <DeskWithMonitor x={150} y={70} />
-
-      {scene === "sidejob" ? <Clock x={360} y={84} /> : null}
-
-      <SeatedWorker x={330} y={290} />
+      {scene === "create" ? <SceneCreate /> : scene === "defense" ? <SceneDefense /> : <SceneSideJob />}
     </svg>
   );
 }
