@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { talentAreaOptions } from "@/lib/contact";
-import { cn } from "@/lib/cn";
 
 const inputClass =
   "w-full border border-[#EADDE1] bg-[#FDFAFB] px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-400/15";
@@ -22,11 +20,9 @@ function Label({ text, htmlFor }: { text: string; htmlFor: string }) {
   );
 }
 
-/** セキュリティ人材の案件紹介LP の登録フォーム(お名前 / メールアドレス / 得意な領域) */
+/** セキュリティ人材の案件紹介LP の登録フォーム(メールアドレスのみ) */
 export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [area, setArea] = useState("");
   const [website, setWebsite] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -35,8 +31,8 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    if (!name.trim() || !email.trim() || !area) {
-      setError("すべての項目をご入力ください。");
+    if (!email.trim()) {
+      setError("メールアドレスをご入力ください。");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -50,9 +46,7 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "talent_register",
-          name,
           email,
-          area,
           website,
         }),
       });
@@ -105,19 +99,6 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       <div>
-        <Label text="お名前" htmlFor="talent-name" />
-        <input
-          id="talent-name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          placeholder="山田 太郎"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className={inputClass}
-        />
-      </div>
-      <div>
         <Label text="メールアドレス" htmlFor="talent-email" />
         <input
           id="talent-email"
@@ -131,46 +112,6 @@ export function TalentRegisterForm({ privacyHref }: { privacyHref: string }) {
           className={inputClass}
         />
       </div>
-      <div>
-        <Label text="得意な領域" htmlFor="talent-area" />
-        <div className="relative">
-          <select
-            id="talent-area"
-            name="area"
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-            className={cn(
-              inputClass,
-              "cursor-pointer appearance-none pr-10",
-              !area && "text-ink/40",
-            )}
-          >
-            <option value="" disabled>
-              選択してください
-            </option>
-            {talentAreaOptions.map((o) => (
-              <option key={o.value} value={o.value} className="text-ink">
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <svg
-            viewBox="0 0 20 20"
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-400"
-          >
-            <path
-              d="M5 8l5 5 5-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      </div>
-
       {/* honeypot */}
       <input
         type="text"

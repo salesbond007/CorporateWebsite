@@ -84,24 +84,21 @@ export function TalentContract() {
         <div>
           <h2 className="text-[clamp(1.4rem,3vw,1.85rem)] font-black tracking-[0.08em] text-ink">契約について</h2>
           <p className="mt-6 text-[15px] leading-[2.1] tracking-[0.05em] text-ink/80">
-            支援先企業から当社が業務を受託し、当社から皆さまへ業務を委託する形で、業務委託契約を締結します。
+            支援先企業からセキュプロが業務を受託し、セキュプロから皆さまへ業務を委託する形で、業務委託契約を締結します。
           </p>
           <p className="mt-3 text-[15px] leading-[2.1] tracking-[0.05em] text-ink/80">
-            そのため、<strong className="font-bold text-brand-500">契約当事者は当社と皆さまの二者</strong>です。
+            そのため、<strong className="font-bold text-brand-500">契約当事者はセキュプロと皆さまの二者</strong>です。
           </p>
         </div>
 
-        <figure aria-label="契約の流れ: 企業から当社が業務を受託し、当社と皆さまが業務委託契約を結びます">
+        <figure aria-label="契約の流れ: 企業からセキュプロが業務を受託し、セキュプロと皆さまが業務委託契約を結びます">
           <div className="mx-auto grid max-w-[14rem] grid-cols-1 items-stretch md:max-w-none md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
             <Party label="企業" sub={["支援先企業"]} icon={<BuildingIcon />} />
             <Link label="業務委託" />
-            <Party label="セキュプロ" sub={["セールスボンド", "株式会社"]} icon={<ShieldIcon />} accent />
+            <Party label="セキュプロ" icon={<ShieldIcon />} accent />
             <Link label="業務委託契約" strong />
             <Party label="個人の皆さま" sub={["エンジニア", "コンサルタント"]} icon={<PersonIcon />} />
           </div>
-          <figcaption className="mt-4 text-center text-[12px] leading-relaxed text-ink/55">
-            皆さまの契約の相手方は当社（セールスボンド株式会社）です。
-          </figcaption>
         </figure>
       </div>
     </Reveal>

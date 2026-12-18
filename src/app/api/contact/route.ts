@@ -406,9 +406,7 @@ export async function POST(req: Request) {
       if (senderEmail) {
         const autoReplyText =
           type === "talent_register"
-            ? `${addressee} 様
-
-はじめまして。
+            ? `${addressee ? `${addressee} 様\n\n` : ""}はじめまして。
 セキュプロ（運営：セールスボンド株式会社）でございます。
 
 この度はセキュリティ人材の案件紹介エージェント「セキュプロ」にご登録いただき、誠にありがとうございます。
