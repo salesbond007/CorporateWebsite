@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /*
- * セキュリティ人材LP「プロジェクト」。案件の例をカードで並べ、3秒ごとに横へ送る。
+ * セキュリティ人材LP「プロジェクト」。案件の例をカードで並べ、2秒ごとに横へ送る。
  * 中央のカードを主役にして、左右のカードを少しのぞかせる。単価・内容はいずれも例。
  */
 
@@ -32,7 +32,7 @@ const projects: Project[] = [
 ];
 
 const N = projects.length;
-const INTERVAL = 3000;
+const INTERVAL = 2000;
 /* 無限ループのため 3 周分並べ、真ん中の周を基準にする */
 const loop = [...projects, ...projects, ...projects];
 
@@ -119,7 +119,7 @@ export function TalentProjects() {
     setIdx(next);
   }, []);
 
-  /* 3秒ごとに次へ */
+  /* 2秒ごとに次へ */
   useEffect(() => {
     if (paused || reduced) return;
     const t = window.setTimeout(() => go(idx + 1), INTERVAL);

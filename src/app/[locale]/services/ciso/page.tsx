@@ -243,8 +243,14 @@ export default function CisoPage({ params }: { params: { locale: string } }) {
           </a>
           <LpNav items={nav} variant="desktop" />
           <a
+            href={localePath("/services/security-talent", locale)}
+            className="ml-auto inline-flex h-10 shrink-0 items-center whitespace-nowrap border border-ink/25 px-3 text-[13px] font-bold text-ink transition-colors hover:border-[#E64A2E] hover:text-[#E64A2E] sm:px-4 sm:text-sm lg:ml-2"
+          >
+            個人の方<span className="hidden sm:inline">はこちら</span>
+          </a>
+          <a
             href={`#${FORM_ID}`}
-            className="ml-auto inline-flex h-10 shrink-0 items-center rounded-none bg-[linear-gradient(100deg,#FF7A55,#E64A2E)] px-4 text-sm font-bold text-white shadow-[0_8px_18px_-10px_rgba(230,74,46,0.9)] sm:px-5 lg:ml-2"
+            className="inline-flex h-10 shrink-0 items-center rounded-none bg-[linear-gradient(100deg,#FF7A55,#E64A2E)] px-4 text-sm font-bold text-white shadow-[0_8px_18px_-10px_rgba(230,74,46,0.9)] sm:px-5 lg:ml-2"
           >
             無料相談
           </a>
