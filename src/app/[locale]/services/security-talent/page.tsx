@@ -11,6 +11,7 @@ import { TalentFaq, talentFaqItems } from "@/components/services/TalentFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Spotlight, Tilt } from "@/components/services/TalentMotion";
 import { TalentIsoIllust } from "@/components/services/TalentIsoIllust";
+import { Ecosystem, SupportSteps } from "@/components/services/TalentSupport";
 import { TalentIncome } from "@/components/services/TalentIncome";
 import { TalentFloatingCta } from "@/components/services/TalentFloatingCta";
 import { TalentRegisterForm } from "@/components/contact/TalentRegisterForm";
@@ -215,7 +216,7 @@ export default function SecurityTalentPage({
                 { href: "#top", label: "トップ" },
                 { href: "#structure", label: "案件が集まる仕組み" },
                 { href: "#strength", label: "選ばれる理由" },
-                { href: "#income", label: "収入アップ" },
+                { href: "#support", label: "支援内容" },
                 { href: "#community", label: "コミュニティ" },
                 { href: "#faq", label: "よくある質問" },
               ].map((n) => (
@@ -339,7 +340,7 @@ export default function SecurityTalentPage({
             </ul>
 
             {/* 下の登録フォームへ */}
-            <div id="hero-cta" className="mt-10 flex animate-fade-up flex-col items-center gap-3 [animation-delay:1.2s] sm:flex-row lg:justify-start">
+            <div id="hero-cta" className="mt-10 flex animate-fade-up flex-col items-center gap-3 [animation-delay:1.2s] sm:flex-row sm:justify-center lg:justify-start">
               <a
                 href={`#${FORM_ID}`}
                 className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden bg-[linear-gradient(135deg,#E0577D,#A83B57_55%,#7A1E35)] px-9 py-5 text-[17px] font-black text-white shadow-[0_0_40px_-6px_rgba(224,87,125,0.9)] ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:shadow-[0_0_52px_-4px_rgba(224,87,125,1)] sm:w-auto"
@@ -416,7 +417,7 @@ export default function SecurityTalentPage({
                 ),
                 text: "届いた案件を待つだけではありません。あなたの経歴やスキルをもとに、当社から企業へ提案して案件を生み出します。1人1人の強みに向き合い、活躍できる場をつくります。",
                 chips: ["経歴・スキル", "企業へ提案", "活躍できる場"],
-                badge: "企業へ提案",
+                badge: "案件をつくる",
                 scene: "create" as const,
               },
               {
@@ -451,7 +452,7 @@ export default function SecurityTalentPage({
               <li key={item.no}>
                 <Reveal variant={i % 2 === 1 ? "right" : "left"}>
                   <Tilt max={3}>
-                    <article className="group/box relative grid overflow-hidden border border-brand-100/70 bg-white text-ink shadow-[0_30px_60px_-40px_rgba(122,30,53,0.35)] md:grid-cols-[1fr_1.05fr]">
+                    <article className="group/box relative grid overflow-hidden border border-brand-100/70 bg-white text-ink shadow-[0_30px_60px_-40px_rgba(122,30,53,0.35)] lg:grid-cols-[1fr_1.05fr]">
                       {/* 上のアクセントライン(表示時とホバーで伸びる) */}
                       <span
                         aria-hidden="true"
@@ -459,7 +460,7 @@ export default function SecurityTalentPage({
                       />
                       {/* 文章 */}
                       <div
-                        className={`flex flex-col justify-center p-7 sm:p-9 md:p-11 ${i % 2 === 1 ? "md:order-2" : ""}`}
+                        className={`flex flex-col justify-center p-7 sm:p-9 md:p-11 ${i % 2 === 1 ? "lg:order-2" : ""}`}
                       >
                         <p className="flex items-center gap-3">
                           <span className={`${MONO} text-[11px] tracking-[0.22em] text-brand-400`}>POINT</span>
@@ -491,7 +492,7 @@ export default function SecurityTalentPage({
                       </div>
                       {/* イラスト */}
                       <div
-                        className={`relative overflow-hidden bg-[#F3EEF0] ${i % 2 === 1 ? "md:order-1" : ""}`}
+                        className={`relative overflow-hidden bg-[#F3EEF0] ${i % 2 === 1 ? "lg:order-1" : ""}`}
                       >
                         <div
                           aria-hidden="true"
@@ -513,14 +514,59 @@ export default function SecurityTalentPage({
         </Container>
       </section>
 
-      {/* ========== 4. 収入アップ ========== */}
-      <section id="income" className="relative isolate scroll-mt-20 overflow-hidden bg-white py-14 md:py-20">
+      {/* ========== 4. 副業から独立まで支援 ========== */}
+      <section id="support" className="relative isolate scroll-mt-20 overflow-hidden bg-white py-20 md:py-28">
         <Container>
-          <TalentIncome />
+          <Reveal variant="blur" className="text-center">
+            <Eyebrow no="04" en="SUPPORT" ja="支援内容" />
+            <h2 className="mt-5 text-[clamp(1.5rem,3.4vw,2.4rem)] font-black leading-[1.55] [word-break:auto-phrase]">
+              副業から独立まで、
+              <br />
+              <span className="text-brand-500">案件獲得</span>などいろいろ支援します
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[2] text-ink/70 [word-break:auto-phrase]">
+              副業、フリーランス、独立のための案件獲得など、あなたの段階に合わせて支援します。
+            </p>
+          </Reveal>
+          <div className="mx-auto mt-12 max-w-5xl md:mt-16">
+            <SupportSteps />
+          </div>
+
+          <div id="income" className="mx-auto mt-16 max-w-5xl scroll-mt-24 md:mt-20">
+            <TalentIncome />
+          </div>
         </Container>
       </section>
 
-      {/* ========== 5. セキュプロコミュニティ ========== */}
+      {/* ========== 5. 独自の経済圏 ========== */}
+      <section id="ecosystem" className="relative isolate scroll-mt-20 overflow-hidden py-20 md:py-28">
+        <LightBackdrop />
+        <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <Reveal variant="left" className="text-center lg:text-left">
+            <div className="lg:[&>div]:items-start">
+              <Eyebrow no="05" en="ECOSYSTEM" ja="独自の経済圏" />
+            </div>
+            <h2 className="mt-5 text-[clamp(1.5rem,3.4vw,2.4rem)] font-black leading-[1.55] [word-break:auto-phrase]">
+              セキュリティ人材の
+              <br />
+              <span className="text-brand-500">独自の経済圏</span>があります
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-[2] text-ink/75 lg:mx-0 [word-break:auto-phrase]">
+              セキュリティ人材のコミュニティを持っているので、独自の経済圏があります。案件紹介やイベントなど、横のつながりも増えていきます。
+            </p>
+            <ul className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
+              <Tag light icon="briefcase" delay={200}>案件紹介</Tag>
+              <Tag light icon="spark" delay={300}>イベント</Tag>
+              <Tag light icon="handshake" delay={400}>横のつながり</Tag>
+            </ul>
+          </Reveal>
+          <Reveal variant="scale" delay={150}>
+            <Ecosystem />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ========== 6. セキュプロコミュニティ ========== */}
       <section id="community" className="relative isolate scroll-mt-20 py-16 md:py-24">
         <Container>
           <Reveal variant="up">
@@ -529,7 +575,7 @@ export default function SecurityTalentPage({
         </Container>
       </section>
 
-      {/* ========== 6. よくある質問 ========== */}
+      {/* ========== 7. よくある質問 ========== */}
       <section id="faq" className="relative isolate scroll-mt-20 overflow-hidden pb-24 pt-8 md:pb-32 md:pt-12">
         <div
           aria-hidden="true"
@@ -537,7 +583,7 @@ export default function SecurityTalentPage({
         />
         <Container>
           <Reveal variant="blur" className="text-center">
-            <Eyebrow no="05" en="FAQ" />
+            <Eyebrow no="07" en="FAQ" />
             <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5]">
               よくある<span className="text-brand-500">質問</span>
             </h2>
@@ -548,13 +594,13 @@ export default function SecurityTalentPage({
         </Container>
       </section>
 
-      {/* ========== 7. 無料登録 ========== */}
+      {/* ========== 8. 無料登録 ========== */}
       <section id={FORM_ID} className="relative isolate scroll-mt-14 overflow-hidden py-20 text-ink md:scroll-mt-16 md:py-28">
         <LightBackdrop />
         <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16">
           <Reveal variant="blur" className="text-center lg:text-left">
             <div className="lg:[&>div]:items-start">
-              <Eyebrow no="06" en="REGISTER" ja="無料登録" />
+              <Eyebrow no="08" en="REGISTER" ja="無料登録" />
             </div>
             <h2 className="mt-5 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.5] [word-break:auto-phrase]">
               あなたに合う案件を、
