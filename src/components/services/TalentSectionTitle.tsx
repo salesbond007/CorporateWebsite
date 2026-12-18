@@ -1,33 +1,31 @@
+import type React from "react";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** 手書き風の数字(01 など)に使う書体。ページ側で --font-lp-script を読み込む */
 export const SCRIPT_FONT = "[font-family:var(--font-lp-script),cursive]";
 
 /**
- * セキュリティ人材LPの見出し。大きな英字 + 日本語の小見出し + 点線。
- * 例: REASON / セキュプロが選ばれる理由
+ * セキュリティ人材LPの見出し。ワインのグラデーション文字 + 点線。
+ * 例: セキュプロが選ばれる理由
  */
 export function TalentSectionTitle({
-  en,
   ja,
+  lead,
   as: Tag = "h2",
 }: {
-  en: string;
-  ja: string;
+  ja: React.ReactNode;
+  lead?: React.ReactNode;
   as?: "h2" | "h3";
 }) {
   return (
     <Reveal variant="up" className="text-center">
-      <p
-        aria-hidden="true"
-        className="bg-[linear-gradient(100deg,#7A1E35,#B23A5C_55%,#D2667F)] bg-clip-text text-[clamp(2.6rem,7vw,4.25rem)] font-black leading-none tracking-[0.02em] text-transparent"
-      >
-        {en}
-      </p>
-      <Tag className="mt-4 text-[clamp(1rem,2.2vw,1.25rem)] font-medium tracking-[0.14em] text-ink/80">{ja}</Tag>
+      <Tag className="bg-[linear-gradient(100deg,#7A1E35,#B23A5C_55%,#D2667F)] bg-clip-text text-[clamp(1.75rem,4.6vw,2.75rem)] font-black leading-[1.45] tracking-[0.06em] text-transparent [word-break:auto-phrase]">
+        {ja}
+      </Tag>
+      {lead ? <p className="mt-4 text-[clamp(0.95rem,1.8vw,1.05rem)] font-medium leading-[1.9] tracking-[0.08em] text-ink/70">{lead}</p> : null}
       <span
         aria-hidden="true"
-        className="mx-auto mt-5 block h-px w-[min(34rem,80%)] border-t border-dotted border-ink/25"
+        className="mx-auto mt-6 block h-px w-[min(34rem,80%)] border-t border-dotted border-ink/25"
       />
     </Reveal>
   );
