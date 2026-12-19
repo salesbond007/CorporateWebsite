@@ -19,7 +19,7 @@ export async function NewsSection({ locale, dict }: Props) {
   return (
     <section
       id="news"
-      className="relative scroll-mt-20 bg-white py-20 md:py-28"
+      className="relative scroll-mt-20 border-t border-ink/10 bg-white py-20 md:py-28"
     >
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
