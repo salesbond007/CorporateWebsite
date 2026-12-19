@@ -15,7 +15,7 @@ export function ServicesSection({ locale }: Props) {
   const items = category.children ?? [];
 
   return (
-    <section id="services" className="relative isolate scroll-mt-20 overflow-hidden bg-white py-24 md:py-36">
+    <section id="services" className="relative isolate scroll-mt-20 overflow-x-clip bg-white py-24 md:py-36">
       <Container>
         <SectionTitle en="Services" ja="サービス" />
         <Reveal variant="none">
@@ -31,7 +31,7 @@ export function ServicesSection({ locale }: Props) {
         </Reveal>
 
         <div className="mt-12 grid items-start gap-12 md:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-28">
+          <div className="lg:sticky lg:top-[calc(50vh-13.75rem)]">
             <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
           </div>
           <ServiceRows items={items} locale={locale} />

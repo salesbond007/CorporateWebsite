@@ -113,7 +113,7 @@ export default function ServicesPage({
 
               {isSecurity ? (
                 <div className="mt-12 grid items-start gap-12 md:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-                  <div className="lg:sticky lg:top-28">
+                  <div className="lg:sticky lg:top-[calc(50vh-13.75rem)]">
                     <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
                     <p className="mt-6 text-center text-sm leading-relaxed text-ink/55">
                       企業を中心に、4つの層で守りを固めます
