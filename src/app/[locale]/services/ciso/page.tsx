@@ -33,7 +33,7 @@ export function generateMetadata({
   params: { locale: string };
 }): Metadata {
   if (!isLocale(params.locale)) return {};
-  return pageMetadata({ ...pageMeta.ciso, path: PATH, locale: params.locale });
+  return pageMetadata({ ...pageMeta.ciso, path: PATH, locale: params.locale, siteName: "セキュプロ" });
 }
 
 /* ================================================================== 原稿 */

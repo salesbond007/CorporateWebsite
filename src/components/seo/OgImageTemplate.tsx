@@ -93,6 +93,72 @@ export function OgImageTemplate({ eyebrow, title, titleLine2, highlight, subtitl
   );
 }
 
+type Segment = { t: string; wine?: boolean };
+
+/**
+ * セキュプロLP用のSNS共有画像。セールスボンドの社名・ロゴ・URLは入れず、セキュプロ単独で見せる。
+ */
+export function LpOgImageTemplate({
+  audience,
+  lines,
+  lead,
+  band,
+  cta,
+}: {
+  /** 「個人向け」「法人向け」 */
+  audience: string;
+  /** 見出しの各行。wine: true の部分をワインレッドにする */
+  lines: Segment[][];
+  lead?: string;
+  band: string;
+  cta: string;
+}) {
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#FFFFFF", fontFamily: FONT, position: "relative" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 18, background: WINE, display: "flex" }} />
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "60px 80px 0 98px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ fontSize: 40, fontWeight: 900, color: INK, letterSpacing: "0.06em" }}>セキュプロ</div>
+          <div style={{ display: "flex", background: WINE, color: "#FFFFFF", fontSize: 20, fontWeight: 700, padding: "6px 14px", letterSpacing: "0.1em" }}>
+            {audience}
+          </div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 58 }}>
+          {lines.map((line, i) => (
+            <div key={i} style={{ display: "flex", fontSize: 64, fontWeight: 900, color: INK, lineHeight: 1.35, letterSpacing: "0.02em" }}>
+              {line.map((seg, j) => (
+                <span key={j} style={seg.wine ? { color: WINE } : {}}>
+                  {seg.t}
+                </span>
+              ))}
+            </div>
+          ))}
+          {lead ? (
+            <div style={{ display: "flex", marginTop: 22, fontSize: 30, fontWeight: 700, color: "#3A3A3A", letterSpacing: "0.04em" }}>{lead}</div>
+          ) : null}
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          background: WINE,
+          color: "#FFFFFF",
+          padding: "0 64px 0 98px",
+          height: 96,
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
+        }}
+      >
+        <div style={{ display: "flex" }}>{band}</div>
+        <div style={{ display: "flex", background: "#FFFFFF", color: WINE, padding: "10px 22px", fontSize: 22, fontWeight: 900 }}>{cta}</div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * 画像内の文字だけを含むNoto Sans JPをGoogle Fontsから取得する。
  * 取得できない場合は空配列(既定フォントで描画)。
