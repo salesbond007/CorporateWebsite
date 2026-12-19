@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { SiteMenu } from "./SiteMenu";
 import { localePath } from "@/i18n/path";
-import { navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
+import { advisoryCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
@@ -60,20 +60,19 @@ export function Header({ locale, dict }: Props) {
                   key={item.key}
                   label={dict.nav.services}
                   href={navHref(item, locale)}
-                  items={serviceCategories
-                    .flatMap((c) => c.services)
-                    .map((sv) => ({
-                      label: sv.title,
-                      href: sv.href
-                        ? localePath(sv.href, locale)
-                        : `${localePath("/services", locale)}#security`,
-                      children: (sv.children ?? [])
-                        .filter((ch) => ch.href)
-                        .map((ch) => ({
-                          label: ch.title,
-                          href: localePath(ch.href!, locale),
-                        })),
-                    }))}
+                  items={[
+                    { ...serviceCategories[0].services[0], anchor: "security" },
+                    { ...advisoryCategory, anchor: "advisory-business" },
+                  ].map((sv) => ({
+                    label: sv.title,
+                    href: `${localePath("/services", locale)}#${sv.anchor}`,
+                    children: (sv.children ?? []).map((ch) => ({
+                      label: ch.title,
+                      href: ch.href
+                        ? localePath(ch.href, locale)
+                        : `${localePath("/services", locale)}#${ch.slug}`,
+                    })),
+                  }))}
                 />
               ) : (
                 <Link
