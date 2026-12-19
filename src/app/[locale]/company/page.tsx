@@ -36,7 +36,6 @@ const members = [
     name: "飯住 孝裕",
     kana: "",
     role: "代表取締役",
-    roleEn: "CEO",
     photo: "/photos/members/iizumi.webp",
     formerTitle: "",
     career: [
@@ -49,7 +48,6 @@ const members = [
     name: "岡崎 弘明",
     kana: "オカザキ ヒロアキ",
     role: "顧問",
-    roleEn: "ADVISOR",
     photo: "/photos/ciso/okazaki.webp",
     formerTitle: "株式会社帝国データバンクネットコミュニケーション 元代表取締役 社長",
     career: [
@@ -171,10 +169,7 @@ export default function CompanyPage({
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-7 md:p-9">
-                    <p className="text-[11px] font-bold tracking-[0.25em] text-brand-500">
-                      {m.roleEn}
-                    </p>
-                    <h3 className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <h3 className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                       <span className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-black tracking-[0.08em] text-ink">
                         {m.name}
                       </span>

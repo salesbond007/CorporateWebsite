@@ -6,7 +6,8 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { serviceCategories, site } from "@/lib/site";
+import { advisoryCategory, serviceCategories, site } from "@/lib/site";
+import { SecurityLayersDiagram, ServiceRows } from "@/components/services/SecurityLayers";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -31,7 +32,8 @@ export default function ServicesPage({
 }) {
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
-  const categories = serviceCategories.flatMap((c) => c.services);
+  const security = serviceCategories[0].services[0];
+  const categories = [security, advisoryCategory];
   const allChildren = categories.flatMap((c) => c.children ?? []);
 
   return (
@@ -82,74 +84,52 @@ export default function ServicesPage({
         </Container>
       </section>
 
-      {categories.map((cat) => (
-        <section key={cat.slug} id="security" className="scroll-mt-24 bg-white pb-24 md:pb-32">
-          <Container>
-            <Reveal variant="up" className="grid gap-6 border-t-2 border-ink pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-16 md:pt-14">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-500">{cat.subtitle}</p>
-                <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-black tracking-[0.06em] text-ink">{cat.title}</h2>
-              </div>
-              <p className="text-[clamp(1rem,1.5vw,1.1rem)] leading-[2.1] tracking-[0.04em] text-ink/75 md:pt-6">{cat.summary}</p>
-            </Reveal>
+      {categories.map((cat, ci) => {
+        const items = cat.children ?? [];
+        const isSecurity = ci === 0;
+        return (
+          <section
+            key={cat.slug}
+            id={isSecurity ? "security" : "advisory-business"}
+            className={`scroll-mt-24 py-20 md:py-28 ${isSecurity ? "bg-white pt-0 md:pt-0" : "bg-[#F7F7F7]"}`}
+          >
+            <Container>
+              <Reveal variant="none">
+                <span
+                  aria-hidden="true"
+                  className="block h-[2px] w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-[1400ms] ease-expo group-data-[visible=true]/reveal:scale-x-100"
+                />
+              </Reveal>
+              <Reveal variant="up" className="mt-10 grid gap-6 md:mt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-16">
+                <div>
+                  <p className="flex items-baseline gap-3 text-xs font-bold uppercase tracking-[0.24em] text-brand-500">
+                    <span className="text-2xl font-black tracking-normal">{cat.number}</span>
+                    {cat.subtitle}
+                  </p>
+                  <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-black tracking-[0.06em] text-ink">{cat.title}</h2>
+                </div>
+                <p className="text-[clamp(1rem,1.5vw,1.1rem)] font-bold leading-[2.1] tracking-[0.04em] text-ink/80 md:pt-8">{cat.summary}</p>
+              </Reveal>
 
-            <ol className="mt-14 md:mt-20">
-              {(cat.children ?? []).map((ch, i) => {
-                const row = (
-                  <>
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100"
-                    />
-                    <span className="flex items-baseline gap-4 md:block">
-                      <span className="block text-[clamp(2.5rem,5vw,4rem)] font-black leading-none tracking-[-0.02em] text-brand-500">
-                        {ch.number}
-                      </span>
-                      <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40 md:mt-3">{ch.subtitle}</span>
-                    </span>
-                    <span className="block">
-                      <span className="flex flex-wrap items-center gap-3">
-                        <span className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-black leading-snug tracking-[0.05em] text-ink transition-colors group-hover/row:text-brand-500">
-                          {ch.title}
-                        </span>
-                        {ch.href ? (
-                          <span className="bg-brand-500 px-2.5 py-1 text-[11px] font-bold tracking-[0.12em] text-white">専用ページあり</span>
-                        ) : null}
-                      </span>
-                      <span className="mt-4 block max-w-2xl text-[15px] leading-[2] tracking-[0.04em] text-ink/70">{ch.summary}</span>
-                    </span>
-                    {ch.href ? (
-                      <span
-                        aria-hidden="true"
-                        className="hidden h-14 w-14 shrink-0 place-items-center self-center border border-ink/20 text-lg text-ink transition-colors duration-300 group-hover/row:border-brand-500 group-hover/row:bg-brand-500 group-hover/row:text-white md:grid"
-                      >
-                        →
-                      </span>
-                    ) : (
-                      <span aria-hidden="true" className="hidden md:block" />
-                    )}
-                  </>
-                );
-                const cls =
-                  "group/row relative grid gap-5 py-10 md:grid-cols-[9rem_minmax(0,1fr)_3.5rem] md:gap-10 md:py-12";
-                return (
-                  <li key={ch.slug} id={ch.slug} className="scroll-mt-24 border-b border-ink/10">
-                    <Reveal variant="up" delay={i * 80}>
-                      {ch.href ? (
-                        <Link href={localePath(ch.href, locale)} className={`${cls} transition-colors hover:bg-[#FAFAFA]`}>
-                          {row}
-                        </Link>
-                      ) : (
-                        <div className={cls}>{row}</div>
-                      )}
-                    </Reveal>
-                  </li>
-                );
-              })}
-            </ol>
-          </Container>
-        </section>
-      ))}
+              {isSecurity ? (
+                <div className="mt-12 grid items-start gap-12 md:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+                  <div className="lg:sticky lg:top-28">
+                    <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
+                    <p className="mt-6 text-center text-sm leading-relaxed text-ink/55">
+                      企業を中心に、4つの層で守りを固めます
+                    </p>
+                  </div>
+                  <ServiceRows items={items} locale={locale} />
+                </div>
+              ) : (
+                <div className="mt-12 md:mt-16">
+                  <ServiceRows items={items} locale={locale} />
+                </div>
+              )}
+            </Container>
+          </section>
+        );
+      })}
 
       {/* ===== お問い合わせ ===== */}
       <section className="bg-ink py-16 text-white md:py-20">
