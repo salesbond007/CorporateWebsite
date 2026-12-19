@@ -11,6 +11,8 @@ type PageMetaInput = {
   locale: Locale;
   /** meta keywords(任意) */
   keywords?: readonly string[];
+  /** SNS共有時のサイト名(既定は会社名。セキュプロLPでは「セキュプロ」) */
+  siteName?: string;
 };
 
 /**
@@ -23,6 +25,7 @@ export function pageMetadata({
   path,
   locale,
   keywords,
+  siteName = site.name,
 }: PageMetaInput): Metadata {
   const suffix = path === "/" ? "" : path;
   const url = `/${locale}${suffix}`;
@@ -42,7 +45,7 @@ export function pageMetadata({
       type: "website",
       locale: ogLocale(locale),
       url,
-      siteName: site.name,
+      siteName,
       title,
       description,
     },

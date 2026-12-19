@@ -28,6 +28,7 @@ export function generateMetadata({
   if (!isLocale(params.locale)) return {};
   return {
     ...pageMetadata({
+      siteName: "セキュプロ",
       title: "セキュリティ人材に特化した案件紹介エージェント｜セキュプロ",
       description:
         "セキュプロは、セキュリティ人材に特化した案件紹介エージェントです。現場のエンジニアから、コンサルタント、CISOまで。短時間のスポット案件から長期の高単価案件まで。案件探しから単価交渉まで一気通貫でサポートし、働き方はあなたに合わせます。",
