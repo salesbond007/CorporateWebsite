@@ -1,16 +1,29 @@
 import { site } from "@/lib/site";
 
 type Props = {
+  /** 小さく添えるラベル(英字) */
   eyebrow?: string;
+  /** 1行目(黒) */
   title: string;
+  /** 2行目の前半(黒) */
+  titleLine2?: string;
+  /** 2行目の後半(ワインレッド) */
+  highlight?: string;
+  /** 下の帯に入れる説明 */
   subtitle?: string;
 };
 
+const WINE = "#7A1E35";
+const INK = "#1A1A1A";
+const FONT = "NotoSansJP";
+
 /**
- * Layout used by `opengraph-image.tsx` files via Next's `ImageResponse`.
- * Built with inline styles only — Tailwind/CSS classes are not supported here.
+ * `opengraph-image.tsx` から `ImageResponse` で使うSNS共有用画像。
+ * 白地にワインレッドの単色。角は四角、グラデーションは使わない。
+ * インラインスタイルのみ(Tailwindは使えない)。
  */
-export function OgImageTemplate({ eyebrow, title, subtitle }: Props) {
+export function OgImageTemplate({ eyebrow, title, titleLine2, highlight, subtitle }: Props) {
+  const long = (title + (titleLine2 ?? "") + (highlight ?? "")).length > 40;
   return (
     <div
       style={{
@@ -18,124 +31,92 @@ export function OgImageTemplate({ eyebrow, title, subtitle }: Props) {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        background:
-          "linear-gradient(135deg, #FBEAEE 0%, #F3CDD6 60%, #E4A0B0 100%)",
-        padding: 80,
-        fontFamily: "sans-serif",
+        background: "#FFFFFF",
+        fontFamily: FONT,
         position: "relative",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          top: -120,
-          right: -120,
-          width: 480,
-          height: 480,
-          borderRadius: 9999,
-          background: "rgba(122,30,53,0.18)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: -160,
-          left: -100,
-          width: 420,
-          height: 420,
-          borderRadius: 9999,
-          background: "rgba(122,30,53,0.12)",
-        }}
-      />
+      {/* 左端のワインレッドの縦帯 */}
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 18, background: WINE, display: "flex" }} />
 
-      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`${site.url.replace(/\/$/, "")}/logo-square.png`}
-          alt=""
-          width={80}
-          height={80}
-          style={{ display: "block", borderRadius: 14 }}
-        />
-        <div
-          style={{
-            fontSize: 28,
-            fontWeight: 700,
-            color: "#1A1A1A",
-            letterSpacing: "-0.01em",
-          }}
-        >
-          {site.name}
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "64px 80px 0 98px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${site.url.replace(/\/$/, "")}/logo-square.png`}
+            alt=""
+            width={64}
+            height={64}
+            style={{ display: "block" }}
+          />
+          <div style={{ fontSize: 30, fontWeight: 700, color: INK, letterSpacing: "0.04em" }}>{site.name}</div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", marginTop: long ? 48 : 64 }}>
+          {eyebrow ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, fontWeight: 700, color: WINE, letterSpacing: "0.16em", marginBottom: 22 }}>
+              <div style={{ width: 48, height: 3, background: WINE, display: "flex" }} />
+              {eyebrow}
+            </div>
+          ) : null}
+          <div style={{ display: "flex", fontSize: long ? 50 : 62, fontWeight: 900, color: INK, lineHeight: 1.4, letterSpacing: "0.02em" }}>
+            {title}
+          </div>
+          {titleLine2 || highlight ? (
+            <div style={{ display: "flex", fontSize: long ? 50 : 62, fontWeight: 900, color: INK, lineHeight: 1.4, letterSpacing: "0.02em" }}>
+              {titleLine2}
+              {highlight ? <span style={{ color: WINE }}>{highlight}</span> : null}
+            </div>
+          ) : null}
         </div>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        {eyebrow ? (
-          <div
-            style={{
-              fontSize: 20,
-              fontWeight: 700,
-              color: "#61162A",
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              marginBottom: 24,
-            }}
-          >
-            {eyebrow}
-          </div>
-        ) : null}
-        <div
-          style={{
-            fontSize: 64,
-            fontWeight: 800,
-            color: "#1A1A1A",
-            lineHeight: 1.15,
-            letterSpacing: "-0.02em",
-            display: "flex",
-          }}
-        >
-          {title}
-        </div>
-        {subtitle ? (
-          <div
-            style={{
-              marginTop: 24,
-              fontSize: 28,
-              color: "#3A3A3A",
-              lineHeight: 1.5,
-              display: "flex",
-            }}
-          >
-            {subtitle}
-          </div>
-        ) : null}
-      </div>
-
+      {/* 下の帯 */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          fontSize: 20,
-          color: "#6B6B6B",
+          background: WINE,
+          color: "#FFFFFF",
+          padding: "0 80px 0 98px",
+          height: 96,
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
         }}
       >
-        <div>{site.url.replace(/^https?:\/\//, "")}</div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            color: "#7A1E35",
-            fontWeight: 700,
-          }}
-        >
-          BtoB Solutions
-        </div>
+        <div style={{ display: "flex", maxWidth: 820, overflow: "hidden", whiteSpace: "nowrap" }}>{subtitle ?? ""}</div>
+        <div style={{ display: "flex", fontSize: 20, opacity: 0.85 }}>{site.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</div>
       </div>
     </div>
   );
+}
+
+/**
+ * 画像内の文字だけを含むNoto Sans JPをGoogle Fontsから取得する。
+ * 取得できない場合は空配列(既定フォントで描画)。
+ */
+export async function loadOgFonts(text: string) {
+  const weights = [700, 900] as const;
+  const fonts = await Promise.all(
+    weights.map(async (weight) => {
+      try {
+        const css = await (
+          await fetch(
+            `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@${weight}&text=${encodeURIComponent(text)}`,
+          )
+        ).text();
+        const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
+        if (!url) return null;
+        const data = await (await fetch(url)).arrayBuffer();
+        return { name: FONT, data, weight, style: "normal" as const };
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return fonts.filter((f): f is NonNullable<typeof f> => f !== null);
 }
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
