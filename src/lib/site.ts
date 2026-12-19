@@ -131,6 +131,8 @@ export type Service = {
   href?: string;
   /** ServicesSectionでhover時に浮かび上がる背景写真 */
   image?: string;
+  /** サービス図で示す「守りの層」の名前(例: 人材) */
+  layer?: string;
   /** このサービスに含まれる個別サービス(例: 情報セキュリティ対策 > ホームページの情報セキュリティ対策) */
   children?: Service[];
 };
@@ -152,12 +154,13 @@ export const serviceCategories: ServiceCategory[] = [
         title: "セキュリティ対策事業",
         subtitle: "Security",
         summary:
-          "情報漏えいやサイバー攻撃などのリスクに備え、セキュリティのプロ人材、認証の取得、社員研修、製品選びまで、企業の守りを一つの窓口で支えます。",
+          "人材・仕組み・社員・ツールの4つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
         features: [],
         image: "/services/cards/ai-solutions.jpg",
         children: [
           {
             slug: "ciso",
+            layer: "人材",
             number: "01",
             title: "セキュプロ",
             href: "/services/ciso",
@@ -169,6 +172,7 @@ export const serviceCategories: ServiceCategory[] = [
           },
           {
             slug: "scs",
+            layer: "仕組み",
             number: "02",
             title: "SCS評価制度取得支援",
             subtitle: "SCS Evaluation",
@@ -178,6 +182,7 @@ export const serviceCategories: ServiceCategory[] = [
           },
           {
             slug: "training",
+            layer: "社員",
             number: "03",
             title: "企業向けセキュリティ研修",
             subtitle: "Security Training",
@@ -187,6 +192,7 @@ export const serviceCategories: ServiceCategory[] = [
           },
           {
             slug: "selection",
+            layer: "ツール",
             number: "04",
             title: "セキュリティサービスの選定/導入支援",
             subtitle: "Selection & Implementation",
@@ -194,21 +200,44 @@ export const serviceCategories: ServiceCategory[] = [
               "数多くあるセキュリティ製品・サービスの中から、企業の課題と予算に合うものを選び、導入と社内への定着までを支援します。",
             features: [],
           },
-          {
-            slug: "web-security",
-            number: "05",
-            title: "ホームページの情報セキュリティ対策",
-            href: "/services/web-security",
-            subtitle: "Website Security",
-            summary:
-              "問い合わせフォームや採用応募など、個人情報の入口になるホームページを守ります。「診断」「保守」「移行」の3つから必要なものだけを選べます。",
-            features: [],
-          },
         ],
       },
     ],
   },
 ];
+
+/** 経営顧問事業。サービス一覧ページにのみ掲載する(トップ・ナビ・フッターには出さない) */
+export const advisoryCategory: Service = {
+  slug: "advisory-business",
+  number: "02",
+  title: "経営顧問事業",
+  subtitle: "Growth Advisory",
+  summary:
+    "事業グロースを担う経営顧問・COOの紹介と、新規開拓のプロによるアポイント創出で、ベンチャー企業や新規事業の成長を支援します。",
+  features: [],
+  children: [
+    {
+      slug: "advisory",
+      number: "01",
+      title: "顧問・COO紹介",
+      href: "/services/advisory",
+      subtitle: "Executive Advisor / COO",
+      summary:
+        "3年の成長を1年で。元上場企業役員や元メガバンクCOOなど各業界のプロが経営に伴走し、販路開拓・アライアンス開拓・つながりの紹介でベンチャー企業や新規事業の早期グロースを支援します。",
+      features: [],
+    },
+    {
+      slug: "apokomi",
+      number: "02",
+      title: "アポコミ（新規開拓支援）",
+      href: "/services/apokomi",
+      subtitle: "Inside Sales",
+      summary:
+        "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
+      features: [],
+    },
+  ],
+};
 
 /** 個人(セキュリティ人材)向けの登録ページ。コーポレートサイトからは別タブで開く */
 export const talentLpPath = "/services/security-talent";

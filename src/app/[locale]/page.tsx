@@ -35,7 +35,7 @@ export default function HomePage({
       <Hero locale={locale} dict={dict} />
       <ClientLogos />
       <AboutSection locale={locale} />
-      <ServicesSection locale={locale} dict={dict} />
+      <ServicesSection locale={locale} />
       <NewsSection locale={locale} dict={dict} />
     </>
   );

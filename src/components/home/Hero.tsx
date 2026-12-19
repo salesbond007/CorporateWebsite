@@ -55,22 +55,14 @@ export function Hero({ locale, dict }: Props) {
       />
 
       <Container className="relative py-20 md:py-32">
-        <p
-          className="flex items-center gap-3 text-[clamp(0.95rem,1.8vw,1.35rem)] font-bold tracking-[0.08em] text-brand-500 animate-fade-up md:gap-4"
-          style={{ animationDelay: "0.1s" }}
-        >
-          <span aria-hidden="true" className="h-0.5 w-8 shrink-0 origin-left animate-grow-x bg-brand-500 md:w-12" />
-          {dict.hero.kicker}
-        </p>
-
-        <h1 className="mt-6 text-[clamp(2rem,5.6vw,4.4rem)] font-black leading-[1.3] tracking-[0.02em] text-ink md:mt-8">
+        <h1 className="text-[clamp(1.8rem,4.5vw,3.7rem)] font-black leading-[1.45] tracking-[0.03em] text-ink">
           <span className="line-mask">
             <span style={{ animationDelay: "0.3s" }}>{dict.hero.titleLine1}</span>
           </span>
           <span className="line-mask">
             <span style={{ animationDelay: "0.45s" }}>
-              <span className="text-brand-500">{dict.hero.titleHighlight}</span>
               {dict.hero.titleLine2}
+              <span className="text-brand-500">{dict.hero.titleHighlight}</span>
             </span>
           </span>
         </h1>
