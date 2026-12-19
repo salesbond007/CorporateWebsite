@@ -40,7 +40,6 @@ const members = [
     formerTitle: "",
     career: [
       "東京電機大学 卒業",
-      "株式会社アズームで法人営業に従事",
       "ベンチャーキャピタルからの資金調達を経て、セールスボンド株式会社を設立",
     ],
   },
@@ -145,17 +144,17 @@ export default function CompanyPage({
       <section id="member" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <SectionTitle en="Member" ja="メンバー" />
-          <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-2 lg:gap-10">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-8">
             {members.map((m, i) => (
               <Reveal key={m.name} variant="none" delay={i * 150} className="h-full">
                 <article className="flex h-full flex-col bg-white">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECECEC]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECECEC]">
                     <Image
                       src={m.photo}
                       alt={m.name}
                       fill
-                      sizes="(max-width:768px) 100vw, 560px"
-                      quality={90}
+                      sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px"
+                      quality={95}
                       className="scale-110 object-cover object-[50%_20%] transition-transform duration-[1600ms] ease-expo group-data-[visible=true]/reveal:scale-100"
                     />
                     {/* 表示時にワインレッドの幕が右へ抜ける */}
@@ -168,9 +167,9 @@ export default function CompanyPage({
                       {m.role}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-7 md:p-9">
+                  <div className="flex flex-1 flex-col p-6 md:p-7">
                     <h3 className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                      <span className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-black tracking-[0.08em] text-ink">
+                      <span className="text-[1.6rem] font-black tracking-[0.08em] text-ink">
                         {m.name}
                       </span>
                       {m.kana ? (
@@ -180,13 +179,13 @@ export default function CompanyPage({
                       ) : null}
                     </h3>
                     {m.formerTitle ? (
-                      <p className="mt-4 border-l-[3px] border-brand-500 pl-3 text-sm font-bold leading-relaxed text-ink">
+                      <p className="mt-4 border-l-[3px] border-brand-500 pl-3 text-[13px] font-bold leading-relaxed text-ink">
                         {m.formerTitle}
                       </p>
                     ) : null}
                     <ul className="mt-6 space-y-3 border-t border-ink/10 pt-6">
                       {m.career.map((c) => (
-                        <li key={c} className="flex gap-3 text-[15px] leading-relaxed text-ink/80">
+                        <li key={c} className="flex gap-3 text-sm leading-relaxed text-ink/80">
                           <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-brand-500" />
                           {c}
                         </li>
