@@ -14,17 +14,24 @@ import { sendSecuritownEvent } from "./analytics";
 export function JoinButton({
   position,
   tone = "light",
+  size = "md",
   className,
 }: {
   /** 計測用の置き場所(hero / event / closing) */
   position: "hero" | "event" | "closing";
   /** 置く背景の色 */
   tone?: "light" | "dark";
+  /** "lg": 少し大きいボタン(最後の呼びかけ) */
+  size?: "md" | "lg";
   className?: string;
 }) {
   const [noticed, setNoticed] = useState(false);
-  const base =
-    "inline-flex h-14 w-full items-center justify-center px-8 text-[15px] font-bold tracking-[0.06em] sm:w-auto sm:min-w-[18rem]";
+  const base = cn(
+    "inline-flex w-full items-center justify-center font-bold tracking-[0.06em] sm:w-auto",
+    size === "lg"
+      ? "h-16 px-10 text-base sm:min-w-[22rem] md:h-[4.5rem] md:text-lg"
+      : "h-14 px-8 text-[15px] sm:min-w-[18rem]",
+  );
 
   if (joinHref) {
     return (
