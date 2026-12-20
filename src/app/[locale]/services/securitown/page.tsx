@@ -311,7 +311,7 @@ export default function SecuritownPage({
             </p>
             <p className="mt-4 [word-break:auto-phrase] text-[clamp(1.5rem,3.4vw,2.3rem)] font-black leading-[1.55] tracking-[0.04em] text-ink">{t.closing}</p>
           </Reveal>
-          <JoinButton position="closing" />
+          <JoinButton position="closing" size="lg" />
         </Container>
       </section>
       <ReachTracker targetId="join" event="securitown_reach_closing" />
