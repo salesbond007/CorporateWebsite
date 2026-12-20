@@ -58,7 +58,7 @@ export const securitown = {
       label: "セキュリティ企業",
       rest: "のソリューション紹介",
       for: ["課題を持つ企業", "セキュリティ企業"],
-      photo: "",
+      photo: "/photos/securitown/event-4.webp",
       icon: "compare",
     },
     {
