@@ -21,7 +21,7 @@ const content = {
     [{ t: "日本最大のコミュニティへ。", wine: true }],
   ],
   lead: undefined as string | undefined,
-  band: "学生から第一人者まで。人材・企業・海外のプロをつなぐ",
+  band: "セキュリティのプロと、課題を持つ企業をつなぐ",
   cta: "参加無料",
 };
 
