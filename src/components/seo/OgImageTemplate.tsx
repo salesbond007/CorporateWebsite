@@ -99,12 +99,18 @@ type Segment = { t: string; wine?: boolean };
  * セキュプロLP用のSNS共有画像。セールスボンドの社名・ロゴ・URLは入れず、セキュプロ単独で見せる。
  */
 export function LpOgImageTemplate({
+  brand = "セキュプロ",
+  headingSize = 64,
   audience,
   lines,
   lead,
   band,
   cta,
 }: {
+  /** 左上のサービス名 */
+  brand?: string;
+  /** 見出しの文字サイズ */
+  headingSize?: number;
   /** 「個人向け」「法人向け」 */
   audience: string;
   /** 見出しの各行。wine: true の部分をワインレッドにする */
@@ -118,14 +124,14 @@ export function LpOgImageTemplate({
       <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 18, background: WINE, display: "flex" }} />
       <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "60px 80px 0 98px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ fontSize: 40, fontWeight: 900, color: INK, letterSpacing: "0.06em" }}>セキュプロ</div>
+          <div style={{ fontSize: 40, fontWeight: 900, color: INK, letterSpacing: "0.06em" }}>{brand}</div>
           <div style={{ display: "flex", background: WINE, color: "#FFFFFF", fontSize: 20, fontWeight: 700, padding: "6px 14px", letterSpacing: "0.1em" }}>
             {audience}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 58 }}>
           {lines.map((line, i) => (
-            <div key={i} style={{ display: "flex", fontSize: 64, fontWeight: 900, color: INK, lineHeight: 1.35, letterSpacing: "0.02em" }}>
+            <div key={i} style={{ display: "flex", fontSize: headingSize, fontWeight: 900, color: INK, lineHeight: 1.35, letterSpacing: "0.02em" }}>
               {line.map((seg, j) => (
                 <span key={j} style={seg.wine ? { color: WINE } : {}}>
                   {seg.t}

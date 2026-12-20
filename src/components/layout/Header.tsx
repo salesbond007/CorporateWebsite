@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { SiteMenu } from "./SiteMenu";
 import { localePath } from "@/i18n/path";
-import { advisoryCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
+import { advisoryCategory, communityCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
@@ -30,7 +30,7 @@ export function Header({ locale, dict }: Props) {
 
   // 各サービスのLPでは独自の目次ナビゲーションを使うため、サイトのヘッダーは出さない
   if (
-    /\/services\/(apokomi|web-security|ciso|advisory|security-training|security-talent)\/?$/.test(
+    /\/services\/(apokomi|web-security|ciso|advisory|security-training|security-talent|securitown)\/?$/.test(
       pathname ?? "",
     )
   )
@@ -63,6 +63,7 @@ export function Header({ locale, dict }: Props) {
                   items={[
                     { ...serviceCategories[0].services[0], anchor: "security" },
                     { ...advisoryCategory, anchor: "advisory-business" },
+                    { ...communityCategory, anchor: "community" },
                   ].map((sv) => ({
                     label: sv.title,
                     href: `${localePath("/services", locale)}#${sv.anchor}`,
