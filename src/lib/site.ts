@@ -20,8 +20,6 @@ export const site = {
     "情報セキュリティ顧問",
     "セキュプロ",
     "AI情報セキュリティ顧問",
-    "AI情報セキュリティ研修",
-    "情報セキュリティ研修",
     "個人情報漏洩",
     "個人情報漏洩対策",
     "ランサムウェア対策",
@@ -154,7 +152,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "セキュリティ対策事業",
         subtitle: "Security",
         summary:
-          "人材・仕組み・社員・ツールの4つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
+          "人材・仕組み・ツールの3つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
         features: [],
         image: "/services/cards/ai-solutions.jpg",
         children: [
@@ -181,19 +179,9 @@ export const serviceCategories: ServiceCategory[] = [
             features: [],
           },
           {
-            slug: "training",
-            layer: "社員",
-            number: "03",
-            title: "企業向けセキュリティ研修",
-            subtitle: "Security Training",
-            summary:
-              "社員一人ひとりが情報漏えいやサイバー攻撃のリスクを理解し、日々の業務で正しく判断できるよう、企業の実情に合わせた研修を行います。",
-            features: [],
-          },
-          {
             slug: "selection",
             layer: "ツール",
-            number: "04",
+            number: "03",
             title: "セキュリティサービスの選定/導入支援",
             subtitle: "Selection & Implementation",
             summary:

@@ -5,28 +5,42 @@ import type { Locale } from "@/i18n/config";
 import type { Service } from "@/lib/site";
 
 /*
- * セキュリティ対策事業の「守りの4層」。
- * 中心の企業を、人材・仕組み・社員・ツールの4つの輪が囲む図と、各層に対応するサービスの一覧。
+ * セキュリティ対策事業の「守りの層」。
+ * 中心の企業を、人材・仕組み・ツールの輪が囲む図と、各層に対応するサービスの一覧。
+ * 輪の数は層の数(layers の長さ)に合わせて変わる。
  */
 
-const RINGS = [
-  // 内側から外側へ。色は単色の濃淡
-  { r: 92, fill: "#7A1E35", text: "#FFFFFF" },
-  { r: 137, fill: "#A04A60", text: "#FFFFFF" },
-  { r: 182, fill: "#CF9DAA", text: "#1A1A1A" },
-  { r: 227, fill: "#F1DDE2", text: "#1A1A1A" },
+// 内側から外側への色(単色の濃淡)
+const SHADES = [
+  { fill: "#7A1E35", text: "#FFFFFF" },
+  { fill: "#A04A60", text: "#FFFFFF" },
+  { fill: "#CF9DAA", text: "#1A1A1A" },
+  { fill: "#F1DDE2", text: "#1A1A1A" },
 ];
 const CENTER_R = 47;
+const OUTER_R = 227;
 const C = 240;
+const NUM = ["", "1", "2", "3", "4", "5"];
+
+function ringsFor(n: number) {
+  const band = (OUTER_R - CENTER_R) / n;
+  // 3層のときは 濃い・中間・淡い の3色を使う
+  const shades = n === 3 ? [SHADES[0], SHADES[1], SHADES[3]] : SHADES;
+  return Array.from({ length: n }, (_, i) => ({
+    r: CENTER_R + band * (i + 1),
+    ...shades[Math.min(i, shades.length - 1)],
+  }));
+}
 
 export function SecurityLayersDiagram({ layers }: { layers: string[] }) {
+  const RINGS = ringsFor(layers.length);
   return (
     <Reveal variant="none">
       <svg
         viewBox="0 0 480 480"
         className="mx-auto h-auto w-full max-w-[440px]"
         role="img"
-        aria-label={`企業を中心に、${layers.join("・")}の4つの層で守りを固める図`}
+        aria-label={`企業を中心に、${layers.join("・")}の${NUM[layers.length] ?? layers.length}つの層で守りを固める図`}
       >
         {/* 外側から描画し、表示時は内側から順に広がる */}
         {[...RINGS].reverse().map((ring, ri) => {

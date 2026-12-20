@@ -210,7 +210,7 @@ const enumLabels: Record<string, Record<string, string>> = {
   },
   service: serviceLeadServices,
   request: { document: "資料請求", check: "無料相談" },
-  product: { ciso: "情報セキュリティ顧問LP", training: "情報セキュリティ研修LP" },
+  product: { ciso: "情報セキュリティ顧問LP" },
   employees: Object.fromEntries(
     aiCheckEmployeeOptions.map((o) => [o.value, o.label]),
   ),
@@ -221,11 +221,9 @@ const enumLabels: Record<string, Record<string, string>> = {
   },
 };
 
-/** セキュプロ 情報セキュリティ LP の名前(研修LPからの申し込みは「研修」を付ける) */
-function aiBrand(data: Record<string, unknown>): string {
-  return data.product === "training"
-    ? "セキュプロ 情報セキュリティ研修"
-    : "セキュプロ 情報セキュリティ顧問";
+/** セキュプロ 情報セキュリティ LP の名前 */
+function aiBrand(_data: Record<string, unknown>): string {
+  return "セキュプロ 情報セキュリティ顧問";
 }
 
 /** セキュプロ 情報セキュリティ LP のフォームの申し込み種別(件名用) */
@@ -459,7 +457,7 @@ ${(parsed.data as { request?: string }).request === "check" ? "いただいた�
 ${aiBrand(parsed.data as Record<string, unknown>)}／セールスボンド株式会社
 〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F
 Email：info@salesbond.jp
-HP：https://www.salesbond1962.com/ja/services/${(parsed.data as { product?: string }).product === "training" ? "security-training" : "ciso"}
+HP：https://www.salesbond1962.com/ja/services/ciso
 ────────────────────────────
 ※このメールは自動送信です。ご返信いただいてもお答えできません。`
               : type === "service_lead"
