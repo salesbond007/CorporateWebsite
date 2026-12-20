@@ -33,10 +33,9 @@ export function AiCheckForm({
   privacyHref: string;
   /** true のときは「無料相談」だけを受け付ける(資料請求の選択肢を出さない) */
   consultOnly?: boolean;
-  /** どのLPのフォームか。training は研修LP(ボタンの文言が変わる) */
-  product?: "ciso" | "training";
+  /** どのLPのフォームか */
+  product?: "ciso";
 }) {
-  const training = product === "training";
   const [company, setCompany] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -156,11 +155,11 @@ export function AiCheckForm({
               [
                 {
                   v: "check",
-                  l: training ? "無料で相談する" : "まずは無料で相談する",
+                  l: "まずは無料で相談する",
                 },
                 {
                   v: "document",
-                  l: training ? "資料をダウンロード" : "資料請求",
+                  l: "資料請求",
                 },
               ] as const
             ).map((o) => (
@@ -295,12 +294,8 @@ export function AiCheckForm({
         {sending
           ? "送信中..."
           : request === "check"
-            ? training
-              ? "無料で相談する"
-              : "まずは無料で相談する"
-            : training
-              ? "資料をダウンロード（無料）"
-              : "資料を請求する（無料）"}
+            ? "まずは無料で相談する"
+            : "資料を請求する（無料）"}
         {sending ? null : (
           <span
             aria-hidden="true"
