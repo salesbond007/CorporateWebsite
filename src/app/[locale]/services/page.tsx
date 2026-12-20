@@ -116,7 +116,7 @@ export default function ServicesPage({
                   <div className="lg:sticky lg:top-[calc(50vh-13.75rem)]">
                     <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
                     <p className="mt-6 text-center text-sm leading-relaxed text-ink/55">
-                      企業を中心に、4つの層で守りを固めます
+                      企業を中心に、{items.length}つの層で守りを固めます
                     </p>
                   </div>
                   <ServiceRows items={items} locale={locale} />
