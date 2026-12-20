@@ -8,8 +8,8 @@ import { SecuritownHeader } from "@/components/securitown/SecuritownHeader";
 import { JoinButton } from "@/components/securitown/JoinButton";
 import { ReachTracker } from "@/components/securitown/ReachTracker";
 import { TownDiagram } from "@/components/securitown/TownDiagram";
-import { HeroNetwork } from "@/components/securitown/HeroNetwork";
-import { SecuritownMark } from "@/components/securitown/SecuritownMark";
+import Image from "next/image";
+import { HeroSlides } from "@/components/securitown/HeroSlides";
 import { EventIcon, FlowDiagram, PeopleStairs, WhoIcon } from "@/components/securitown/Graphics";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import { securitown as t } from "@/lib/securitown";
@@ -93,31 +93,30 @@ export default function SecuritownPage({
 
       <SecuritownHeader items={navItems} />
 
-      {/* ① ファーストビュー */}
-      <section className="relative isolate overflow-hidden border-b border-ink/10">
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[0.18em] -right-2 -z-10 select-none whitespace-nowrap text-[clamp(5rem,16vw,15rem)] font-black leading-none tracking-tight text-brand-500/[0.05]"
-        >
-          SecuriTown
-        </p>
-        <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8 lg:py-24">
-          <div>
+      {/* ① ファーストビュー(ぼかした写真が2秒ごとに切り替わる) */}
+      <section className="relative isolate flex min-h-[36rem] items-center overflow-hidden border-b border-ink/10 md:min-h-[42rem]">
+        <HeroSlides />
+        <Container className="py-16 md:py-24">
           <Reveal variant="up">
-            <p className="text-sm font-bold tracking-[0.12em] text-brand-500">セキュリティコミュニティ</p>
-            <h1 className="mt-5 [word-break:auto-phrase] text-[clamp(1.55rem,4.2vw,3.2rem)] font-black leading-[1.4] tracking-[0.02em]">
+            <p className="flex items-center gap-3 text-sm font-bold tracking-[0.12em] text-brand-500">
+              <span aria-hidden="true" className="h-px w-8 bg-brand-500" />
+              セキュリティコミュニティ
+            </p>
+            <p className="mt-5 flex items-center gap-3 text-[clamp(3rem,10vw,7.5rem)] font-black leading-none tracking-[-0.01em] text-ink md:gap-5">
+              <Image src="/logo-square.png" alt="" width={160} height={160} priority className="h-[0.9em] w-[0.9em] shrink-0" />
+              <span>
+                Securi<span className="text-brand-500">Town</span>
+              </span>
+            </p>
+            <h1 className="mt-8 [word-break:auto-phrase] text-[clamp(1.4rem,3.4vw,2.6rem)] font-black leading-[1.5] tracking-[0.02em]">
               <span className="block">{t.hero.catch[0]}</span>
               <span className="block text-brand-500">{t.hero.catch[1]}</span>
             </h1>
-            <p className="mt-7 max-w-2xl text-[clamp(1rem,1.6vw,1.15rem)] font-bold leading-[2] text-ink/75">{t.hero.sub}</p>
+            <p className="mt-6 max-w-2xl text-[clamp(1rem,1.6vw,1.15rem)] font-bold leading-[2] text-ink/80">{t.hero.sub}</p>
           </Reveal>
           <Reveal variant="up" delay={150} className="mt-10">
             <JoinButton position="hero" />
           </Reveal>
-          </div>
-          <div className="mx-auto w-full max-w-[30rem] lg:max-w-[36rem]">
-            <HeroNetwork className="h-auto w-full overflow-visible" />
-          </div>
         </Container>
       </section>
 
@@ -339,7 +338,7 @@ export default function SecuritownPage({
       <footer className="border-t border-ink/10 bg-white">
         <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
           <a href="#top" className="flex items-center gap-2.5 text-lg font-black">
-            <SecuritownMark className="h-8 w-8" />
+            <Image src="/logo-square.png" alt="" width={64} height={64} className="h-8 w-8" />
             <span>
               Securi<span className="text-brand-500">Town</span>
             </span>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { SecuritownMark } from "./SecuritownMark";
+import Image from "next/image";
 
 type Item = { href: string; label: string };
 
@@ -24,7 +24,7 @@ export function SecuritownHeader({ items }: { items: Item[] }) {
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 text-ink backdrop-blur">
       <div className="container flex h-14 items-center gap-6 md:h-16">
         <a href="#top" className="flex shrink-0 items-center gap-2.5 text-xl font-black tracking-[0.02em] md:text-[1.45rem]">
-          <SecuritownMark className="h-8 w-8 md:h-9 md:w-9" />
+          <Image src="/logo-square.png" alt="" width={72} height={72} priority className="h-8 w-8 md:h-9 md:w-9" />
           <span>
             Securi<span className="text-brand-500">Town</span>
           </span>
