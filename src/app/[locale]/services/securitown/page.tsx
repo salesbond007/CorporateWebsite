@@ -1,0 +1,344 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+import { notFound } from "next/navigation";
+import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SecuritownHeader } from "@/components/securitown/SecuritownHeader";
+import { JoinButton } from "@/components/securitown/JoinButton";
+import { ReachTracker } from "@/components/securitown/ReachTracker";
+import { TownDiagram } from "@/components/securitown/TownDiagram";
+import { ExternalIcon } from "@/components/services/LpFooter";
+import { securitown as t } from "@/lib/securitown";
+import { pageMetadata } from "@/lib/seo";
+import { localePath } from "@/i18n/path";
+import { isLocale } from "@/i18n/config";
+
+const PATH = "/services/securitown";
+/** GA4の測定ID(例: G-XXXXXXXXXX)。Vercelの環境変数に設定すると計測が始まる */
+const GA_ID = process.env.NEXT_PUBLIC_SECURITOWN_GA_ID;
+
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  if (!isLocale(params.locale)) return {};
+  return pageMetadata({
+    siteName: "SecuriTown",
+    title: "SecuriTown｜セキュリティに関わる人と企業が集まるコミュニティ",
+    description:
+      "SecuriTownは、学生から第一人者まで、セキュリティに関わるすべての人と企業のためのコミュニティです。交流会、企業向けカンファレンス、ソリューションの紹介、最新情報の共有を通じて、日本のセキュリティレベルを上げるために人と企業と情報をつなぎます。",
+    path: PATH,
+    locale: params.locale,
+  });
+}
+
+const navItems = [
+  { href: "#about", label: "SecuriTownとは" },
+  { href: "#activities", label: "できること" },
+  { href: "#members", label: "参加できる人" },
+  { href: "#faq", label: "よくある質問" },
+];
+
+/** セクション見出し: 英字の小見出し + 日本語の見出し */
+function Heading({ en, children, tone = "light" }: { en: string; children: React.ReactNode; tone?: "light" | "dark" }) {
+  return (
+    <Reveal variant="up">
+      <p className={`flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] ${tone === "dark" ? "text-white/60" : "text-brand-500"}`}>
+        <span aria-hidden="true" className={`h-px w-8 ${tone === "dark" ? "bg-white/40" : "bg-brand-500"}`} />
+        {en}
+      </p>
+      <h2 className={`mt-4 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.45] tracking-[0.04em] ${tone === "dark" ? "text-white" : "text-ink"}`}>
+        {children}
+      </h2>
+    </Reveal>
+  );
+}
+
+export default function SecuritownPage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  if (!isLocale(params.locale)) notFound();
+  const locale = params.locale;
+  const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+  return (
+    <div id="top" className="bg-white text-ink">
+      {GA_ID ? (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script id="securitown-ga" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
+          </Script>
+        </>
+      ) : null}
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: t.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
+
+      <SecuritownHeader items={navItems} />
+
+      {/* ① ファーストビュー */}
+      <section className="relative isolate overflow-hidden border-b border-ink/10">
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-[0.18em] -right-2 -z-10 select-none whitespace-nowrap text-[clamp(5rem,16vw,15rem)] font-black leading-none tracking-tight text-brand-500/[0.05]"
+        >
+          SecuriTown
+        </p>
+        <Container className="py-16 md:py-24 lg:py-32">
+          <Reveal variant="up">
+            <p className="text-sm font-bold tracking-[0.12em] text-brand-500">セキュリティコミュニティ</p>
+            <h1 className="mt-5 text-[clamp(1.55rem,5.2vw,3.6rem)] font-black leading-[1.4] tracking-[0.02em]">
+              <span className="block">{t.hero.catch[0]}</span>
+              <span className="block text-brand-500">{t.hero.catch[1]}</span>
+            </h1>
+            <p className="mt-7 max-w-2xl text-[clamp(1rem,1.6vw,1.15rem)] font-bold leading-[2] text-ink/75">{t.hero.sub}</p>
+          </Reveal>
+          <Reveal variant="up" delay={150} className="mt-10">
+            <JoinButton position="hero" />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ② SecuriTownとは */}
+      <section id="about" className="scroll-mt-20 py-20 md:py-28">
+        <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
+          <div>
+            <Heading en="About">SecuriTownとは</Heading>
+            <Reveal variant="up" delay={100} className="mt-8 space-y-4 text-[clamp(1rem,1.5vw,1.1rem)] font-bold leading-[2.1] text-ink/80">
+              {t.about.lines.map((l) => (
+                <p key={l}>{l}</p>
+              ))}
+            </Reveal>
+            <Reveal variant="up" delay={200} className="mt-10 border-l-4 border-brand-500 pl-6">
+              <p className="text-lg font-black leading-[1.9] md:text-xl">
+                {t.about.statement.map((l) => (
+                  <span key={l} className="block">{l}</span>
+                ))}
+              </p>
+              <p className="mt-4 text-[15px] leading-[2] text-ink/70">{t.about.statementBody}</p>
+            </Reveal>
+            <Reveal variant="up" delay={250}>
+              <dl className="mt-10 grid gap-px bg-ink/10">
+                <div className="bg-white py-5">
+                  <dt className="text-xs font-bold tracking-[0.24em] text-brand-500">MISSION</dt>
+                  <dd className="mt-2 font-black leading-relaxed">{t.about.mission}</dd>
+                </div>
+                <div className="bg-white py-5">
+                  <dt className="text-xs font-bold tracking-[0.24em] text-brand-500">VISION</dt>
+                  <dd className="mt-2 text-[15px] font-bold leading-relaxed">{t.about.vision}</dd>
+                </div>
+              </dl>
+            </Reveal>
+          </div>
+          <Reveal variant="fade" delay={150} className="mx-auto w-full max-w-[30rem]">
+            <TownDiagram className="h-auto w-full" />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ③ できること */}
+      <section id="activities" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+        <Container>
+          <Heading en="Activities">できること</Heading>
+          <ul className="mt-12 grid gap-px bg-ink/10 md:grid-cols-2">
+            {t.activities.map((a, i) => (
+              <li key={a.title} className="bg-white">
+                <Reveal variant="up" delay={i * 80} className="flex h-full gap-6 p-7 md:p-10">
+                  <span className="text-3xl font-black leading-none text-brand-500">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-lg font-black tracking-[0.04em] md:text-xl">{a.title}</h3>
+                    <p className="mt-3 text-[15px] leading-[2] text-ink/70">{a.body}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* ④ 参加できる人 */}
+      <section id="members" className="scroll-mt-20 py-20 md:py-28">
+        <Container>
+          <Heading en="Members">参加できる人</Heading>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {t.members.map((m, i) => (
+              <li key={m.title}>
+                <Reveal variant="up" delay={(i % 3) * 80} className="flex h-full items-start gap-4 border border-ink/10 p-6">
+                  <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500" />
+                  <div>
+                    <p className="font-black leading-snug tracking-[0.02em]">{m.title}</p>
+                    <p className="mt-1.5 text-sm text-ink/60">{m.note}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* ⑤ 参加するメリット */}
+      <section id="benefits" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+        <Container>
+          <Heading en="Benefits">参加するメリット</Heading>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {t.benefits.map((b, i) => (
+              <Reveal key={b.who} variant="up" delay={i * 100} className="flex flex-col bg-white">
+                <p className="bg-ink px-7 py-4 text-lg font-black tracking-[0.06em] text-white">{b.who}</p>
+                <ul className="flex-1 space-y-4 p-7">
+                  {b.items.map((it) => (
+                    <li key={it} className="flex gap-3 text-[15px] font-bold leading-[1.8]">
+                      <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-brand-500">
+                        <path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                      </svg>
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ⑥ 次回のイベント */}
+      <section id="event" className="scroll-mt-20 py-20 md:py-28">
+        <Container>
+          <Heading en="Next Event">次回のイベント</Heading>
+          <Reveal variant="up" delay={100} className="mt-12 grid items-center gap-8 border-y-2 border-ink py-10 md:grid-cols-[minmax(0,1fr)_auto] md:py-12">
+            <div>
+              <p className="text-[clamp(1.3rem,2.6vw,1.8rem)] font-black tracking-[0.04em]">{t.nextEvent.title}</p>
+              <p className="mt-3 inline-flex items-center gap-3 text-[15px] font-bold text-ink/70">
+                <span className="bg-brand-500 px-2.5 py-1 text-xs tracking-[0.1em] text-white">日程</span>
+                {t.nextEvent.date}
+              </p>
+            </div>
+            <JoinButton position="event" />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ⑦ 相談役・パートナー(掲載許可が取れるまで表示しない) */}
+      {t.advisors.length > 0 ? (
+        <section id="advisors" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+          <Container>
+            <Heading en="Advisors & Partners">相談役・パートナー</Heading>
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {t.advisors.map((a) => (
+                <li key={a.name} className="bg-white p-6">
+                  <p className="text-xs font-bold text-brand-500">{a.role}</p>
+                  <p className="mt-2 text-lg font-black">{a.name}</p>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+
+      {/* ⑧ ルール */}
+      <section id="rules" className="scroll-mt-20 bg-ink py-20 text-white md:py-28">
+        <Container>
+          <Heading en="Rules" tone="dark">SecuriTownのルール</Heading>
+          <ol className="mt-12 grid gap-px bg-white/15 md:grid-cols-3">
+            {t.rules.map((r, i) => (
+              <li key={r} className="bg-ink">
+                <Reveal variant="up" delay={i * 100} className="h-full p-7 md:p-9">
+                  <span className="text-sm font-black tracking-[0.2em] text-white/50">RULE {String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-4 text-lg font-black leading-[1.7]">{r}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* ⑨ よくある質問 */}
+      <section id="faq" className="scroll-mt-20 py-20 md:py-28">
+        <Container>
+          <Heading en="FAQ">よくある質問</Heading>
+          <div className="mt-12 max-w-3xl divide-y divide-ink/10 border-y border-ink/10">
+            {t.faq.map((f) => (
+              <details key={f.q} className="group [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-4 py-6">
+                  <span aria-hidden="true" className="text-lg font-black text-brand-500">Q</span>
+                  <span className="flex-1 font-black leading-snug md:text-lg">{f.q}</span>
+                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 transition-transform group-open:rotate-45">
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5">
+                      <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="2" />
+                    </svg>
+                  </span>
+                </summary>
+                <div className="flex gap-4 pb-7">
+                  <span aria-hidden="true" className="text-lg font-black text-ink/35">A</span>
+                  <p className="flex-1 text-[15px] leading-[2] text-ink/75">{f.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ⑩ 最後の呼びかけ */}
+      <section id="join" className="bg-brand-500 py-20 text-white md:py-28">
+        <Container className="flex flex-col items-start gap-10 md:flex-row md:items-center md:justify-between">
+          <Reveal variant="up">
+            <p className="text-xs font-bold tracking-[0.28em] text-white/70">JOIN SECURITOWN</p>
+            <p className="mt-4 text-[clamp(1.5rem,3.4vw,2.3rem)] font-black leading-[1.55] tracking-[0.04em]">{t.closing}</p>
+          </Reveal>
+          <JoinButton position="closing" tone="dark" />
+        </Container>
+      </section>
+      <ReachTracker targetId="join" event="securitown_reach_closing" />
+
+      <footer className="border-t border-ink/10 bg-white">
+        <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+          <div>
+            <a href="#top" className="text-lg font-black">
+              Securi<span className="text-brand-500">Town</span>
+            </a>
+            <p className="mt-2 text-sm text-ink/65">
+              運営{" "}
+              <a href={localePath("/company", locale)} {...external} className="inline-flex items-center gap-1 font-bold text-ink underline-offset-4 hover:underline">
+                {t.operator}
+                <ExternalIcon />
+                <span className="sr-only">(新しいタブで開く)</span>
+              </a>
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold">
+            <li>
+              <a href={localePath("/privacy", locale)} {...external} className="inline-flex items-center gap-1.5 hover:text-brand-500">
+                プライバシーポリシー
+                <ExternalIcon />
+                <span className="sr-only">(新しいタブで開く)</span>
+              </a>
+            </li>
+            <li>
+              <a href={localePath("/contact", locale)} {...external} className="inline-flex items-center gap-1.5 hover:text-brand-500">
+                お問い合わせ
+                <ExternalIcon />
+                <span className="sr-only">(新しいタブで開く)</span>
+              </a>
+            </li>
+          </ul>
+        </Container>
+        <Container>
+          <p className="border-t border-ink/10 py-6 text-xs tracking-[0.04em] text-ink/50">© {new Date().getFullYear()} SecuriTown</p>
+        </Container>
+      </footer>
+    </div>
+  );
+}

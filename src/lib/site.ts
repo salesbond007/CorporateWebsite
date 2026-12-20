@@ -206,7 +206,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
 ];
 
-/** 経営顧問事業。サービス一覧ページにのみ掲載する(トップ・ナビ・フッターには出さない) */
+/** 経営顧問事業。サービス一覧・ナビ・フッターに掲載する */
 export const advisoryCategory: Service = {
   slug: "advisory-business",
   number: "02",
@@ -234,6 +234,29 @@ export const advisoryCategory: Service = {
       subtitle: "Inside Sales",
       summary:
         "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
+      features: [],
+    },
+  ],
+};
+
+/** コミュニティ事業(SecuriTown)。サービス一覧・ナビ・フッターに掲載する */
+export const communityCategory: Service = {
+  slug: "community",
+  number: "03",
+  title: "コミュニティ事業",
+  subtitle: "Community",
+  summary:
+    "セキュリティ人材、セキュリティ企業、日本企業をつなぐコミュニティを運営し、日本のセキュリティレベルを上げることに取り組みます。",
+  features: [],
+  children: [
+    {
+      slug: "securitown",
+      number: "01",
+      title: "SecuriTown",
+      href: "/services/securitown",
+      subtitle: "Security Community",
+      summary:
+        "学生から第一人者まで、セキュリティに関わる人と企業が集まるコミュニティです。交流会やカンファレンス、最新情報の共有を通じて、人と企業と情報をつなぎます。",
       features: [],
     },
   ],
