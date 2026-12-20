@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { SecuritownMark } from "./SecuritownMark";
 
 type Item = { href: string; label: string };
 
@@ -22,8 +23,11 @@ export function SecuritownHeader({ items }: { items: Item[] }) {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 text-ink backdrop-blur">
       <div className="container flex h-14 items-center gap-6 md:h-16">
-        <a href="#top" className="shrink-0 text-xl font-black tracking-[0.02em] md:text-[1.45rem]">
-          Securi<span className="text-brand-500">Town</span>
+        <a href="#top" className="flex shrink-0 items-center gap-2.5 text-xl font-black tracking-[0.02em] md:text-[1.45rem]">
+          <SecuritownMark className="h-8 w-8 md:h-9 md:w-9" />
+          <span>
+            Securi<span className="text-brand-500">Town</span>
+          </span>
         </a>
 
         <nav aria-label="ページ内メニュー" className="ml-auto hidden md:block">
