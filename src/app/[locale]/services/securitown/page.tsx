@@ -10,7 +10,7 @@ import { ReachTracker } from "@/components/securitown/ReachTracker";
 import { TownDiagram } from "@/components/securitown/TownDiagram";
 import Image from "next/image";
 import { HeroSlides } from "@/components/securitown/HeroSlides";
-import { EventIcon, FlowDiagram, PeopleStairs, WhoIcon } from "@/components/securitown/Graphics";
+import { EventRows, Participants, WhoIcon } from "@/components/securitown/Graphics";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import { securitown as t } from "@/lib/securitown";
 import { pageMetadata } from "@/lib/seo";
@@ -40,7 +40,7 @@ export function generateMetadata({
 const navItems = [
   { href: "#about", label: "SecuriTownとは" },
   { href: "#events", label: "イベント例" },
-  { href: "#members", label: "参加できる人" },
+  { href: "#members", label: "参加者/参加企業" },
   { href: "#faq", label: "よくある質問" },
 ];
 
@@ -127,28 +127,19 @@ export default function SecuritownPage({
             <Heading en="About">SecuriTownとは</Heading>
             <Reveal variant="up" delay={100} className="mt-8 space-y-4 text-[clamp(1rem,1.5vw,1.1rem)] font-bold leading-[2.1] text-ink/80">
               {t.about.lines.map((l) => (
-                <p key={l}>{l}</p>
+                <p key={l}>
+                  {l.split(/【|】/).map((part, k) =>
+                    k % 2 === 1 ? (
+                      <span key={k} className="text-brand-500">{part}</span>
+                    ) : (
+                      part
+                    ),
+                  )}
+                </p>
               ))}
             </Reveal>
             <Reveal variant="up" delay={200} className="mt-10 border-l-4 border-brand-500 pl-6">
-              <p className="text-lg font-black leading-[1.9] md:text-xl">
-                {t.about.statement.map((l) => (
-                  <span key={l} className="block">{l}</span>
-                ))}
-              </p>
-              <p className="mt-4 text-[15px] leading-[2] text-ink/70">{t.about.statementBody}</p>
-            </Reveal>
-            <Reveal variant="up" delay={250}>
-              <dl className="mt-10 grid gap-px bg-ink/10">
-                <div className="bg-white py-5">
-                  <dt className="text-xs font-bold tracking-[0.24em] text-brand-500">MISSION</dt>
-                  <dd className="mt-2 font-black leading-relaxed">{t.about.mission}</dd>
-                </div>
-                <div className="bg-white py-5">
-                  <dt className="text-xs font-bold tracking-[0.24em] text-brand-500">VISION</dt>
-                  <dd className="mt-2 text-[15px] font-bold leading-relaxed">{t.about.vision}</dd>
-                </div>
-              </dl>
+              <p className="text-[15px] leading-[2] text-ink/70">{t.about.statementBody}</p>
             </Reveal>
           </div>
           <Reveal variant="fade" delay={150} className="mx-auto w-full max-w-[30rem]">
@@ -157,89 +148,47 @@ export default function SecuritownPage({
         </Container>
       </section>
 
-      {/* つながり方 */}
-      <section id="flow" className="scroll-mt-20 border-t border-ink/10 py-20 md:py-28">
+      {/* ミッション・ビジョン */}
+      <section aria-label="ミッションとビジョン" className="grid md:grid-cols-2">
+        <Reveal variant="fade" className="bg-brand-500 px-6 py-16 text-white sm:px-10 md:py-24 lg:px-16">
+          <p className="text-sm font-black tracking-[0.3em] text-white/70">MISSION</p>
+          <p className="mt-2 text-xs font-bold tracking-[0.2em] text-white/60">ミッション</p>
+          <p className="mt-8 [word-break:auto-phrase] text-[clamp(1.6rem,3vw,2.5rem)] font-black leading-[1.5] tracking-[0.02em]">{t.about.mission}</p>
+        </Reveal>
+        <Reveal variant="fade" delay={150} className="bg-ink px-6 py-16 text-white sm:px-10 md:py-24 lg:px-16">
+          <p className="text-sm font-black tracking-[0.3em] text-white/70">VISION</p>
+          <p className="mt-2 text-xs font-bold tracking-[0.2em] text-white/60">ビジョン</p>
+          <p className="mt-8 [word-break:auto-phrase] text-[clamp(1.25rem,2.2vw,1.8rem)] font-black leading-[1.6] tracking-[0.02em]">{t.about.vision}</p>
+        </Reveal>
+      </section>
+
+      {/* ③ イベント例 */}
+      <section id="events" className="scroll-mt-20 overflow-x-clip py-20 md:py-28">
         <Container>
-          <Heading en="How it works">課題が、解決に向かうまで</Heading>
-          <div className="mt-14">
-            <FlowDiagram steps={t.flow} />
+          <Heading en="Events">イベント例</Heading>
+          <div className="mt-14 md:mt-16">
+            <EventRows events={t.events} />
           </div>
         </Container>
       </section>
 
-      {/* ③ イベント例 */}
-      <section id="events" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+      {/* ④ 参加者/参加企業 */}
+      <section id="members" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
         <Container>
-          <Heading en="Events">イベント例</Heading>
-          <ul className="mt-12 grid gap-5 md:grid-cols-2">
-            {t.events.map((e, i) => (
-              <li key={e.title}>
-                <Reveal variant="up" delay={(i % 2) * 120} className="group/card flex h-full flex-col bg-white p-7 md:p-9">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-3xl font-black leading-none text-brand-500">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="grid h-16 w-16 place-items-center bg-[#F7F7F7] text-brand-500">
-                      <EventIcon name={e.icon} className="h-10 w-10" />
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-black tracking-[0.04em] md:text-xl">{e.title}</h3>
-                  <p className="mt-3 flex-1 text-[15px] leading-[2] text-ink/70">{e.body}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2 border-t border-ink/10 pt-5">
-                    {e.for.map((f) => (
-                      <li key={f} className="border border-ink/15 px-2.5 py-1 text-xs font-bold text-ink/70">
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* ④ 参加できる人 */}
-      <section id="members" className="scroll-mt-20 py-20 md:py-28">
-        <Container>
-          <Heading en="Members">参加できる人</Heading>
-          <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
-            <div>
-              <Reveal variant="up">
-                <p className="text-sm font-bold tracking-[0.12em] text-brand-500">個人</p>
-                <p className="mt-2 text-xl font-black leading-relaxed">学生から第一人者まで、どの段からでも参加できます</p>
-              </Reveal>
-              <div className="mt-10">
-                <PeopleStairs people={t.people} />
-              </div>
-            </div>
-            <div>
-              <Reveal variant="up">
-                <p className="text-sm font-bold tracking-[0.12em] text-brand-500">企業・海外</p>
-                <p className="mt-2 text-xl font-black leading-relaxed">課題を持つ企業も、セキュリティ企業も</p>
-              </Reveal>
-              <ul className="mt-10 space-y-4">
-                {t.organizations.map((m, i) => (
-                  <li key={m.title}>
-                    <Reveal variant="right" delay={i * 120} className="flex items-start gap-4 border-l-4 border-brand-500 bg-[#F7F7F7] p-5">
-                      <div>
-                        <p className="font-black leading-snug">{m.title}</p>
-                        <p className="mt-1.5 text-sm text-ink/60">{m.note}</p>
-                      </div>
-                    </Reveal>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <Heading en="Members">参加者/参加企業</Heading>
+          <div className="mt-12">
+            <Participants people={t.people} organizations={t.organizations} />
           </div>
         </Container>
       </section>
 
       {/* ⑤ 参加するメリット */}
-      <section id="benefits" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+      <section id="benefits" className="scroll-mt-20 py-20 md:py-28">
         <Container>
           <Heading en="Benefits">参加するメリット</Heading>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {t.benefits.map((b, i) => (
-              <Reveal key={b.who} variant="up" delay={i * 100} className="flex flex-col bg-white">
+              <Reveal key={b.who} variant="up" delay={i * 100} className="flex flex-col border border-ink/10 bg-white">
                 <p className="flex items-center gap-3 bg-ink px-7 py-4 text-lg font-black tracking-[0.06em] text-white"><WhoIcon who={b.who} className="h-7 w-7 text-white" />{b.who}</p>
                 <ul className="flex-1 space-y-4 p-7">
                   {b.items.map((it) => (
