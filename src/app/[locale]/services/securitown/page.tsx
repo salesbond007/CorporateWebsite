@@ -10,7 +10,7 @@ import { ReachTracker } from "@/components/securitown/ReachTracker";
 import { TownDiagram } from "@/components/securitown/TownDiagram";
 import Image from "next/image";
 import { HeroSlides } from "@/components/securitown/HeroSlides";
-import { EventRows, Participants, WhoIcon } from "@/components/securitown/Graphics";
+import { EventRows, ParticipantsChart, WhoIcon } from "@/components/securitown/Graphics";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import { securitown as t } from "@/lib/securitown";
 import { pageMetadata } from "@/lib/seo";
@@ -148,18 +148,42 @@ export default function SecuritownPage({
         </Container>
       </section>
 
-      {/* ミッション・ビジョン */}
-      <section aria-label="ミッションとビジョン" className="grid md:grid-cols-2">
-        <Reveal variant="fade" className="bg-brand-500 px-6 py-16 text-white sm:px-10 md:py-24 lg:px-16">
-          <p className="text-sm font-black tracking-[0.3em] text-white/70">MISSION</p>
-          <p className="mt-2 text-xs font-bold tracking-[0.2em] text-white/60">ミッション</p>
-          <p className="mt-8 [word-break:auto-phrase] text-[clamp(1.6rem,3vw,2.5rem)] font-black leading-[1.5] tracking-[0.02em]">{t.about.mission}</p>
-        </Reveal>
-        <Reveal variant="fade" delay={150} className="bg-ink px-6 py-16 text-white sm:px-10 md:py-24 lg:px-16">
-          <p className="text-sm font-black tracking-[0.3em] text-white/70">VISION</p>
-          <p className="mt-2 text-xs font-bold tracking-[0.2em] text-white/60">ビジョン</p>
-          <p className="mt-8 [word-break:auto-phrase] text-[clamp(1.25rem,2.2vw,1.8rem)] font-black leading-[1.6] tracking-[0.02em]">{t.about.vision}</p>
-        </Reveal>
+      {/* ミッション・ビジョン(縦に並べる) */}
+      <section aria-label="ミッションとビジョン" className="bg-[#F7F7F7] py-20 md:py-28">
+        <Container className="max-w-5xl">
+          {[
+            { en: "Mission", ja: "ミッション", text: t.about.mission, big: true },
+            { en: "Vision", ja: "ビジョン", text: t.about.vision, big: false },
+          ].map((m, i) => (
+            <Reveal
+              key={m.en}
+              variant="up"
+              delay={i * 150}
+              className={`grid gap-4 py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10 md:py-14 ${i === 0 ? "" : "border-t border-ink/10"}`}
+            >
+              <div>
+                <p className="text-[clamp(2.2rem,4.5vw,3.2rem)] font-black leading-none tracking-[-0.01em] text-brand-500">
+                  {m.en}
+                  <span className="text-ink/20">.</span>
+                </p>
+                <p className="mt-3 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-ink/55">
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-8 origin-left scale-x-0 bg-brand-500 transition-transform delay-300 duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100"
+                  />
+                  {m.ja}
+                </p>
+              </div>
+              <p
+                className={`[word-break:auto-phrase] font-black leading-[1.6] tracking-[0.02em] text-ink md:pt-1 ${
+                  m.big ? "text-[clamp(1.6rem,3.2vw,2.4rem)]" : "text-[clamp(1.25rem,2.4vw,1.75rem)]"
+                }`}
+              >
+                {m.text}
+              </p>
+            </Reveal>
+          ))}
+        </Container>
       </section>
 
       {/* ③ イベント例 */}
@@ -173,11 +197,11 @@ export default function SecuritownPage({
       </section>
 
       {/* ④ 参加者/参加企業 */}
-      <section id="members" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+      <section id="members" className="scroll-mt-20 border-t border-ink/10 py-20 md:py-28">
         <Container>
           <Heading en="Members">参加者/参加企業</Heading>
           <div className="mt-12">
-            <Participants people={t.people} organizations={t.organizations} />
+            <ParticipantsChart people={t.people} organizations={t.organizations} />
           </div>
         </Container>
       </section>
@@ -273,13 +297,21 @@ export default function SecuritownPage({
       </section>
 
       {/* ⑩ 最後の呼びかけ */}
-      <section id="join" className="bg-brand-500 py-20 text-white md:py-28">
+      <section id="join" className="relative isolate overflow-hidden py-24 md:py-32">
+        {/* アイキャッチと同じ写真(ぼかし済み)を1枚だけ */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <Image src="/photos/securitown/hero-1.webp" alt="" fill sizes="100vw" className="scale-105 object-cover" />
+          <div className="absolute inset-0 bg-white/60" />
+        </div>
         <Container className="flex flex-col items-start gap-10 md:flex-row md:items-center md:justify-between">
           <Reveal variant="up">
-            <p className="text-xs font-bold tracking-[0.28em] text-white/70">JOIN SECURITOWN</p>
-            <p className="mt-4 text-[clamp(1.5rem,3.4vw,2.3rem)] font-black leading-[1.55] tracking-[0.04em]">{t.closing}</p>
+            <p className="flex items-center gap-3 text-xs font-bold tracking-[0.28em] text-brand-500">
+              <span aria-hidden="true" className="h-px w-8 bg-brand-500" />
+              JOIN SECURITOWN
+            </p>
+            <p className="mt-4 [word-break:auto-phrase] text-[clamp(1.5rem,3.4vw,2.3rem)] font-black leading-[1.55] tracking-[0.04em] text-ink">{t.closing}</p>
           </Reveal>
-          <JoinButton position="closing" tone="dark" />
+          <JoinButton position="closing" />
         </Container>
       </section>
       <ReachTracker targetId="join" event="securitown_reach_closing" />

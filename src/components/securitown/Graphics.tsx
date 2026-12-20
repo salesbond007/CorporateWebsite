@@ -127,123 +127,122 @@ export function EventRows({ events }: { events: EventItem[] }) {
   );
 }
 
-function PersonIcon({ step, className }: { step: number; className?: string }) {
-  const p = { fill: "none", stroke: "currentColor", strokeWidth: 2 };
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      {step === 0 ? (
-        <g {...p}>
-          <path d="M3 12l13-6 13 6-13 6z" />
-          <path d="M9 15v6c2 2 4.5 3 7 3s5-1 7-3v-6M29 12v7" />
-        </g>
-      ) : step === 1 ? (
-        <g {...p}>
-          <circle cx="13" cy="10" r="4.5" />
-          <path d="M4 27c1.2-5 4.6-8 9-8 2 0 3.8.6 5.2 1.8M21 21h8M25 17l4 4-4 4" />
-        </g>
-      ) : step === 2 ? (
-        <g {...p}>
-          <rect x="4" y="7" width="24" height="15" />
-          <path d="M2 26h28M12 12l-3 3 3 3M20 12l3 3-3 3" />
-        </g>
-      ) : (
-        <g {...p}>
-          <circle cx="16" cy="12" r="7" />
-          <path d="M11 18l-2 10 7-3 7 3-2-10M13.5 12l2 2 3.5-4" />
-        </g>
-      )}
-    </svg>
-  );
-}
+const PEOPLE_COLORS = [
+  { fill: "#F1DDE2", text: "#1A1A1A" },
+  { fill: "#CF9DAA", text: "#1A1A1A" },
+  { fill: "#A04A60", text: "#FFFFFF" },
+  { fill: "#7A1E35", text: "#FFFFFF" },
+];
+const COMPANY_COLORS = [
+  { fill: "#1A1A1A", text: "#FFFFFF" },
+  { fill: "#555555", text: "#FFFFFF" },
+  { fill: "#A3A3A3", text: "#1A1A1A" },
+];
 
-function CompanyIcon({ index, className }: { index: number; className?: string }) {
-  const p = { fill: "none", stroke: "currentColor", strokeWidth: 2 };
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      {index === 0 ? (
-        <g {...p}>
-          <rect x="7" y="5" width="18" height="22" />
-          <path d="M11 10h3M18 10h3M11 15h3M18 15h3M14 27v-6h4v6" />
-        </g>
-      ) : index === 1 ? (
-        <g {...p}>
-          <path d="M16 4l10 4v7c0 6.5-4.2 11-10 13-5.8-2-10-6.5-10-13V8z" />
-          <path d="M11.5 16l3 3 6-6.5" />
-        </g>
-      ) : (
-        <g {...p}>
-          <circle cx="16" cy="16" r="12" />
-          <path d="M4 16h24M16 4c3.5 3.5 5 7.5 5 12s-1.5 8.5-5 12M16 4c-3.5 3.5-5 7.5-5 12s1.5 8.5 5 12" />
-        </g>
-      )}
-    </svg>
-  );
-}
-
-/** 参加者(学生から第一人者まで、線でつながる)と参加企業 */
-export function Participants({
+/**
+ * 参加者/参加企業の円グラフ風の図。
+ * 区分ごとに同じ大きさで分けており、人数や割合を表すものではない。
+ */
+export function ParticipantsChart({
   people,
   organizations,
 }: {
   people: { title: string; note: string }[];
   organizations: { title: string; note: string }[];
 }) {
-  return (
-    <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      <Reveal variant="up" className="border border-ink/10 bg-white p-7 md:p-10">
-        <p className="text-xs font-bold tracking-[0.28em] text-brand-500">PARTICIPANTS</p>
-        <h3 className="mt-2 text-2xl font-black tracking-[0.04em]">参加者</h3>
-        <p className="mt-2 text-sm text-ink/60">学生から第一人者まで</p>
-        <ol className="relative mt-8">
-          <span
-            aria-hidden="true"
-            className="absolute bottom-6 left-6 top-6 w-[2px] origin-top scale-y-0 bg-brand-500/40 transition-transform delay-300 duration-[1400ms] ease-expo group-data-[visible=true]/reveal:scale-y-100"
-          />
-          {people.map((p, i) => (
-            <li
-              key={p.title}
-              className="relative flex items-center gap-5 py-3 opacity-0 transition-all duration-700 ease-expo [transform:translateX(-12px)] group-data-[visible=true]/reveal:opacity-100 group-data-[visible=true]/reveal:[transform:none]"
-              style={{ transitionDelay: `${300 + i * 200}ms` }}
-            >
-              <span
-                className={cn(
-                  "relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full",
-                  i === people.length - 1 ? "bg-brand-500 text-white" : "border-2 border-brand-500 bg-white text-brand-500",
-                )}
-              >
-                <PersonIcon step={i} className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="font-black leading-snug">{p.title}</p>
-                <p className="mt-1 text-sm text-ink/60">{p.note}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+  const items = [
+    ...people.map((p, i) => ({ ...p, ...PEOPLE_COLORS[i % PEOPLE_COLORS.length] })),
+    ...organizations.map((o, i) => ({ ...o, ...COMPANY_COLORS[i % COMPANY_COLORS.length] })),
+  ];
+  const n = items.length;
+  const seg = 100 / n;
+  const gap = 0.6;
+  const R = 140;
+  const C = 200;
 
-      <Reveal variant="up" delay={150} className="bg-ink p-7 text-white md:p-10">
-        <p className="text-xs font-bold tracking-[0.28em] text-white/60">COMPANIES</p>
-        <h3 className="mt-2 text-2xl font-black tracking-[0.04em]">参加企業</h3>
-        <p className="mt-2 text-sm text-white/60">課題を持つ企業も、セキュリティ企業も</p>
-        <ul className="mt-8 space-y-4">
-          {organizations.map((o, i) => (
-            <li
-              key={o.title}
-              className="flex items-center gap-5 bg-white/[0.06] p-5 opacity-0 transition-all duration-700 ease-expo [transform:translateY(12px)] group-data-[visible=true]/reveal:opacity-100 group-data-[visible=true]/reveal:[transform:none]"
-              style={{ transitionDelay: `${450 + i * 200}ms` }}
+  const legend = (list: typeof items, offset: number, label: string, en: string) => (
+    <div>
+      <p className="flex items-baseline gap-3">
+        <span className="text-xl font-black tracking-[0.04em]">{label}</span>
+        <span className="text-xs font-bold tracking-[0.24em] text-ink/45">{en}</span>
+      </p>
+      <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+        {list.map((it, k) => (
+          <li
+            key={it.title}
+            className="flex items-start gap-4 py-3.5 opacity-0 transition-all duration-700 ease-expo [transform:translateX(12px)] group-data-[visible=true]/reveal:opacity-100 group-data-[visible=true]/reveal:[transform:none]"
+            style={{ transitionDelay: `${600 + (offset + k) * 150}ms` }}
+          >
+            <span
+              className="grid h-7 w-7 shrink-0 place-items-center text-xs font-black"
+              style={{ background: it.fill, color: it.text }}
             >
-              <span className="grid h-12 w-12 shrink-0 place-items-center bg-brand-500 text-white">
-                <CompanyIcon index={i} className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="font-black leading-snug">{o.title}</p>
-                <p className="mt-1 text-sm text-white/60">{o.note}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+              {String(offset + k + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <p className="font-black leading-snug">{it.title}</p>
+              <p className="mt-0.5 text-sm text-ink/60">{it.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
+
+  return (
+    <Reveal variant="none" className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+      <svg viewBox="0 0 400 400" className="mx-auto h-auto w-full max-w-[26rem]" role="img" aria-label="参加者と参加企業の区分を示す図">
+        <g transform={`rotate(-90 ${C} ${C})`}>
+          {items.map((it, i) => (
+            <circle
+              key={it.title}
+              cx={C}
+              cy={C}
+              r={R}
+              fill="none"
+              stroke={it.fill}
+              strokeWidth="62"
+              pathLength={100}
+              strokeDashoffset={-(i * seg)}
+              className="transition-[stroke-dasharray] duration-700 ease-expo [stroke-dasharray:0_100] group-data-[visible=true]/reveal:[stroke-dasharray:var(--d)]"
+              style={{ ["--d" as string]: `${seg - gap} ${100 - seg + gap}`, transitionDelay: `${200 + i * 140}ms` }}
+            />
+          ))}
+        </g>
+        {items.map((it, i) => {
+          const ang = ((i + 0.5) * (360 / n) - 90) * (Math.PI / 180);
+          return (
+            <text
+              key={`t${it.title}`}
+              x={C + R * Math.cos(ang)}
+              y={C + R * Math.sin(ang)}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="15"
+              fontWeight="900"
+              fill={it.text}
+              className="opacity-0 transition-opacity duration-500 group-data-[visible=true]/reveal:opacity-100"
+              style={{ transitionDelay: `${700 + i * 140}ms` }}
+            >
+              {String(i + 1).padStart(2, "0")}
+            </text>
+          );
+        })}
+        <text x={C} y={C - 14} textAnchor="middle" fontSize="20" fontWeight="900" fill="#7A1E35">
+          参加者
+        </text>
+        <text x={C} y={C + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#1A1A1A" fillOpacity="0.4">
+          ／
+        </text>
+        <text x={C} y={C + 26} textAnchor="middle" fontSize="20" fontWeight="900" fill="#1A1A1A">
+          参加企業
+        </text>
+      </svg>
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        {legend(items.slice(0, people.length), 0, "参加者", "PARTICIPANTS")}
+        {legend(items.slice(people.length), people.length, "参加企業", "COMPANIES")}
+      </div>
+    </Reveal>
+  );
 }
+
