@@ -5,11 +5,11 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SecurityLayersDiagram, ServiceRows } from "@/components/services/SecurityLayers";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
-import { serviceCategories } from "@/lib/site";
+import { communityCategory, serviceCategories } from "@/lib/site";
 
 type Props = { locale: Locale };
 
-/** トップページのサービス。守りの4層の図と、各層のサービス一覧。 */
+/** トップページのサービス。守りの層の図と各層のサービス一覧、その下にコミュニティ(SecuriTown)。 */
 export function ServicesSection({ locale }: Props) {
   const category = serviceCategories[0].services[0];
   const items = category.children ?? [];
@@ -35,6 +35,22 @@ export function ServicesSection({ locale }: Props) {
             <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
           </div>
           <ServiceRows items={items} locale={locale} />
+        </div>
+
+        {/* コミュニティ事業(SecuriTown) */}
+        <div className="mt-20 grid items-start gap-8 border-t border-ink/10 pt-14 md:mt-28 md:pt-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <Reveal variant="up">
+            <p className="flex items-baseline gap-3 text-xs font-bold uppercase tracking-[0.24em] text-brand-500">
+              {communityCategory.subtitle}
+            </p>
+            <h3 className="mt-3 text-[clamp(1.5rem,2.8vw,2rem)] font-black tracking-[0.06em] text-ink">
+              {communityCategory.title}
+            </h3>
+            <p className="mt-5 text-[15px] font-bold leading-[2] tracking-[0.04em] text-ink/70">
+              {communityCategory.summary}
+            </p>
+          </Reveal>
+          <ServiceRows items={communityCategory.children ?? []} locale={locale} />
         </div>
 
         <Reveal variant="up" className="mt-14 flex justify-center md:mt-20">
