@@ -128,15 +128,16 @@ export function EventRows({ events }: { events: EventItem[] }) {
 }
 
 const PEOPLE_COLORS = [
-  { fill: "#F1DDE2", text: "#1A1A1A" },
-  { fill: "#CF9DAA", text: "#1A1A1A" },
-  { fill: "#A04A60", text: "#FFFFFF" },
   { fill: "#7A1E35", text: "#FFFFFF" },
+  { fill: "#A04A60", text: "#FFFFFF" },
+  { fill: "#CF9DAA", text: "#1A1A1A" },
+  { fill: "#F1DDE2", text: "#1A1A1A" },
 ];
 const COMPANY_COLORS = [
   { fill: "#1A1A1A", text: "#FFFFFF" },
-  { fill: "#555555", text: "#FFFFFF" },
-  { fill: "#A3A3A3", text: "#1A1A1A" },
+  { fill: "#4A4A4A", text: "#FFFFFF" },
+  { fill: "#8C8C8C", text: "#FFFFFF" },
+  { fill: "#C8C8C8", text: "#1A1A1A" },
 ];
 
 /**
