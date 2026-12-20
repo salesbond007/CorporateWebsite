@@ -44,11 +44,28 @@ export function TownDiagram({ className }: { className?: string }) {
         strokeDasharray="2 6"
       />
       {/* 街とのつながり */}
-      {nodes.map((n) => (
-        <line key={n.sub} x1={C.x} y1={C.y} x2={n.x} y2={n.y} stroke={WINE} strokeWidth="3" />
+      {nodes.map((n, i) => (
+        <line
+          key={n.sub}
+          x1={C.x}
+          y1={C.y}
+          x2={n.x}
+          y2={n.y}
+          stroke={WINE}
+          strokeWidth="3"
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset="1"
+          style={{ transitionDelay: `${500 + i * 200}ms` }}
+          className="transition-[stroke-dashoffset] duration-700 ease-expo group-data-[visible=true]/reveal:[stroke-dashoffset:0]"
+        />
       ))}
 
       {/* 真ん中の街 */}
+      <g
+        style={{ transformBox: "view-box", transformOrigin: `${C.x}px ${C.y}px` }}
+        className="scale-50 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 group-data-[visible=true]/reveal:opacity-100"
+      >
       <circle cx={C.x} cy={C.y} r="84" fill={WINE} />
       <text x={C.x} y={C.y + 2} textAnchor="middle" fontSize="24" fontWeight="900" fill="#FFFFFF">
         SecuriTown
@@ -56,12 +73,17 @@ export function TownDiagram({ className }: { className?: string }) {
       <text x={C.x} y={C.y + 28} textAnchor="middle" fontSize="12" fontWeight="700" fill="#FFFFFF" fillOpacity="0.8" letterSpacing="2">
         人・企業・情報
       </text>
+      </g>
 
       {/* まわりの3者 */}
-      {nodes.map((n) => {
+      {nodes.map((n, ni) => {
         const top = n.y - (n.lines.length - 1) * 10 - 4;
         return (
-          <g key={n.sub}>
+          <g
+            key={n.sub}
+            style={{ transformBox: "fill-box", transformOrigin: "center", transitionDelay: `${900 + ni * 200}ms` }}
+            className="scale-75 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 group-data-[visible=true]/reveal:opacity-100"
+          >
             <circle cx={n.x} cy={n.y} r="64" fill="#FFFFFF" stroke={WINE} strokeWidth="3" />
             {n.lines.map((l, i) => (
               <text

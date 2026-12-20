@@ -8,6 +8,9 @@ import { SecuritownHeader } from "@/components/securitown/SecuritownHeader";
 import { JoinButton } from "@/components/securitown/JoinButton";
 import { ReachTracker } from "@/components/securitown/ReachTracker";
 import { TownDiagram } from "@/components/securitown/TownDiagram";
+import { HeroNetwork } from "@/components/securitown/HeroNetwork";
+import { SecuritownMark } from "@/components/securitown/SecuritownMark";
+import { EventIcon, FlowDiagram, PeopleStairs, WhoIcon } from "@/components/securitown/Graphics";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import { securitown as t } from "@/lib/securitown";
 import { pageMetadata } from "@/lib/seo";
@@ -36,7 +39,7 @@ export function generateMetadata({
 
 const navItems = [
   { href: "#about", label: "SecuriTownとは" },
-  { href: "#activities", label: "できること" },
+  { href: "#events", label: "イベント例" },
   { href: "#members", label: "参加できる人" },
   { href: "#faq", label: "よくある質問" },
 ];
@@ -49,7 +52,7 @@ function Heading({ en, children, tone = "light" }: { en: string; children: React
         <span aria-hidden="true" className={`h-px w-8 ${tone === "dark" ? "bg-white/40" : "bg-brand-500"}`} />
         {en}
       </p>
-      <h2 className={`mt-4 text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.45] tracking-[0.04em] ${tone === "dark" ? "text-white" : "text-ink"}`}>
+      <h2 className={`mt-4 [word-break:auto-phrase] text-[clamp(1.6rem,3.6vw,2.5rem)] font-black leading-[1.45] tracking-[0.04em] ${tone === "dark" ? "text-white" : "text-ink"}`}>
         {children}
       </h2>
     </Reveal>
@@ -98,10 +101,11 @@ export default function SecuritownPage({
         >
           SecuriTown
         </p>
-        <Container className="py-16 md:py-24 lg:py-32">
+        <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8 lg:py-24">
+          <div>
           <Reveal variant="up">
             <p className="text-sm font-bold tracking-[0.12em] text-brand-500">セキュリティコミュニティ</p>
-            <h1 className="mt-5 text-[clamp(1.55rem,5.2vw,3.6rem)] font-black leading-[1.4] tracking-[0.02em]">
+            <h1 className="mt-5 [word-break:auto-phrase] text-[clamp(1.55rem,4.2vw,3.2rem)] font-black leading-[1.4] tracking-[0.02em]">
               <span className="block">{t.hero.catch[0]}</span>
               <span className="block text-brand-500">{t.hero.catch[1]}</span>
             </h1>
@@ -110,6 +114,10 @@ export default function SecuritownPage({
           <Reveal variant="up" delay={150} className="mt-10">
             <JoinButton position="hero" />
           </Reveal>
+          </div>
+          <div className="mx-auto w-full max-w-[30rem] lg:max-w-[36rem]">
+            <HeroNetwork className="h-auto w-full overflow-visible" />
+          </div>
         </Container>
       </section>
 
@@ -150,19 +158,39 @@ export default function SecuritownPage({
         </Container>
       </section>
 
-      {/* ③ できること */}
-      <section id="activities" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+      {/* つながり方 */}
+      <section id="flow" className="scroll-mt-20 border-t border-ink/10 py-20 md:py-28">
         <Container>
-          <Heading en="Activities">できること</Heading>
-          <ul className="mt-12 grid gap-px bg-ink/10 md:grid-cols-2">
-            {t.activities.map((a, i) => (
-              <li key={a.title} className="bg-white">
-                <Reveal variant="up" delay={i * 80} className="flex h-full gap-6 p-7 md:p-10">
-                  <span className="text-3xl font-black leading-none text-brand-500">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="text-lg font-black tracking-[0.04em] md:text-xl">{a.title}</h3>
-                    <p className="mt-3 text-[15px] leading-[2] text-ink/70">{a.body}</p>
+          <Heading en="How it works">課題が、解決に向かうまで</Heading>
+          <div className="mt-14">
+            <FlowDiagram steps={t.flow} />
+          </div>
+        </Container>
+      </section>
+
+      {/* ③ イベント例 */}
+      <section id="events" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+        <Container>
+          <Heading en="Events">イベント例</Heading>
+          <ul className="mt-12 grid gap-5 md:grid-cols-2">
+            {t.events.map((e, i) => (
+              <li key={e.title}>
+                <Reveal variant="up" delay={(i % 2) * 120} className="group/card flex h-full flex-col bg-white p-7 md:p-9">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-3xl font-black leading-none text-brand-500">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="grid h-16 w-16 place-items-center bg-[#F7F7F7] text-brand-500">
+                      <EventIcon name={e.icon} className="h-10 w-10" />
+                    </span>
                   </div>
+                  <h3 className="mt-5 text-lg font-black tracking-[0.04em] md:text-xl">{e.title}</h3>
+                  <p className="mt-3 flex-1 text-[15px] leading-[2] text-ink/70">{e.body}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2 border-t border-ink/10 pt-5">
+                    {e.for.map((f) => (
+                      <li key={f} className="border border-ink/15 px-2.5 py-1 text-xs font-bold text-ink/70">
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
                 </Reveal>
               </li>
             ))}
@@ -174,19 +202,35 @@ export default function SecuritownPage({
       <section id="members" className="scroll-mt-20 py-20 md:py-28">
         <Container>
           <Heading en="Members">参加できる人</Heading>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.members.map((m, i) => (
-              <li key={m.title}>
-                <Reveal variant="up" delay={(i % 3) * 80} className="flex h-full items-start gap-4 border border-ink/10 p-6">
-                  <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500" />
-                  <div>
-                    <p className="font-black leading-snug tracking-[0.02em]">{m.title}</p>
-                    <p className="mt-1.5 text-sm text-ink/60">{m.note}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+            <div>
+              <Reveal variant="up">
+                <p className="text-sm font-bold tracking-[0.12em] text-brand-500">個人</p>
+                <p className="mt-2 text-xl font-black leading-relaxed">学生から第一人者まで、どの段からでも参加できます</p>
+              </Reveal>
+              <div className="mt-10">
+                <PeopleStairs people={t.people} />
+              </div>
+            </div>
+            <div>
+              <Reveal variant="up">
+                <p className="text-sm font-bold tracking-[0.12em] text-brand-500">企業・海外</p>
+                <p className="mt-2 text-xl font-black leading-relaxed">課題を持つ企業も、セキュリティ企業も</p>
+              </Reveal>
+              <ul className="mt-10 space-y-4">
+                {t.organizations.map((m, i) => (
+                  <li key={m.title}>
+                    <Reveal variant="right" delay={i * 120} className="flex items-start gap-4 border-l-4 border-brand-500 bg-[#F7F7F7] p-5">
+                      <div>
+                        <p className="font-black leading-snug">{m.title}</p>
+                        <p className="mt-1.5 text-sm text-ink/60">{m.note}</p>
+                      </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -197,7 +241,7 @@ export default function SecuritownPage({
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {t.benefits.map((b, i) => (
               <Reveal key={b.who} variant="up" delay={i * 100} className="flex flex-col bg-white">
-                <p className="bg-ink px-7 py-4 text-lg font-black tracking-[0.06em] text-white">{b.who}</p>
+                <p className="flex items-center gap-3 bg-ink px-7 py-4 text-lg font-black tracking-[0.06em] text-white"><WhoIcon who={b.who} className="h-7 w-7 text-white" />{b.who}</p>
                 <ul className="flex-1 space-y-4 p-7">
                   {b.items.map((it) => (
                     <li key={it} className="flex gap-3 text-[15px] font-bold leading-[1.8]">
@@ -219,12 +263,18 @@ export default function SecuritownPage({
         <Container>
           <Heading en="Next Event">次回のイベント</Heading>
           <Reveal variant="up" delay={100} className="mt-12 grid items-center gap-8 border-y-2 border-ink py-10 md:grid-cols-[minmax(0,1fr)_auto] md:py-12">
-            <div>
+            <div className="flex items-center gap-6 md:gap-8">
+              <div aria-hidden="true" className="w-20 shrink-0 border-2 border-ink text-center md:w-24">
+                <p className="bg-brand-500 py-1 text-[11px] font-black tracking-[0.2em] text-white">NEXT</p>
+                <p className="py-3 text-2xl font-black text-ink/80 md:text-3xl">?</p>
+              </div>
+              <div>
               <p className="text-[clamp(1.3rem,2.6vw,1.8rem)] font-black tracking-[0.04em]">{t.nextEvent.title}</p>
               <p className="mt-3 inline-flex items-center gap-3 text-[15px] font-bold text-ink/70">
                 <span className="bg-brand-500 px-2.5 py-1 text-xs tracking-[0.1em] text-white">日程</span>
                 {t.nextEvent.date}
               </p>
+              </div>
             </div>
             <JoinButton position="event" />
           </Reveal>
@@ -247,23 +297,6 @@ export default function SecuritownPage({
           </Container>
         </section>
       ) : null}
-
-      {/* ⑧ ルール */}
-      <section id="rules" className="scroll-mt-20 bg-ink py-20 text-white md:py-28">
-        <Container>
-          <Heading en="Rules" tone="dark">SecuriTownのルール</Heading>
-          <ol className="mt-12 grid gap-px bg-white/15 md:grid-cols-3">
-            {t.rules.map((r, i) => (
-              <li key={r} className="bg-ink">
-                <Reveal variant="up" delay={i * 100} className="h-full p-7 md:p-9">
-                  <span className="text-sm font-black tracking-[0.2em] text-white/50">RULE {String(i + 1).padStart(2, "0")}</span>
-                  <p className="mt-4 text-lg font-black leading-[1.7]">{r}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
 
       {/* ⑨ よくある質問 */}
       <section id="faq" className="scroll-mt-20 py-20 md:py-28">
@@ -305,19 +338,12 @@ export default function SecuritownPage({
 
       <footer className="border-t border-ink/10 bg-white">
         <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
-          <div>
-            <a href="#top" className="text-lg font-black">
+          <a href="#top" className="flex items-center gap-2.5 text-lg font-black">
+            <SecuritownMark className="h-8 w-8" />
+            <span>
               Securi<span className="text-brand-500">Town</span>
-            </a>
-            <p className="mt-2 text-sm text-ink/65">
-              運営{" "}
-              <a href={localePath("/company", locale)} {...external} className="inline-flex items-center gap-1 font-bold text-ink underline-offset-4 hover:underline">
-                {t.operator}
-                <ExternalIcon />
-                <span className="sr-only">(新しいタブで開く)</span>
-              </a>
-            </p>
-          </div>
+            </span>
+          </a>
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold">
             <li>
               <a href={localePath("/privacy", locale)} {...external} className="inline-flex items-center gap-1.5 hover:text-brand-500">
