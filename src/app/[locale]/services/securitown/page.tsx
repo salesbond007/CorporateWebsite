@@ -233,7 +233,7 @@ export default function SecuritownPage({
                   {m.title ? (
                     <p className="mt-3 text-[13px] font-bold leading-relaxed text-brand-500">{m.title}</p>
                   ) : null}
-                  <p className="mt-5 text-left text-[14px] leading-[2] text-ink/65">{m.profile}</p>
+                  {m.profile ? <p className="mt-5 text-left text-[14px] leading-[2] text-ink/65">{m.profile}</p> : null}
                 </Reveal>
               </li>
             ))}
