@@ -9,6 +9,7 @@ import { JoinButton } from "@/components/securitown/JoinButton";
 import { ReachTracker } from "@/components/securitown/ReachTracker";
 import { TownDiagram } from "@/components/securitown/TownDiagram";
 import Image from "next/image";
+import { MemberSlider } from "@/components/securitown/MemberSlider";
 import { HeroSlides } from "@/components/securitown/HeroSlides";
 import { EventRows, ParticipantsChart, WhoIcon } from "@/components/securitown/Graphics";
 import { ExternalIcon } from "@/components/services/LpFooter";
@@ -207,15 +208,15 @@ export default function SecuritownPage({
       </section>
 
       {/* コミュニティ参加者(一部抜粋) */}
-      <section id="voices" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+      <section id="voices" className="scroll-mt-20 overflow-x-clip bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Community Members">
             コミュニティ参加者<span className="text-[0.6em] text-ink/55">（一部抜粋）</span>
           </Heading>
-          <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
+          <MemberSlider>
             {t.featuredMembers.map((m, i) => (
-              <li key={m.name} className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
-                <Reveal variant="up" delay={(i % 3) * 120} className="flex h-full flex-col items-center bg-white px-5 pb-7 pt-8 text-center">
+              <li key={m.name} className="w-[85%] shrink-0 snap-start sm:w-[340px]">
+                <Reveal variant="up" delay={Math.min(i, 3) * 120} className="flex h-full flex-col items-center bg-white px-5 pb-7 pt-8 text-center">
                   <div className="relative h-32 w-32 overflow-hidden rounded-full bg-[#EDEDED] ring-4 ring-brand-500/25 ring-offset-4 ring-offset-white md:h-36 md:w-36">
                     <Image
                       src={m.photo}
@@ -237,7 +238,7 @@ export default function SecuritownPage({
                 </Reveal>
               </li>
             ))}
-          </ul>
+          </MemberSlider>
         </Container>
       </section>
 
