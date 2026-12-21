@@ -212,10 +212,10 @@ export default function SecuritownPage({
           <Heading en="Community Members">
             コミュニティ参加者<span className="text-[0.6em] text-ink/55">（一部抜粋）</span>
           </Heading>
-          <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:-mx-12 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+          <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
             {t.featuredMembers.map((m, i) => (
-              <li key={m.name} className="w-[85%] shrink-0 snap-start sm:w-auto">
-                <Reveal variant="up" delay={(i % 4) * 120} className="flex h-full flex-col items-center bg-white px-5 pb-7 pt-8 text-center">
+              <li key={m.name} className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
+                <Reveal variant="up" delay={(i % 3) * 120} className="flex h-full flex-col items-center bg-white px-5 pb-7 pt-8 text-center">
                   <div className="relative h-32 w-32 overflow-hidden rounded-full bg-[#EDEDED] ring-4 ring-brand-500/25 ring-offset-4 ring-offset-white md:h-36 md:w-36">
                     <Image
                       src={m.photo}
@@ -231,7 +231,7 @@ export default function SecuritownPage({
                     {m.honorific === false ? null : <span className="ml-1 text-base">氏</span>}
                   </p>
                   {m.title ? (
-                    <p className="mt-2 text-[13px] font-bold leading-relaxed text-brand-500">{m.title}</p>
+                    <p className="mt-2 whitespace-pre-line text-[13px] font-bold leading-relaxed text-brand-500">{m.title}</p>
                   ) : null}
                   {m.profile ? <p className="mt-4 text-left text-[13.5px] leading-[1.85] text-ink/65">{m.profile}</p> : null}
                 </Reveal>
