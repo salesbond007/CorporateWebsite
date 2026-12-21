@@ -39,7 +39,7 @@ export function generateMetadata({
 
 const navItems = [
   { href: "#about", label: "SecuriTownとは" },
-  { href: "#events", label: "イベント例" },
+  { href: "#events", label: "コミュニティ活動例" },
   { href: "#members", label: "参加者/参加企業" },
   { href: "#faq", label: "よくある質問" },
 ];
@@ -186,10 +186,10 @@ export default function SecuritownPage({
         </Container>
       </section>
 
-      {/* ③ イベント例 */}
+      {/* ③ コミュニティ活動例 */}
       <section id="events" className="scroll-mt-20 overflow-x-clip py-20 md:py-28">
         <Container>
-          <Heading en="Events">イベント例</Heading>
+          <Heading en="Activities">コミュニティ活動例</Heading>
           <div className="mt-14 md:mt-16">
             <EventRows events={t.events} />
           </div>
@@ -203,6 +203,46 @@ export default function SecuritownPage({
           <div className="mt-12">
             <ParticipantsChart people={t.people} organizations={t.organizations} />
           </div>
+        </Container>
+      </section>
+
+      {/* コミュニティ参加者(一部抜粋) */}
+      <section id="voices" className="scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
+        <Container>
+          <Heading en="Community Members">
+            コミュニティ参加者<span className="text-[0.6em] text-ink/55">（一部抜粋）</span>
+          </Heading>
+          <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+            {t.featuredMembers.map((m, i) => (
+              <li key={m.name} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                <Reveal variant="up" delay={(i % 4) * 120} className="flex h-full flex-col bg-white">
+                  <div className="relative aspect-square overflow-hidden bg-[#EDEDED]">
+                    <Image
+                      src={m.photo}
+                      alt={m.name}
+                      fill
+                      sizes="(max-width: 640px) 78vw, (max-width: 1024px) 45vw, 300px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-xl font-black tracking-[0.06em]">{m.name}</p>
+                    {m.title ? (
+                      <p className="mt-2 border-l-2 border-brand-500 pl-3 text-xs font-bold leading-relaxed text-brand-500">{m.title}</p>
+                    ) : null}
+                    <ul className="mt-4 space-y-2 border-t border-ink/10 pt-4">
+                      {m.career.map((c) => (
+                        <li key={c} className="flex gap-2 text-[13px] leading-[1.8] text-ink/70">
+                          <span aria-hidden="true" className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-brand-500" />
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
