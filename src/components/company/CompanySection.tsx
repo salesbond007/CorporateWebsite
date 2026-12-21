@@ -17,6 +17,15 @@ export const companyRows: Row[] = [
   { label: "設立", value: "2024年7月" },
   { label: "資本金", value: "41,002,000円" },
   {
+    label: "事業内容",
+    value: (
+      <ul className="space-y-1">
+        <li>・セキュリティコミュニティ「SecuriTown」の運営（交流会・カンファレンスなどのイベント企画）</li>
+        <li>・情報セキュリティ人材サービス「セキュプロ」の運営</li>
+      </ul>
+    ),
+  },
+  {
     label: "共同創業者",
     value: (
       <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
