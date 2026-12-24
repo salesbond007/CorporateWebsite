@@ -93,8 +93,8 @@ const reasons = [
     body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストにご案内します。",
   },
   {
-    title: "企画は一緒に、[集客と配信はお任せ]",
-    body: "テーマと内容は、御社と厳密にすり合わせてベストな形に仕上げます。集客と配信は弊社が担当します。",
+    title: "毎月4社限定の、[完全審査制]",
+    body: "お申し込みいただいた企業様を審査したうえで、毎月4社まで受け付けています。",
   },
 ];
 
@@ -399,30 +399,36 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Reasons">選ばれる3つの理由</Heading>
-          <ol className="mt-12 grid gap-6 md:mt-16 lg:grid-cols-3 lg:gap-8">
+          <ol className="mt-20 grid gap-x-8 gap-y-20 md:mt-24 lg:grid-cols-3">
             {reasons.map((r, i) => {
               const Icon = reasonIcons[i];
               return (
-                <li key={r.title}>
-                  <Reveal variant="up" delay={i * 140} className="flex h-full flex-col bg-white px-7 pb-10 pt-9 md:px-9">
-                    <div className="flex items-center justify-between border-b border-ink/10 pb-5">
-                      <p className="text-sm font-bold tracking-[0.2em] text-ink/50">
-                        REASON <span className="text-brand-500">{String(i + 1).padStart(2, "0")}</span>
-                      </p>
-                      <Icon className="h-10 w-10" />
-                    </div>
-                    <h3 className="mt-7 text-xl font-bold leading-[1.7] tracking-[0.02em] text-ink [word-break:auto-phrase]">
+                <li key={r.title} className="relative">
+                  <Reveal variant="up" delay={i * 140} className="relative flex h-full flex-col border-t-[6px] border-brand-500 bg-white px-8 pb-10 pt-14 md:px-10">
+                    {/* 大きな白抜き数字。カードの上辺にかかる */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-[3.75rem] left-6 text-[6.5rem] font-black leading-none tracking-[-0.04em] text-white [-webkit-text-stroke:4px_#7A1E35] [paint-order:stroke_fill] md:left-8"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="absolute right-8 top-0 flex h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full bg-brand-500 md:right-10">
+                      <span className="flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-full bg-white">
+                        <Icon className="h-9 w-9" />
+                      </span>
+                    </span>
+                    <h3 className="mt-6 text-lg font-bold leading-[1.8] tracking-[0.02em] text-ink [word-break:auto-phrase] md:text-xl">
                       {r.title.split(/(\[[^\]]+\])/).map((part, k) =>
                         part.startsWith("[") ? (
-                          <strong key={k} className="block py-1 text-[clamp(1.9rem,3vw,2.4rem)] font-black leading-[1.3] text-brand-500">
-                            {part.slice(1, -1)}
+                          <strong key={k} className="mt-1 block text-[clamp(1.9rem,2.8vw,2.35rem)] font-black leading-[1.45] text-brand-500">
+                            <span className="box-decoration-clone shadow-[inset_0_-0.32em_0_#FBEAEE]">{part.slice(1, -1)}</span>
                           </strong>
                         ) : (
                           <span key={k} className="block">{part}</span>
                         ),
                       )}
                     </h3>
-                    <p className="mt-6 text-base leading-[1.95] text-ink/75">{r.body}</p>
+                    <p className="mt-6 border-t border-dashed border-ink/15 pt-6 text-base leading-[1.95] text-ink/75">{r.body}</p>
                   </Reveal>
                 </li>
               );
@@ -569,7 +575,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <p className="mt-6 inline-flex items-baseline gap-1 bg-brand-500 px-5 py-2 font-black text-white">
               <span className="text-base">毎月</span>
               <span className="text-3xl leading-none">4</span>
-              <span className="text-base">社限定で受付中</span>
+              <span className="text-base">社限定・完全審査制で受付中</span>
             </p>
             <h2 className="mx-auto mt-7 max-w-3xl text-[clamp(1.5rem,3vw,2.25rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
               {closing}
