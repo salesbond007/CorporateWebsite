@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
-import { CoHostDiagram, CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
+import { CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -48,12 +48,29 @@ const fv = {
   points: ["初期費用0円", "月額費用0円", "毎月4社限定"],
 };
 
+/** お悩み。[ ] で囲んだ部分を強調する */
 const problems = [
-  "営業代行に固定費を払ったが、成果が出なかった",
-  "広告のクリック単価が上がり、獲得単価が合わない",
-  "自社でセミナーを開いても、人が集まらない",
-  "リードは取れても、個人や対象外の人が多い",
+  { text: "営業代行に[固定費]を払ったが、[成果が出なかった]", image: "/illustrations/ld-1523-wine.webp" },
+  { text: "広告の[クリック単価]が上がり、獲得単価が合わない", image: "/illustrations/ld-1528-wine.webp" },
+  { text: "自社でセミナーを開いても、[人が集まらない]", image: "/illustrations/ld-1531-wine.webp" },
+  { text: "リードは取れても、[個人や対象外]の人が多い", image: "/illustrations/ld-1538-wine.webp" },
 ];
+
+function Emphasis({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\[[^\]]+\])/).map((part, i) =>
+        part.startsWith("[") ? (
+          <span key={i} className="text-brand-500">
+            {part.slice(1, -1)}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
 
 const reasons = [
   {
@@ -82,13 +99,13 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 
 /** サービス概要 */
 const overview = {
-  lead: "御社の商材に合わせたテーマで、弊社と御社の共催セミナーを開催します。AI・セキュリティに関心のある企業担当者を集め、申込者のリストを御社にお渡しします。お支払いは、有効なリードの分だけです。",
-  client: { label: "御社にお願いすること", title: "この2つだけ", items: ["企画の打ち合わせ", "セミナーでのご登壇"] },
-  us: {
-    label: "セールスボンドが担当すること",
-    title: "企画・集客・運営・納品",
-    items: ["テーマと構成の設計", "告知ページの作成とご案内", "当日の司会と配信", "リストの納品"],
-  },
+  lead: "御社の商材に合わせたテーマで、弊社と御社の共催セミナーを開催します。",
+  rows: [
+    { label: "御社", text: "企画の打ち合わせと、セミナーでのご登壇をお願いします。" },
+    { label: "弊社", text: "テーマと構成の設計、告知ページの作成とご案内、当日の司会と配信を担当します。" },
+    { label: "納品", text: "AI・セキュリティに関心のある企業担当者のリストを、御社にお渡しします。" },
+    { label: "お支払い", text: "有効なリードの分だけです。初期費用・月額費用はかかりません。" },
+  ],
 };
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
@@ -146,12 +163,14 @@ function ConsultButton({ locale }: { locale: Locale }) {
   return (
     <a
       href={consultHref(locale)}
-      className="inline-flex h-16 w-full items-center justify-center gap-4 bg-brand-500 px-10 text-lg font-bold tracking-[0.08em] text-white hover:bg-brand-600 sm:w-auto sm:min-w-[20rem]"
+      className="inline-flex h-20 w-full items-center justify-center gap-5 bg-brand-500 px-12 text-xl font-black tracking-[0.1em] text-white hover:bg-brand-600 sm:w-auto sm:min-w-[26rem] md:h-24 md:min-w-[30rem] md:text-2xl"
     >
       無料で相談する
-      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-        <path d="M6 3l5 5-5 5" />
-      </svg>
+      <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-500 md:h-9 md:w-9">
+        <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.6}>
+          <path d="M6 3l5 5-5 5" />
+        </svg>
+      </span>
     </a>
   );
 }
@@ -301,87 +320,75 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Problems">こんなお悩みはありませんか？</Heading>
-          <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-5">
+          <ul className="mt-16 grid grid-cols-2 gap-x-3 gap-y-14 md:mt-20 lg:grid-cols-4 lg:gap-5">
             {problems.map((p, i) => (
-              <li key={p}>
-                <Reveal variant="up" delay={i * 110} className="flex h-full items-start gap-4 bg-white px-6 py-6 md:px-8 md:py-7">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-brand-500">
-                    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke={WINE} strokeWidth={3} aria-hidden="true">
-                      <path
-                        d="M4 10.5l4 4 8-9"
-                        pathLength={1}
-                        className="[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] delay-300 duration-700 ease-out group-data-[visible=true]/reveal:[stroke-dashoffset:0]"
-                      />
-                    </svg>
+              <li key={p.text} className="h-full">
+                <Reveal variant="up" delay={i * 120} className="relative flex h-full flex-col items-center border border-ink/10 bg-white px-3 pb-12 pt-14 text-center md:px-6 md:pt-16">
+                  {/* 番号の吹き出し */}
+                  <span className="absolute left-1/2 top-0 grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-500 text-white md:h-24 md:w-24">
+                    <span className="flex flex-col items-center leading-none">
+                      <span className="text-[11px] font-bold tracking-[0.15em] md:text-sm">お悩み</span>
+                      <span className="mt-1 text-[1.75rem] font-black tabular-nums md:text-[2.5rem]">{i + 1}</span>
+                    </span>
+                    <span aria-hidden="true" className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-brand-500" />
                   </span>
-                  <span className="text-[17px] font-bold leading-[1.8] text-ink">{p}</span>
+                  <Image
+                    src={p.image}
+                    alt=""
+                    width={400}
+                    height={400}
+                    sizes="(min-width: 1024px) 200px, 40vw"
+                    className="h-28 w-auto object-contain transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 md:h-40 lg:h-44 scale-90"
+                  />
+                  <p className="mt-5 text-base font-black leading-[1.7] tracking-[0.02em] text-ink [word-break:auto-phrase] md:mt-6 md:text-lg">
+                    <Emphasis text={p.text} />
+                  </p>
+                  {/* 下向きのシェブロン */}
+                  <svg viewBox="0 0 40 28" aria-hidden="true" className="absolute -bottom-4 left-1/2 h-7 w-10 -translate-x-1/2" fill="none" stroke="#C9C9C9" strokeWidth={5}>
+                    <path d="M4 4l16 10 16-10" />
+                    <path d="M4 14l16 10 16-10" stroke={WINE} />
+                  </svg>
                 </Reveal>
               </li>
             ))}
           </ul>
+          <Reveal variant="up">
+            <p className="mt-16 text-center text-[clamp(1.2rem,2.4vw,1.6rem)] font-black leading-[1.8] tracking-[0.04em] text-ink [word-break:auto-phrase]">
+              そのお悩み、<span className="text-brand-500">共催セミナー</span>で解決しませんか。
+            </p>
+          </Reveal>
         </Container>
       </section>
 
       {/* サービス概要 */}
-      <section id="overview" className="scroll-mt-24 bg-white py-20 md:py-28">
+      <section id="overview" className="scroll-mt-24 bg-white py-20 md:py-32">
         <Container>
-          <Heading en="Service">サービス概要</Heading>
-          <p className="mt-8 max-w-3xl text-[17px] leading-[2] text-ink/80 md:text-lg">{overview.lead}</p>
-
-          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
-            {/* 仕組みの図 */}
-            <Reveal variant="fade" className="flex flex-col bg-[#F7F7F7] px-1 pb-5 pt-6 md:px-8 md:pb-6 md:pt-8">
-              <p className="px-4 text-sm font-bold tracking-[0.12em] text-brand-500 md:px-0">共催セミナーの仕組み</p>
-              <CoHostDiagram className="mx-auto mt-4 h-auto w-full max-w-[480px]" />
-            </Reveal>
-
-            {/* 役割分担 */}
-            <div className="flex flex-col gap-5">
-              <Reveal variant="up" className="border border-ink/15 bg-white px-6 py-7 md:px-8">
-                <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-brand-500 text-brand-500">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" />
-                      <path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold tracking-[0.12em] text-brand-500">{overview.client.label}</p>
-                    <p className="text-xl font-black tracking-[0.04em] text-ink">{overview.client.title}</p>
-                  </div>
-                </div>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {overview.client.items.map((it) => (
-                    <li key={it} className="flex items-center gap-3 bg-[#F7F7F7] px-4 py-3 text-base font-bold text-ink">
-                      <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-brand-500" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <div>
+              <Heading en="Service">サービス概要</Heading>
+            </div>
+            <div>
+              <Reveal variant="none">
+                <span
+                  aria-hidden="true"
+                  className="block h-[2px] w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-[1400ms] ease-expo group-data-[visible=true]/reveal:scale-x-100"
+                />
               </Reveal>
-
-              <Reveal variant="up" delay={150} className="flex-1 bg-brand-500 px-6 py-7 text-white md:px-8">
-                <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-brand-500">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path d="M4 6h16M4 12h16M4 18h10" />
-                      <path d="M16 17l2 2 4-4" />
-                    </svg>
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold tracking-[0.12em] text-white/75">{overview.us.label}</p>
-                    <p className="text-xl font-black tracking-[0.04em]">{overview.us.title}</p>
-                  </div>
-                </div>
-                <ul className="mt-5 grid gap-3">
-                  {overview.us.items.map((it, i) => (
-                    <li key={it} className="flex items-center gap-4 bg-white/10 px-5 py-4 text-base font-bold md:text-[17px]">
-                      <span className="text-sm font-black tabular-nums text-white/60">{String(i + 1).padStart(2, "0")}</span>
-                      {it}
-                    </li>
-                  ))}
-                </ul>
+              <Reveal variant="up" delay={150}>
+                <p className="mt-10 text-[clamp(1.15rem,1.9vw,1.45rem)] font-bold leading-[2] tracking-[0.04em] text-ink [word-break:auto-phrase]">
+                  {overview.lead}
+                </p>
               </Reveal>
+              <dl className="mt-10 space-y-5">
+                {overview.rows.map((r, i) => (
+                  <Reveal key={r.label} variant="up" delay={250 + i * 120}>
+                    <div className="flex flex-col gap-1 border-b border-ink/10 pb-5 sm:flex-row sm:gap-6">
+                      <dt className="w-24 shrink-0 text-base font-black tracking-[0.1em] text-brand-500">{r.label}</dt>
+                      <dd className="text-base leading-[2] tracking-[0.04em] text-ink/80">{r.text}</dd>
+                    </div>
+                  </Reveal>
+                ))}
+              </dl>
             </div>
           </div>
         </Container>
