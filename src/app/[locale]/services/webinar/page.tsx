@@ -5,17 +5,8 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
-import {
-  CostChart,
-  CostLegend,
-  LeadFunnel,
-  ReasonIcon1,
-  ReasonIcon2,
-  ReasonIcon3,
-  ThemeIconAi,
-  ThemeIconDx,
-  ThemeIconSec,
-} from "@/components/webinar/Graphics";
+import { CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
+import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -88,19 +79,35 @@ const offline = ["会場、人数、内容に合わせてご提案します"];
 
 const WINE = "#7A1E35";
 const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
-const themeIcons = [ThemeIconAi, ThemeIconDx, ThemeIconSec];
-/** 1リードの条件(図で示す。文章は leadDefinition) */
-const leadParts = ["法人の担当者", "会社のメールアドレス", "必要事項を正しく入力"];
 
-const leadDefinition =
-  "法人の担当者が、会社のメールアドレスで、必要事項を正しく入力した申込を1リードと数えます。";
-const excluded = ["フリーアドレス", "フリーランス・個人", "学生", "重複した申込", "虚偽の入力", "同業他社"];
-const leadNote = "当日欠席された方も、1リードに含みます。";
+/** サービス概要 */
+const overview = {
+  lead: "御社の商材に合わせたテーマで、弊社と御社の共催セミナーを開催します。AI・セキュリティに関心のある企業担当者を集め、申込者のリストを御社にお渡しします。お支払いは、有効なリードの分だけです。",
+  roles: [
+    { label: "御社", who: "ご登壇", items: ["企画の打ち合わせ", "セミナーでのご登壇"] },
+    { label: "セールスボンド", who: "企画・集客・運営", items: ["テーマと構成の設計", "告知ページの作成とご案内", "当日の司会と配信"] },
+    { label: "御社へ", who: "リストの納品", items: ["対象外を除いたリスト", "件数分だけご請求"] },
+  ],
+  included: ["企画", "集客", "当日の運営", "リストの納品"],
+};
 
-const themes = [
-  { tag: "AI", title: "社内のAI活用が進まない原因と対策" },
-  { tag: "DX", title: "問い合わせ対応や事務作業を減らす進め方" },
-  { tag: "セキュリティ", title: "生成AIからの情報漏えいを防ぐルール作り" },
+/** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
+const cases = [
+  {
+    image: "/photos/webinar/case-1.webp",
+    partner: "iYell株式会社（いえーる）との共催",
+    title: "AI活用×情報セキュリティ 全社で使いこなす組織のつくり方",
+  },
+  {
+    image: "/photos/webinar/case-2.webp",
+    partner: "株式会社FCEとの共催",
+    title: "AI組織活用でつまずく企業の共通点",
+  },
+  {
+    image: "/photos/webinar/case-3.webp",
+    partner: "東海ビジネスサービス株式会社との共催",
+    title: "中小企業が今取り組むべき『AI活用』と『SCS評価制度』ウェビナー",
+  },
 ];
 
 const flow = [
@@ -235,7 +242,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <span className="text-ink/80">AI・セキュリティ商材向けリード獲得</span>
           </nav>
 
-          <div className="mt-12 grid items-center gap-12 md:mt-16 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,0.68fr)] lg:gap-10">
+          <div className="mt-12 md:mt-16">
             <div>
               <Reveal variant="fade">
                 <p className="inline-block border border-brand-500 px-3 py-1.5 text-sm font-bold tracking-[0.12em] text-brand-500">
@@ -244,7 +251,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </Reveal>
               <h1 className="mt-6 font-black leading-[1.45] tracking-[0.03em] text-ink">
                 <Reveal as="span" variant="up" delay={50} className="mb-3 block text-[clamp(1.75rem,3.6vw,3rem)] text-brand-500">
-                  「セミナー施策」で、
+                  「共催セミナー施策」で、
                 </Reveal>
                 <Reveal as="span" variant="up" delay={100} className="block text-[clamp(1.5rem,3vw,2.5rem)] [word-break:auto-phrase]">
                   AI/セキュリティに興味のある
@@ -286,9 +293,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </div>
             </div>
 
-            <Reveal variant="fade" delay={400} className="mx-auto w-full max-w-[460px] border border-ink/10 bg-white p-4 md:p-6">
-              <LeadFunnel className="h-auto w-full" />
-            </Reveal>
           </div>
         </Container>
       </section>
@@ -318,8 +322,62 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
+      {/* サービス概要 */}
+      <section id="overview" className="scroll-mt-24 bg-white py-20 md:py-28">
+        <Container>
+          <Heading en="Service">サービス概要</Heading>
+          <p className="mt-8 max-w-3xl text-[17px] leading-[2] text-ink/80 md:text-lg">{overview.lead}</p>
+
+          <Reveal variant="none" className="mt-12 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:gap-5">
+            {overview.roles.map((role, i) => (
+              <Fragment key={role.who}>
+                <div
+                  style={{ transitionDelay: `${i * 250}ms` }}
+                  className={`flex translate-y-4 flex-col px-6 py-7 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100 md:px-8 ${
+                    i === 1 ? "bg-brand-500 text-white" : "border border-ink/15 bg-white text-ink"
+                  }`}
+                >
+                  <p className={`text-sm font-bold tracking-[0.12em] ${i === 1 ? "text-white/75" : "text-brand-500"}`}>{role.label}</p>
+                  <p className="mt-2 text-2xl font-black tracking-[0.04em]">{role.who}</p>
+                  <ul className="mt-5 space-y-2">
+                    {role.items.map((it) => (
+                      <li key={it} className={`flex gap-3 text-base leading-[1.8] ${i === 1 ? "text-white/90" : "text-ink/80"}`}>
+                        <span aria-hidden="true" className={`mt-[0.75em] h-1.5 w-1.5 shrink-0 ${i === 1 ? "bg-white" : "bg-brand-500"}`} />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {i < overview.roles.length - 1 ? (
+                  <span
+                    aria-hidden="true"
+                    style={{ transitionDelay: `${i * 250 + 150}ms` }}
+                    className="flex items-center justify-center text-brand-500 opacity-0 transition-opacity duration-500 group-data-[visible=true]/reveal:opacity-100"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-7 w-7 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth={2.4}>
+                      <path d="M4 12h15M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                ) : null}
+              </Fragment>
+            ))}
+          </Reveal>
+
+          <div className="mt-10 border-t border-ink/10 pt-8">
+            <p className="text-base font-black tracking-[0.06em] text-ink">サービスに含まれるもの</p>
+            <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {overview.included.map((x) => (
+                <li key={x} className="flex items-center justify-center border border-ink/15 bg-[#F7F7F7] px-3 py-4 text-center text-base font-bold text-ink">
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
       {/* 3. 選ばれる3つの理由 */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Reasons">選ばれる3つの理由</Heading>
           <ol className="mt-10 grid gap-6 md:mt-14 md:grid-cols-3">
@@ -340,7 +398,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             })}
           </ol>
 
-          <Reveal variant="up" className="mt-10 grid items-center gap-8 bg-[#F7F7F7] px-5 py-8 md:mt-14 md:px-10 md:py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+          <Reveal variant="up" className="mt-10 grid items-center gap-8 bg-white px-5 py-8 md:mt-14 md:px-10 md:py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
             <div>
               <p className="text-sm font-bold tracking-[0.12em] text-brand-500">費用のイメージ</p>
               <p className="mt-3 text-xl font-black leading-[1.7] tracking-[0.03em] text-ink [word-break:auto-phrase]">
@@ -351,7 +409,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </p>
               <p className="mt-4 text-sm leading-relaxed text-ink/50">※ 考え方を示したイメージ図です。</p>
             </div>
-            <div className="bg-white p-4 md:p-6">
+            <div className="border border-ink/10 bg-white p-4 md:p-6">
               <CostLegend />
               <CostChart className="mt-4 hidden h-auto w-full sm:block" />
               <CostChart compact className="mt-4 h-auto w-full sm:hidden" />
@@ -360,12 +418,34 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
+      {/* 過去の開催例 */}
+      <section id="cases" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
+        <Container>
+          <Heading en="Cases">過去の開催例</Heading>
+          <ul className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
+            {cases.map((c, i) => (
+              <li key={c.image}>
+                <Reveal variant="up" delay={i * 140} className="flex h-full flex-col bg-white">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EDEDED]">
+                    <Image src={c.image} alt={`過去の開催例：${c.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="flex flex-1 flex-col px-5 py-5 md:px-6">
+                    <p className="text-sm font-bold tracking-[0.06em] text-brand-500">{c.partner}</p>
+                    <p className="mt-2 text-base font-bold leading-[1.7] text-ink [word-break:auto-phrase]">{c.title}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* 4. 料金 */}
-      <section id="price" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
+      <section id="price" className="scroll-mt-24 bg-white py-20 md:py-28">
         <Container>
           <Heading en="Price">料金</Heading>
           <div className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2">
-            <Reveal variant="none" className="flex flex-col bg-white">
+            <Reveal variant="none" className="flex flex-col border border-t-0 border-ink/10 bg-white">
               <span aria-hidden="true" className="block h-1 w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
               <div className="flex flex-1 flex-col px-6 py-8 md:px-10 md:py-10">
                 <h3 className="text-xl font-black tracking-[0.06em] text-ink">オンライン開催</h3>
@@ -385,7 +465,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </ul>
               </div>
             </Reveal>
-            <Reveal variant="none" delay={150} className="flex flex-col bg-white">
+            <Reveal variant="none" delay={150} className="flex flex-col border border-t-0 border-ink/10 bg-white">
               <span aria-hidden="true" className="block h-1 w-full origin-left scale-x-0 bg-ink/30 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
               <div className="flex flex-1 flex-col px-6 py-8 md:px-10 md:py-10">
                 <h3 className="text-xl font-black tracking-[0.06em] text-ink">オフライン開催</h3>
@@ -407,90 +487,8 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
-      {/* 5. 1リードの数え方 */}
-      <section className="bg-white py-20 md:py-28">
-        <Container>
-          <Heading en="Lead">1リードの数え方</Heading>
-
-          <Reveal variant="none" className="mt-10 md:mt-12">
-            <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1.1fr] md:gap-4">
-              {leadParts.map((part, i) => (
-                <Fragment key={part}>
-                  <div
-                    style={{ transitionDelay: `${i * 200}ms` }}
-                    className="flex translate-y-4 items-center justify-center border border-ink/15 bg-[#F7F7F7] px-4 py-5 text-center text-base font-bold leading-snug text-ink opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100 md:text-lg"
-                  >
-                    {part}
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    style={{ transitionDelay: `${i * 200 + 100}ms` }}
-                    className="flex items-center justify-center text-2xl font-black text-brand-500 opacity-0 transition-opacity duration-500 group-data-[visible=true]/reveal:opacity-100"
-                  >
-                    {i < leadParts.length - 1 ? "＋" : "＝"}
-                  </span>
-                </Fragment>
-              ))}
-              <div className="flex scale-95 items-center justify-center bg-brand-500 px-4 py-5 text-center text-2xl font-black tracking-[0.06em] text-white opacity-0 transition-all delay-[700ms] duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 group-data-[visible=true]/reveal:opacity-100">
-                1リード
-              </div>
-            </div>
-          </Reveal>
-
-          <p className="mt-8 max-w-3xl border-l-4 border-brand-500 pl-5 text-lg font-bold leading-[1.9] text-ink md:pl-7 md:text-xl">
-            {leadDefinition}
-          </p>
-
-          <Reveal variant="none" className="mt-12">
-            <h3 className="text-lg font-black tracking-[0.06em] text-ink">請求の対象外</h3>
-            <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {excluded.map((x, i) => (
-                <li
-                  key={x}
-                  className="relative flex items-center justify-center gap-2 whitespace-nowrap border border-ink/15 px-2 py-4 text-center text-base font-bold leading-snug text-ink/70"
-                >
-                  <span aria-hidden="true" className="hidden text-lg font-black leading-none text-brand-500 sm:inline">×</span>
-                  <span className="relative">
-                    {x}
-                    <span
-                      aria-hidden="true"
-                      style={{ transitionDelay: `${300 + i * 120}ms` }}
-                      className="absolute left-0 top-1/2 h-[2px] w-full origin-left scale-x-0 bg-brand-500/80 transition-transform duration-500 ease-out group-data-[visible=true]/reveal:scale-x-100"
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-base leading-[1.9] text-ink/70">※ {leadNote}</p>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 6. 開催テーマの例 */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
-        <Container>
-          <Heading en="Themes">開催テーマの例</Heading>
-          <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
-            {themes.map((t, i) => {
-              const Icon = themeIcons[i];
-              return (
-                <li key={t.tag}>
-                  <Reveal variant="up" delay={i * 140} className="flex h-full flex-col gap-5 bg-white px-6 py-7 md:px-8 md:py-8 h-full">
-                    <div className="flex items-center justify-between">
-                      <span className="bg-brand-500 px-3 py-1 text-sm font-bold tracking-[0.1em] text-white">{t.tag}</span>
-                      <Icon />
-                    </div>
-                    <span className="text-lg font-bold leading-[1.75] text-ink [word-break:auto-phrase]">{t.title}</span>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
-
       {/* 7. 開催までの流れ */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Flow">開催までの流れ</Heading>
           <Reveal variant="none" className="relative mt-12 md:mt-16">
@@ -523,13 +521,13 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 8. よくある質問 */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <Container>
           <Heading en="FAQ">よくある質問</Heading>
           <div className="mt-10 space-y-3 md:mt-12">
             {faq.map((f, i) => (
               <Reveal key={f.q} variant="up" delay={i * 90}>
-                <details className="group bg-white">
+                <details className="group border border-ink/10 bg-white">
                   <summary className="flex cursor-pointer list-none items-start gap-4 px-6 py-6 md:px-8 [&::-webkit-details-marker]:hidden">
                     <span aria-hidden="true" className="text-lg font-black leading-[1.7] text-brand-500">Q.</span>
                     <span className="flex-1 text-[17px] font-bold leading-[1.7] text-ink">{f.q}</span>
@@ -550,7 +548,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 9. お問い合わせ */}
-      <section id="contact" className="scroll-mt-24 bg-white py-20 md:py-28">
+      <section id="contact" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
         <Container className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-brand-500">Contact</p>
           <Reveal variant="up">

@@ -8,81 +8,6 @@ const WINE = "#7A1E35";
 const GRAY = "#A8A8A8";
 const INK = "#1A1A1A";
 
-/* ------------------------------------------------------------------ 申込 → 対象外を除く → 有効リード */
-
-const PASS = (x: number) => `path('M ${x} 64 L ${x} 116 L 220 292 L 220 392')`;
-const OUT = (x: number) => `path('M ${x} 64 L ${x} 116 L 318 206 L 452 222 L 452 262')`;
-
-/** [開始のx座標, 対象外か] */
-const dots: [number, boolean][] = [
-  [100, false],
-  [200, false],
-  [300, true],
-  [150, false],
-  [250, false],
-  [340, true],
-  [120, false],
-  [230, true],
-  [310, false],
-];
-
-export function LeadFunnel({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 520 500" role="img" aria-labelledby="wb-funnel-title wb-funnel-desc" className={className}>
-      <title id="wb-funnel-title">有効なリードの分だけご請求する仕組み</title>
-      <desc id="wb-funnel-desc">
-        ウェビナーへの申込から、個人やフリーアドレスなどの対象外を除き、残った有効なリードの分だけをご請求します。
-      </desc>
-      <style>{`
-        .wb-dot{opacity:0;offset-rotate:0deg;animation:wb-move 3.6s linear infinite}
-        @keyframes wb-move{0%{offset-distance:0%;opacity:0}8%{opacity:1}86%{opacity:1}100%{offset-distance:100%;opacity:0}}
-        @media (prefers-reduced-motion: reduce){.wb-dot{animation:none}}
-      `}</style>
-
-      {/* 申込 */}
-      <text x="220" y="34" textAnchor="middle" fontSize="24" fontWeight="700" fill={INK}>
-        ウェビナーへの申込
-      </text>
-
-      {/* じょうご */}
-      <path d="M40 112 L400 112 L265 292 L265 340 L175 340 L175 292 Z" fill="#FFFFFF" stroke={WINE} strokeWidth="3" strokeLinejoin="miter" />
-      {/* フィルター */}
-      <line x1="92" y1="206" x2="348" y2="206" stroke={WINE} strokeWidth="2" strokeDasharray="8 7" />
-
-      {/* 対象外 */}
-      <rect x="396" y="168" width="120" height="80" fill="#F2F2F2" stroke={GRAY} strokeWidth="1.5" />
-      <text x="456" y="201" textAnchor="middle" fontSize="22" fontWeight="700" fill="#555555">
-        対象外
-      </text>
-      <text x="456" y="230" textAnchor="middle" fontSize="18" fontWeight="700" fill="#666666">
-        請求しない
-      </text>
-
-      {/* 有効リード */}
-      <rect x="80" y="368" width="280" height="104" fill={WINE} />
-      <text x="220" y="414" textAnchor="middle" fontSize="32" fontWeight="900" fill="#FFFFFF">
-        有効なリード
-      </text>
-      <text x="220" y="452" textAnchor="middle" fontSize="22" fontWeight="700" fill="#FFFFFF">
-        の分だけ、ご請求
-      </text>
-
-      {/* 流れる点 */}
-      {dots.map(([x, out], i) => (
-        <circle
-          key={i}
-          r="8"
-          cx="0"
-          cy="0"
-          className="wb-dot"
-          fill={out ? GRAY : WINE}
-          style={{ offsetPath: out ? OUT(x) : PASS(x), animationDelay: `${i * 0.4}s` }}
-        />
-      ))}
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------ 費用のイメージ */
 
 /** 図の寸法。PC用(wide)と、スマホで文字が小さくならないよう幅を詰めた版(compact) */
@@ -219,27 +144,5 @@ export const ReasonIcon2 = () => (
 export const ReasonIcon3 = () => (
   <Icon
     paths={["M12 10 H52 V58 H12 Z", "M19 22 L23 26 L30 18", "M35 22 H45", "M19 36 L23 40 L30 32", "M35 36 H45", "M19 50 L23 54 L30 46", "M35 50 H45"]}
-  />
-);
-
-/** テーマ: AI(チップ) */
-export const ThemeIconAi = () => (
-  <Icon
-    className="h-12 w-12"
-    paths={["M18 18 H46 V46 H18 Z", "M26 26 H38 V38 H26 Z", "M24 18 V10 M32 18 V10 M40 18 V10", "M24 46 V54 M32 46 V54 M40 46 V54", "M18 24 H10 M18 32 H10 M18 40 H10", "M46 24 H54 M46 32 H54 M46 40 H54"]}
-  />
-);
-/** テーマ: DX(書類が減る・回る) */
-export const ThemeIconDx = () => (
-  <Icon
-    className="h-12 w-12"
-    paths={["M10 14 H34 V50 H10 Z", "M16 24 H28 M16 32 H28 M16 40 H24", "M40 22 A14 14 0 0 1 54 36", "M54 36 L58 30 M54 36 L48 32", "M54 46 A14 14 0 0 1 40 54"]}
-  />
-);
-/** テーマ: セキュリティ(ルールを書いた書類と、確認の印) */
-export const ThemeIconSec = () => (
-  <Icon
-    className="h-12 w-12"
-    paths={["M14 8 H44 V56 H14 Z", "M21 18 H37 M21 26 H37 M21 34 H31", "M40 40 A9 9 0 1 1 39.9 40", "M36 49 L39 52 L45 45"]}
   />
 );
