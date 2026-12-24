@@ -37,7 +37,7 @@ export function HeroBackground() {
         />
       ))}
       {/* 白いもや */}
-      <div className="absolute inset-0 bg-white/[0.72]" />
+      <div className="absolute inset-0 bg-white/[0.55]" />
     </div>
   );
 }

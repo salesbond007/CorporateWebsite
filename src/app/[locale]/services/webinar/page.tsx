@@ -8,7 +8,7 @@ import { HeroBackground } from "@/components/webinar/HeroBackground";
 import { DocRequestForm } from "@/components/webinar/DocRequestForm";
 import { OverviewScene } from "@/components/webinar/OverviewScene";
 import { ProblemIllust } from "@/components/webinar/ProblemIllust";
-import { CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
+import { ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -104,8 +104,8 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 const overview = {
   lead: ["御社は、ご登壇いただくだけ。", "企画から集客、運営、リストの納品まで弊社が担います。"],
   rows: [
-    { label: "御社", text: "ご登壇いただくだけ" },
-    { label: "セールスボンド", text: "企画・集客・当日の司会と配信" },
+    { label: "御社", text: "オンラインでご登壇" },
+    { label: "セールスボンド", text: "企画・集客・配信と当日の司会" },
     { label: "参加者", text: "AI・セキュリティに関心のある企業担当者" },
     { label: "御社へ納品", text: "有効なリードのリスト" },
   ],
@@ -265,7 +265,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <span className="text-ink/80">AI・セキュリティ商材向けリード獲得</span>
           </nav>
 
-          <div className="mt-10 grid items-start gap-12 md:mt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-10">
+          <div className="mt-10 grid items-start gap-12 md:mt-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-10">
             <div>
               <Reveal variant="fade">
                 <p className="inline-block border border-brand-500 px-3 py-1.5 text-sm font-bold tracking-[0.12em] text-brand-500">
@@ -285,7 +285,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 <Reveal as="span" variant="none" delay={300} className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[clamp(1.5rem,3vw,2.5rem)]">
                   <span className="translate-y-6 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">1リード</span>
                   <span className="relative inline-block translate-y-10 opacity-0 transition-all delay-200 duration-1000 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
-                    <Price className="text-[clamp(4rem,8.5vw,6.25rem)] leading-none" />
+                    <Price className="text-[clamp(4rem,6.6vw,5rem)] leading-none" />
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-2 left-0 h-[6px] w-full origin-left scale-x-0 bg-brand-500/20 transition-transform delay-[900ms] duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100"
@@ -410,41 +410,25 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Reasons">選ばれる3つの理由</Heading>
-          <ol className="mt-10 grid gap-6 md:mt-14 md:grid-cols-3">
+          <ol className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3 lg:gap-8">
             {reasons.map((r, i) => {
               const Icon = reasonIcons[i];
               return (
                 <li key={r.title}>
-                  <Reveal variant="up" delay={i * 140} className="flex h-full flex-col border border-ink/10 bg-white px-6 pb-8 pt-7 md:px-8 h-full">
-                    <div className="flex items-start justify-between">
-                      <p className="text-5xl font-black tabular-nums leading-none text-brand-500/15">{String(i + 1).padStart(2, "0")}</p>
-                      <Icon />
-                    </div>
-                    <h3 className="mt-6 text-xl font-black leading-[1.6] tracking-[0.03em] text-ink [word-break:auto-phrase]">{r.title}</h3>
-                    <p className="mt-4 text-base leading-[2] text-ink/75">{r.body}</p>
+                  <Reveal variant="up" delay={i * 140} className="flex h-full flex-col items-center border-t-[6px] border-brand-500 bg-white px-7 pb-14 pt-12 text-center md:min-h-[34rem] md:px-8">
+                    <p className="text-sm font-bold tracking-[0.24em] text-brand-500">REASON</p>
+                    <p className="mt-1 text-6xl font-black tabular-nums leading-none text-brand-500">{String(i + 1).padStart(2, "0")}</p>
+                    <span className="mt-9 grid h-36 w-36 place-items-center rounded-full bg-[#F7F7F7]">
+                      <Icon className="h-20 w-20" />
+                    </span>
+                    <h3 className="mt-9 text-[1.4rem] font-black leading-[1.6] tracking-[0.03em] text-ink [word-break:auto-phrase]">{r.title}</h3>
+                    <span aria-hidden="true" className="mt-6 h-[3px] w-10 bg-brand-500" />
+                    <p className="mt-6 text-[17px] leading-[2] text-ink/75">{r.body}</p>
                   </Reveal>
                 </li>
               );
             })}
           </ol>
-
-          <Reveal variant="up" className="mt-10 grid items-center gap-8 bg-white px-5 py-8 md:mt-14 md:px-10 md:py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-            <div>
-              <p className="text-sm font-bold tracking-[0.12em] text-brand-500">費用のイメージ</p>
-              <p className="mt-3 text-xl font-black leading-[1.7] tracking-[0.03em] text-ink [word-break:auto-phrase]">
-                お支払いは、有効なリードの分だけ
-              </p>
-              <p className="mt-4 text-base leading-[1.9] text-ink/70">
-                初期費用、月額費用は0円です。ご請求の上限件数も、開催前に決められます。
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink/50">※ 考え方を示したイメージ図です。</p>
-            </div>
-            <div className="border border-ink/10 bg-white p-4 md:p-6">
-              <CostLegend />
-              <CostChart className="mt-4 hidden h-auto w-full sm:block" />
-              <CostChart compact className="mt-4 h-auto w-full sm:hidden" />
-            </div>
-          </Reveal>
         </Container>
       </section>
 
@@ -579,16 +563,39 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
 
       {/* 9. お問い合わせ */}
       <section id="contact" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
-        <Container className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-brand-500">Contact</p>
-          <Reveal variant="up">
-            <h2 className="mx-auto mt-5 max-w-3xl text-[clamp(1.4rem,2.8vw,2rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
-              {closing}
-            </h2>
+        <Container>
+          <Reveal variant="up" className="grid overflow-hidden bg-white shadow-[0_24px_60px_-36px_rgba(0,0,0,0.35)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+            <div className="flex flex-col items-center justify-center bg-brand-500 px-6 py-12 text-center text-white md:py-16">
+              <p className="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Contact</p>
+              <p className="mt-5 text-lg font-bold tracking-[0.1em]">毎月</p>
+              <p className="text-[clamp(3rem,6vw,4.5rem)] font-black leading-none tracking-[0.02em]">
+                4<span className="text-[0.5em]">社限定</span>
+              </p>
+              <p className="mt-4 border border-white/60 px-4 py-1.5 text-base font-bold tracking-[0.12em]">無料相談を受付中</p>
+            </div>
+            <div className="px-6 py-12 md:px-12 md:py-16">
+              <h2 className="text-[clamp(1.35rem,2.4vw,1.9rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
+                {closing}
+              </h2>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {fv.points.slice(0, 2).map((p) => (
+                  <li key={p} className="bg-[#F7F7F7] px-4 py-2 text-base font-bold text-ink">
+                    {p}
+                  </li>
+                ))}
+                <li className="bg-[#F7F7F7] px-4 py-2 text-base font-bold text-ink">1リード5,000円〜</li>
+              </ul>
+              <div className="mt-8 flex flex-col gap-3">
+                <ConsultButton locale={locale} />
+                <a
+                  href="#document"
+                  className="inline-flex h-16 w-full items-center justify-center gap-3 border-2 border-brand-500 bg-white px-8 text-lg font-black tracking-[0.08em] text-brand-500 hover:bg-brand-500/5"
+                >
+                  資料を請求する
+                </a>
+              </div>
+            </div>
           </Reveal>
-          <div className="mt-10 flex justify-center">
-            <ConsultButton locale={locale} />
-          </div>
         </Container>
       </section>
     </>
