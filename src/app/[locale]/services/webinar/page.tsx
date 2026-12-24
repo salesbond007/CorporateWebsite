@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import "@fontsource/m-plus-1p/400.css";
+import "@fontsource/m-plus-1p/500.css";
+import "@fontsource/m-plus-1p/700.css";
+import "@fontsource/m-plus-1p/800.css";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -42,6 +46,16 @@ export function generateMetadata({
   });
 }
 
+/**
+ * LP用のゴシック体(見出しの力強さと読みやすさを両立)。サイト共通の書体変数をこのLPの中だけ差し替える。
+ * フォントはサイト内から配信する(@fontsource)。
+ */
+const lpFontStyle = {
+  "--font-noto-sans-jp": '"M PLUS 1p"',
+  // かなの字間を詰め、見出しを引き締める
+  fontFeatureSettings: '"palt"',
+} as CSSProperties;
+
 /* ------------------------------------------------------------------ 原稿 */
 
 /** お悩み。[ ] で囲んだ部分を強調する */
@@ -68,21 +82,19 @@ function Emphasis({ text }: { text: string }) {
   );
 }
 
+/** 選ばれる理由。[ ] で囲んだ部分を目立たせる */
 const reasons = [
   {
-    title: "お支払いは、有効なリードの分だけ",
+    title: "お支払いは、[有効なリードの分だけ]",
     body: "個人、フリーランス、フリーアドレスの申込は請求しません。",
-    key: { label: "ご請求の対象", value: "有効なリードのみ" },
   },
   {
-    title: "1万社以上のバイネームリストにアプローチ",
+    title: "[1万社以上]のバイネームリストにアプローチ",
     body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストにご案内します。",
-    key: { label: "アプローチ先", value: "1万社以上" },
   },
   {
-    title: "企画から運営まで、まとめてお任せ",
+    title: "企画から運営まで、[まとめてお任せ]",
     body: "御社にお願いするのは、企画の打ち合わせとご登壇だけです。",
-    key: { label: "御社のご負担", value: "ご登壇だけ" },
   },
 ];
 
@@ -206,7 +218,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
   const locale = params.locale;
 
   return (
-    <>
+    <div style={lpFontStyle} className="font-sans">
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -384,45 +396,33 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 3. 選ばれる3つの理由 */}
-      <section className="relative isolate overflow-hidden bg-[#F7F7F7] py-20 md:py-32">
-        {/* 背景の大きな文字 */}
-        <p aria-hidden="true" className="pointer-events-none absolute -top-4 left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[clamp(5rem,16vw,14rem)] font-black leading-none tracking-[0.04em] text-ink/[0.03]">
-          REASONS
-        </p>
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Reasons">選ばれる3つの理由</Heading>
-          <ol className="mt-14 space-y-8 md:mt-20 md:space-y-12">
+          <ol className="mt-12 grid gap-6 md:mt-16 lg:grid-cols-3 lg:gap-8">
             {reasons.map((r, i) => {
               const Icon = reasonIcons[i];
-              const reverse = i % 2 === 1;
               return (
                 <li key={r.title}>
-                  <Reveal
-                    variant={reverse ? "right" : "left"}
-                    className={`grid overflow-hidden bg-white ${reverse ? "md:grid-cols-[minmax(0,0.58fr)_minmax(0,0.42fr)] md:[&>*:first-child]:order-2" : "md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]"}`}
-                  >
-                    {/* 数字と要点 */}
-                    <div className="relative flex flex-col justify-between gap-8 bg-brand-500 px-7 py-8 text-white md:min-h-[19rem] md:px-10 md:py-10">
-                      <div className="flex items-start justify-between">
-                        <p className="leading-none">
-                          <span className="block text-xs font-bold tracking-[0.3em] text-white/70">REASON</span>
-                          <span className="mt-2 block text-[4.5rem] font-black tabular-nums md:text-[6rem]">{String(i + 1).padStart(2, "0")}</span>
-                        </p>
-                        <span className="grid h-16 w-16 place-items-center rounded-full bg-white md:h-20 md:w-20">
-                          <Icon className="h-9 w-9 md:h-11 md:w-11" />
-                        </span>
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold tracking-[0.12em] text-white/75">{r.key.label}</p>
-                        <p className="mt-1 text-[clamp(1.75rem,3vw,2.5rem)] font-black leading-tight tracking-[0.03em]">{r.key.value}</p>
-                      </div>
+                  <Reveal variant="up" delay={i * 140} className="flex h-full flex-col bg-white px-7 pb-10 pt-9 md:px-9">
+                    <div className="flex items-center justify-between border-b border-ink/10 pb-5">
+                      <p className="text-sm font-bold tracking-[0.2em] text-ink/50">
+                        REASON <span className="text-brand-500">{String(i + 1).padStart(2, "0")}</span>
+                      </p>
+                      <Icon className="h-10 w-10" />
                     </div>
-                    {/* 見出しと本文 */}
-                    <div className="flex flex-col justify-center px-7 py-9 md:px-14 md:py-12">
-                      <h3 className="text-[clamp(1.4rem,2.4vw,2rem)] font-black leading-[1.55] tracking-[0.03em] text-ink [word-break:auto-phrase]">{r.title}</h3>
-                      <span aria-hidden="true" className="mt-6 block h-[3px] w-14 origin-left scale-x-0 bg-brand-500 transition-transform delay-300 duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
-                      <p className="mt-6 text-[17px] leading-[2] text-ink/75 md:text-lg">{r.body}</p>
-                    </div>
+                    <h3 className="mt-7 text-xl font-bold leading-[1.7] tracking-[0.02em] text-ink [word-break:auto-phrase]">
+                      {r.title.split(/(\[[^\]]+\])/).map((part, k) =>
+                        part.startsWith("[") ? (
+                          <strong key={k} className="block py-1 text-[clamp(1.9rem,3vw,2.4rem)] font-black leading-[1.3] text-brand-500">
+                            {part.slice(1, -1)}
+                          </strong>
+                        ) : (
+                          <span key={k} className="block">{part}</span>
+                        ),
+                      )}
+                    </h3>
+                    <p className="mt-6 text-base leading-[1.95] text-ink/75">{r.body}</p>
                   </Reveal>
                 </li>
               );
@@ -580,6 +580,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           </Reveal>
         </Container>
       </section>
-    </>
+    </div>
   );
 }
