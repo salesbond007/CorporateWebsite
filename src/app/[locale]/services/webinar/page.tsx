@@ -44,10 +44,6 @@ export function generateMetadata({
 
 /* ------------------------------------------------------------------ 原稿 */
 
-const fv = {
-  description: "企画も集客も運営も、すべてお任せ。成果報酬型のウェビナー開催サービスです。",
-};
-
 /** お悩み。[ ] で囲んだ部分を強調する */
 const problems = [
   { text: "営業代行に[固定費]を払ったが、[成果が出なかった]" },
@@ -287,11 +283,16 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </Reveal>
               </h1>
               <Reveal variant="up" delay={500}>
-                <p className="mt-8 inline-block border-l-[5px] border-brand-500 bg-white/85 px-5 py-4 text-lg font-bold leading-[1.9] tracking-[0.03em] text-ink [word-break:auto-phrase] md:text-xl">
-                  {fv.description.split("。").filter(Boolean).map((t) => (
-                    <span key={t} className="block">{t}。</span>
-                  ))}
-                </p>
+                <ul className="mt-8 flex flex-wrap gap-3">
+                  <li className="flex items-baseline gap-2 bg-brand-500 px-5 py-3 font-black text-white md:px-7 md:py-4">
+                    <span className="text-lg md:text-2xl">初期費用</span>
+                    <span className="text-[2.25rem] leading-none md:text-[3.25rem]">0</span>
+                    <span className="text-lg md:text-2xl">円</span>
+                  </li>
+                  <li className="flex items-center border-[3px] border-brand-500 bg-white px-5 py-3 text-[1.6rem] font-black leading-none tracking-[0.06em] text-brand-500 md:px-7 md:py-4 md:text-[2.25rem]">
+                    成果報酬
+                  </li>
+                </ul>
               </Reveal>
 
               <div className="mt-10">
