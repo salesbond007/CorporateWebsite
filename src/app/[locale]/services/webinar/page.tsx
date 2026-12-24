@@ -98,7 +98,7 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 
 /** サービス概要 */
 const overview = {
-  lead: ["企画は一緒に。", "集客と配信は、弊社が担います。"],
+  lead: ["ウェビナーを通じて、", "有効リードを獲得。"],
   rows: [
     { label: "クライアント", text: "オンラインでご登壇" },
     { label: "セールスボンド", text: "集客・配信" },
