@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
  */
 const slides = ["/photos/webinar/hero-1.webp", "/photos/webinar/hero-2.webp"];
 
-export function HeroBackground() {
+export function HeroBackground({ haze = "light" }: { haze?: "light" | "strong" }) {
   const [i, setI] = useState(0);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function HeroBackground() {
         />
       ))}
       {/* 白いもや */}
-      <div className="absolute inset-0 bg-white/[0.55]" />
+      <div className={cn("absolute inset-0", haze === "light" ? "bg-white/[0.42]" : "bg-white/[0.66]")} />
     </div>
   );
 }
