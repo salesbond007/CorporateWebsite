@@ -202,10 +202,6 @@ const faqs = [
     q: "料金はどのくらいですか？",
     a: "支援の範囲や関わり方に応じてお見積もりします。まずは無料相談で、御社の状況をお聞かせください。",
   },
-  {
-    q: "アポコミ（新規開拓支援）と組み合わせられますか？",
-    a: "はい。顧問のつながりを活かした開拓と、アポコミの複数チャネルによるアポイント創出を組み合わせ、攻めの新規開拓を加速させることもできます。",
-  },
 ];
 
 /* --------------------------------------------------------------- 小さな部品 */
@@ -737,7 +733,7 @@ export default function AdvisoryPage({
           </div>
         </Container>
 
-        {/* 2分割のCTA帯 */}
+        {/* CTA帯 */}
         <div className="grid text-white md:grid-cols-2">
           <div className="flex flex-col items-center gap-4 bg-[#002A8C] px-6 py-10">
             <p className="text-sm font-bold">まずは話を聞いてみたい方は</p>
@@ -994,23 +990,14 @@ export default function AdvisoryPage({
         </Container>
       </section>
 
-      {/* 2分割のCTA帯 */}
-      <section className="grid text-white md:grid-cols-2">
+      {/* CTA帯 */}
+      <section className="text-white">
         <div className="flex flex-col items-center gap-4 bg-[#002A8C] px-6 py-12">
           <p className="text-sm font-bold">御社に合うプロを知りたい方は</p>
           <Cta
             label="無料相談"
             sub="まずはお話をお聞かせください"
             tone="accent"
-          />
-        </div>
-        <div className="flex flex-col items-center gap-4 bg-[#0046C8] px-6 py-12">
-          <p className="text-sm font-bold">新規開拓も一緒に強化したい方は</p>
-          <Cta
-            label="アポコミを見る"
-            sub="インサイドセールス代行"
-            href={localePath("/services/apokomi", locale)}
-            tone="white"
           />
         </div>
       </section>

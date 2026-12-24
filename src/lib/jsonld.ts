@@ -33,8 +33,6 @@ export function organizationJsonLd() {
       "ホームページの情報セキュリティ対策",
       "経営顧問",
       "COO紹介",
-      "新規開拓支援",
-      "インサイドセールス",
     ],
     foundingDate: site.founded,
     founder: {

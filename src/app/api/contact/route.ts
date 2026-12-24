@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import {
-  apokomiLeadSchema,
   serviceLeadSchema,
   aiCheckSchema,
   aiCheckEmployeeOptions,
@@ -144,8 +143,6 @@ const fieldLabels: Record<string, string> = {
   employeeCount: "従業員数",
   inquiryType: "お問い合わせ種別",
   siteUrl: "診断対象のURL",
-  channels: "検討中のチャネル",
-  targetApo: "月間の目標アポイント数",
   serviceTypes: "対象サービス",
   partnerTypes: "パートナーの種類",
   message: "お問い合わせ内容",
@@ -193,20 +190,6 @@ const enumLabels: Record<string, Record<string, string>> = {
     "new-business-development": "経営顧問事業",
     "web-security": "ホームページの情報セキュリティ対策",
     "other-service": "その他",
-  },
-  channels: {
-    tele: "テレアポ",
-    form: "問い合わせフォーム",
-    email: "メール",
-    letter: "手紙BDR",
-    sns: "SNS（DM）",
-    undecided: "相談して決めたい",
-  },
-  targetApo: {
-    "under-10": "〜10件",
-    "10-30": "10〜30件",
-    "over-30": "30件以上",
-    undecided: "未定",
   },
   service: serviceLeadServices,
   request: { document: "資料請求", check: "無料相談" },
@@ -272,9 +255,7 @@ function renderHtml(type: ContactFormType, data: Record<string, unknown>) {
   const heading =
     type === "professional"
       ? "プロ人材お問い合わせ"
-      : type === "apokomi_lead"
-        ? "【アポコミ】無料相談・見積もり依頼"
-        : type === "service_lead"
+      : type === "service_lead"
           ? `【${serviceLabel(data)}】${serviceAction(data)}`
           : type === "ai_check"
             ? `【${aiBrand(data)}】${aiCheckLabel(data)}`
@@ -310,7 +291,6 @@ export async function POST(req: Request) {
   if (
     type !== "professional" &&
     type !== "general" &&
-    type !== "apokomi_lead" &&
     type !== "service_lead" &&
     type !== "ai_check" &&
     type !== "web_security_diagnosis" &&
@@ -322,9 +302,7 @@ export async function POST(req: Request) {
   const schema =
     type === "professional"
       ? professionalContactSchema
-      : type === "apokomi_lead"
-        ? apokomiLeadSchema
-        : type === "service_lead"
+      : type === "service_lead"
           ? serviceLeadSchema
           : type === "ai_check"
             ? aiCheckSchema
@@ -355,9 +333,7 @@ export async function POST(req: Request) {
       ? toProfessional
       : toBusiness;
   const subject =
-    type === "apokomi_lead"
-      ? "【アポコミ】無料相談・見積もり依頼"
-      : type === "service_lead"
+    type === "service_lead"
         ? `【${serviceLabel(parsed.data as Record<string, unknown>)}】${serviceAction(parsed.data as Record<string, unknown>)}`
         : type === "ai_check"
           ? `【${aiBrand(parsed.data as Record<string, unknown>)}】${aiCheckLabel(parsed.data as Record<string, unknown>)}`
@@ -393,7 +369,6 @@ export async function POST(req: Request) {
 
     if (
       type === "general" ||
-      type === "apokomi_lead" ||
       type === "service_lead" ||
       type === "ai_check" ||
       type === "web_security_diagnosis" ||
@@ -485,27 +460,7 @@ Email：info@salesbond.jp
 HP：https://www.salesbond1962.com
 ────────────────────────────
 ※このメールは自動送信です。ご返信いただいてもお答えできません。`
-                : type === "apokomi_lead"
-                  ? `${String((parsed.data as { company?: string }).company ?? "").trim()}
-${addressee} 様
-
-お世話になっております。
-アポコミ(セールスボンド株式会社)でございます。
-
-この度はアポコミの無料相談・見積もりのご依頼をいただき、誠にありがとうございます。
-
-いただいた内容を確認のうえ、担当者より2営業日以内にご連絡いたします。今しばらくお待ちくださいますようお願いいたします。
-
-何卒よろしくお願い申し上げます。
-
-────────────────────────────
-セールスボンド株式会社
-〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F
-Email：info@salesbond.jp
-HP：https://www.salesbond1962.com
-────────────────────────────
-※このメールは自動送信です。ご返信いただいてもお答えできません。`
-                  : `${String((parsed.data as { company?: string }).company ?? "").trim()}
+                : `${String((parsed.data as { company?: string }).company ?? "").trim()}
 ${addressee} 様
 
 お世話になっております。
@@ -533,10 +488,8 @@ HP：https://www.salesbond1962.com
             : type === "ai_check"
               ? `${(parsed.data as { request?: string }).request === "check" ? "無料相談のお申し込み" : "資料のご請求"}ありがとうございます(${aiBrand(parsed.data as Record<string, unknown>)})`
               : type === "service_lead"
-                ? `無料相談のお申し込みありがとうございます(${serviceLabel(parsed.data as Record<string, unknown>)})`
-                : type === "apokomi_lead"
-                  ? "無料相談・見積もりのご依頼ありがとうございます(アポコミ)"
-                  : "お問い合わせありがとうございます(セールスボンド株式会社)";
+                ? `${(parsed.data as { service?: string }).service === "webinar" ? "資料のご請求" : "無料相談のお申し込み"}ありがとうございます(${serviceLabel(parsed.data as Record<string, unknown>)})`
+                : "お問い合わせありがとうございます(セールスボンド株式会社)";
 
         try {
           await transporter.sendMail({
