@@ -5,98 +5,6 @@
  */
 
 const WINE = "#7A1E35";
-const GRAY = "#A8A8A8";
-const INK = "#1A1A1A";
-
-/* ------------------------------------------------------------------ 費用のイメージ */
-
-/** 図の寸法。PC用(wide)と、スマホで文字が小さくならないよう幅を詰めた版(compact) */
-const COST = {
-  wide: { w: 560, h: 340, ox: 70, oy: 280, xEnd: 540, top: 20, fixedY: 170, capX: 380, capY: 100, end: 530, xLabelY: 320, noteY: 320, capLabelX: 455, capAnchor: "middle" as const },
-  compact: { w: 360, h: 310, ox: 40, oy: 230, xEnd: 350, top: 20, fixedY: 145, capX: 250, capY: 80, end: 345, xLabelY: 256, noteY: 296, capLabelX: 350, capAnchor: "end" as const },
-};
-
-export function CostChart({ className, compact = false }: { className?: string; compact?: boolean }) {
-  const c = compact ? COST.compact : COST.wide;
-  const id = compact ? "wb-cost-sp" : "wb-cost";
-  return (
-    <svg viewBox={`0 0 ${c.w} ${c.h}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} className={className}>
-      <title id={`${id}-title`}>費用のイメージ</title>
-      <desc id={`${id}-desc`}>
-        固定費型は成果に関係なく費用がかかりますが、成果報酬型は有効なリードの数に応じて費用が決まり、成果がなければ費用もかかりません。ご請求の上限件数も決められます。
-      </desc>
-
-      {/* 軸 */}
-      <path d={`M${c.ox} ${c.top} L${c.ox} ${c.oy} L${c.xEnd} ${c.oy}`} fill="none" stroke={INK} strokeWidth="2" />
-      <text x={c.ox + 10} y={c.top + 2} fontSize="16" fontWeight="700" fill={INK}>
-        費用
-      </text>
-      <text x={c.xEnd} y={c.xLabelY} textAnchor="end" fontSize="16" fontWeight="700" fill={INK}>
-        有効なリードの数
-      </text>
-      <text x={c.ox - 12} y={c.oy + 6} textAnchor="end" fontSize="16" fill="#666666">
-        0
-      </text>
-
-      {/* 固定費型 */}
-      <path
-        d={`M${c.ox} ${c.fixedY} L${c.end} ${c.fixedY}`}
-        pathLength={1}
-        fill="none"
-        stroke={GRAY}
-        strokeWidth="3"
-        strokeDasharray="1"
-        className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-[1200ms] ease-out group-data-[visible=true]/reveal:[stroke-dashoffset:0]"
-      />
-
-      {/* 成果報酬型(上限あり) */}
-      <path
-        d={`M${c.ox} ${c.oy} L${c.capX} ${c.capY} L${c.end} ${c.capY}`}
-        pathLength={1}
-        fill="none"
-        stroke={WINE}
-        strokeWidth="4"
-        strokeDasharray="1"
-        className="[stroke-dashoffset:1] transition-[stroke-dashoffset] delay-500 duration-[1600ms] ease-out group-data-[visible=true]/reveal:[stroke-dashoffset:0]"
-      />
-      <g className="opacity-0 transition-opacity delay-[1800ms] duration-500 group-data-[visible=true]/reveal:opacity-100">
-        <line x1={c.capX} y1={c.capY} x2={c.capX} y2={c.oy} stroke={WINE} strokeWidth="1.5" strokeDasharray="5 6" />
-        <text x={c.capLabelX} y={c.capY - 16} textAnchor={c.capAnchor} fontSize="16" fontWeight="700" fill={WINE}>
-          上限件数を決められる
-        </text>
-      </g>
-
-      {/* 0なら0 */}
-      <circle cx={c.ox} cy={c.oy} r="7" fill={WINE} />
-      <text
-        x={c.ox - 12}
-        y={c.noteY}
-        fontSize="16"
-        fontWeight="700"
-        fill={WINE}
-        className="opacity-0 transition-opacity delay-300 duration-500 group-data-[visible=true]/reveal:opacity-100"
-      >
-        ↑ 成果がなければ、費用もかからない
-      </text>
-    </svg>
-  );
-}
-
-/** 費用のイメージの凡例(図の外に置く) */
-export function CostLegend() {
-  return (
-    <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">
-      <li className="flex items-center gap-2 text-brand-500">
-        <span aria-hidden="true" className="h-1 w-8 bg-brand-500" />
-        成果報酬型
-      </li>
-      <li className="flex items-center gap-2 text-ink/60">
-        <span aria-hidden="true" className="h-[3px] w-8 bg-[#A8A8A8]" />
-        固定費型（成果に関係なくかかる）
-      </li>
-    </ul>
-  );
-}
 
 /* ------------------------------------------------------------------ 線のアイコン */
 
@@ -125,12 +33,13 @@ function Icon({ paths, className }: { paths: string[]; className?: string }) {
 }
 
 /** 理由1: 請求書と、対象外を外す印 */
-export const ReasonIcon1 = () => (
-  <Icon paths={["M14 6 H42 L50 14 V58 H14 Z", "M22 22 H42", "M22 31 H42", "M22 40 H32", "M36 44 L41 49 L50 38"]} />
+export const ReasonIcon1 = ({ className }: { className?: string }) => (
+  <Icon className={className} paths={["M14 6 H42 L50 14 V58 H14 Z", "M22 22 H42", "M22 31 H42", "M22 40 H32", "M36 44 L41 49 L50 38"]} />
 );
 /** 理由2: 的(関心のある担当者に絞る) */
-export const ReasonIcon2 = () => (
+export const ReasonIcon2 = ({ className }: { className?: string }) => (
   <Icon
+    className={className}
     paths={[
       "M32 8 A24 24 0 1 1 31.9 8",
       "M32 18 A14 14 0 1 1 31.9 18",
@@ -141,8 +50,9 @@ export const ReasonIcon2 = () => (
   />
 );
 /** 理由3: まとめてお任せ(チェックの付いた一覧) */
-export const ReasonIcon3 = () => (
+export const ReasonIcon3 = ({ className }: { className?: string }) => (
   <Icon
+    className={className}
     paths={["M12 10 H52 V58 H12 Z", "M19 22 L23 26 L30 18", "M35 22 H45", "M19 36 L23 40 L30 32", "M35 36 H45", "M19 50 L23 54 L30 46", "M35 50 H45"]}
   />
 );
