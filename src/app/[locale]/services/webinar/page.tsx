@@ -99,21 +99,21 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 /** サービス概要 */
 const overview = {
   lead: ["企画は一緒に。", "集客と配信は、弊社が担います。"],
-  /** 役割分担。who: joint=共同 / client=クライアント / us=セールスボンド */
-  roles: [
-    { step: "企画", who: "joint", text: "クライアントと弊社で、ベストなテーマと内容を厳密にすり合わせます" },
-    { step: "集客", who: "us", text: "バイネームリストを中心に、SNSなども活用します" },
-    { step: "登壇", who: "client", text: "オンラインでご登壇いただきます" },
-    { step: "配信", who: "us", text: "当日の配信を担当します" },
-    { step: "納品", who: "us", text: "有効なリードのリストをお渡しします" },
-  ] as const,
+  rows: [
+    { label: "クライアント", text: "オンラインでご登壇" },
+    { label: "セールスボンド", text: "集客・配信" },
+    { label: "参加者", text: "AI・セキュリティに関心のある企業担当者" },
+    { label: "クライアントへ納品", text: "有効なリードのリスト" },
+  ],
 };
 
-const roleLabel = {
-  joint: "共同",
-  client: "クライアント",
-  us: "セールスボンド",
-} as const;
+/** 当日のタイムスケジュール(分)。時間配分は案件ごとに変えられる */
+const schedule = [
+  { label: "クライアント", note: "ご登壇（平均トーク時間）", min: 20, max: 30, tone: "wine" },
+  { label: "セキュリタウン（弊社）", note: "ご登壇", min: 20, max: 30, tone: "ink" },
+  { label: "オープニング・クロージング", note: "冒頭と締めくくり", min: 5, max: 5, tone: "gray" },
+] as const;
+const SCHEDULE_AXIS = 30;
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
 const cases = [
@@ -365,31 +365,88 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           <Reveal variant="fade" delay={200} className="mt-8 overflow-hidden md:mt-14">
             <OverviewScene className="mx-auto h-auto w-full max-w-[1000px]" />
           </Reveal>
-          {/* 役割分担の表 */}
-          <ol className="mx-auto mt-10 grid max-w-[1080px] border-l border-t border-ink/15 sm:grid-cols-2 md:mt-14 lg:grid-cols-5">
-            {overview.roles.map((r, i) => (
-              <li key={r.step} className="flex gap-4 border-b border-r border-ink/15 bg-white px-5 py-5 lg:flex-col lg:gap-0 lg:px-6 lg:py-7">
-                <span className="w-16 shrink-0 text-[1.75rem] font-black leading-none tracking-[0.06em] text-ink lg:w-auto">
-                  <span className="mb-2 block text-xs font-bold tracking-[0.2em] text-ink/40">STEP {i + 1}</span>
-                  {r.step}
-                </span>
-                <span className="flex flex-1 flex-col lg:mt-5">
-                  <span
-                    className={
-                      r.who === "joint"
-                        ? "self-start bg-brand-500 px-3 py-1 text-sm font-black text-white"
-                        : r.who === "client"
-                          ? "self-start border-2 border-brand-500 px-3 py-0.5 text-sm font-black text-brand-500"
-                          : "self-start bg-ink px-3 py-1 text-sm font-black text-white"
-                    }
-                  >
-                    {roleLabel[r.who]}
-                  </span>
-                  <span className="mt-3 text-base font-bold leading-[1.7] text-ink/80 [word-break:auto-phrase]">{r.text}</span>
+          {/* スマホでは吹き出しの代わりに番号つきの一覧 */}
+          <ol className="mt-8 grid gap-3 md:hidden">
+            {overview.rows.map((r, i) => (
+              <li key={r.label} className="flex items-start gap-4 border border-ink/10 bg-white px-4 py-4">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-500 text-base font-black text-white">{i + 1}</span>
+                <span>
+                  <span className="block text-sm font-bold text-brand-500">{r.label}</span>
+                  <span className="block text-base font-bold leading-[1.7] text-ink">{r.text}</span>
                 </span>
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      {/* タイムスケジュール(サービス概要の続き) */}
+      <section className="bg-white pb-20 pt-4 md:pb-28 md:pt-8">
+        <Container>
+          <Heading en="Schedule">当日のタイムスケジュール</Heading>
+          <Reveal variant="up">
+            <p className="mt-5 text-center text-base leading-[1.9] text-ink/75 [word-break:auto-phrase]">
+              クライアントと弊社がそれぞれ登壇する、<strong className="font-black text-ink">共催</strong>という形式になります。
+            </p>
+          </Reveal>
+          <Reveal variant="none" className="mx-auto mt-10 max-w-[960px] bg-[#F7F7F7] px-5 py-8 md:mt-12 md:px-10 md:py-10">
+            <figure>
+              <figcaption className="sr-only">
+                当日の時間配分。クライアント20〜30分、セキュリタウン（弊社）20〜30分、オープニング・クロージングで計5分。
+              </figcaption>
+              <ul className="space-y-7">
+                {schedule.map((r, i) => (
+                  <li key={r.label} className="md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-6">
+                    <p className="mb-2 md:mb-0">
+                      <span className="block text-base font-black text-ink">{r.label}</span>
+                      <span className="block text-sm text-ink/60">{r.note}</span>
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="relative h-9 flex-1 bg-white"
+                        title={`${r.label}：${r.min === r.max ? `計${r.min}分` : `${r.min}〜${r.max}分`}`}
+                      >
+                        {/* 下限まで濃く、上限までの幅は薄く */}
+                        <span
+                          className={`absolute inset-y-0 left-0 origin-left scale-x-0 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100 ${
+                            r.tone === "wine" ? "bg-brand-500" : r.tone === "ink" ? "bg-ink" : "bg-[#9A9A9A]"
+                          }`}
+                          style={{ width: `${(r.min / SCHEDULE_AXIS) * 100}%`, transitionDelay: `${i * 150}ms` }}
+                        />
+                        {r.max > r.min ? (
+                          <span
+                            className={`absolute inset-y-0 origin-left scale-x-0 border-l-2 border-white transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100 ${
+                              r.tone === "wine" ? "bg-brand-100" : "bg-[#C9C9C9]"
+                            }`}
+                            style={{
+                              left: `${(r.min / SCHEDULE_AXIS) * 100}%`,
+                              width: `${((r.max - r.min) / SCHEDULE_AXIS) * 100}%`,
+                              transitionDelay: `${i * 150 + 600}ms`,
+                            }}
+                          />
+                        ) : null}
+                      </div>
+                      <span className="w-[5.5rem] shrink-0 text-right text-lg font-black tabular-nums text-ink">
+                        {r.min === r.max ? `計${r.min}分` : `${r.min}〜${r.max}分`}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {/* 目盛り */}
+              <div aria-hidden="true" className="mt-4 md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:gap-6">
+                <span className="hidden md:block" />
+                <div className="mr-[6.25rem] flex justify-between border-t border-ink/15 pt-2 text-xs tabular-nums text-ink/50">
+                  {[0, 10, 20, 30].map((m) => (
+                    <span key={m}>{m}分</span>
+                  ))}
+                </div>
+              </div>
+            </figure>
+            <p className="mt-8 border-t border-ink/10 pt-5 text-sm leading-[1.8] text-ink/70">
+              ※グラフの濃い部分は短い場合、薄い部分は長い場合の時間です。<br />※時間配分は、内容に合わせてフレキシブルに変更できます。
+            </p>
+          </Reveal>
         </Container>
       </section>
 
@@ -498,18 +555,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </div>
             </Reveal>
           </div>
-          {/* こだわり: 完全審査制 */}
-          <Reveal variant="up" className="mt-6 flex flex-col gap-4 border-2 border-brand-500 bg-white px-6 py-6 md:flex-row md:items-center md:gap-8 md:px-10">
-            <p className="shrink-0 text-center md:text-left">
-              <span className="block text-xs font-bold tracking-[0.3em] text-brand-500">OUR POLICY</span>
-              <span className="mt-1 block text-2xl font-black tracking-[0.06em] text-ink">
-                毎月4社限定の<span className="text-brand-500">完全審査制</span>
-              </span>
-            </p>
-            <p className="border-t border-ink/10 pt-4 text-base leading-[1.9] text-ink/80 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-              参加者にとって価値のあるウェビナーをお届けするため、お申し込みいただいた企業様を審査したうえで、毎月4社まで受け付けています。
-            </p>
-          </Reveal>
           <div className="mt-12 flex justify-center">
             <ConsultButton />
           </div>
@@ -585,7 +630,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <p className="mt-6 inline-flex items-baseline gap-1 bg-brand-500 px-5 py-2 font-black text-white">
               <span className="text-base">毎月</span>
               <span className="text-3xl leading-none">4</span>
-              <span className="text-base">社限定・完全審査制で受付中</span>
+              <span className="text-base">社限定で受付中</span>
             </p>
             <h2 className="mx-auto mt-7 max-w-3xl text-[clamp(1.5rem,3vw,2.25rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
               {closing}
