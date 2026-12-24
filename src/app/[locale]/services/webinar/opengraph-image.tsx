@@ -7,14 +7,14 @@ import {
 } from "@/components/seo/OgImageTemplate";
 
 export const runtime = "edge";
-export const alt = "AI・DX・セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜成果報酬型ウェビナー開催サービス";
+export const alt = "AI・DX・セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜AI・セキュリティ商材向けリード獲得サービス";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 const content = {
   brand: "セールスボンド",
   headingSize: 54,
-  audience: "ウェビナー開催",
+  audience: "AI・セキュリティ商材向け",
   lines: [
     [{ t: "AI・DX・セキュリティに興味のある" }],
     [{ t: "企業担当者を、" }],

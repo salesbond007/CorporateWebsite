@@ -39,7 +39,7 @@ export function generateMetadata({
 /* ------------------------------------------------------------------ 原稿 */
 
 const fv = {
-  label: "成果報酬型ウェビナー開催サービス",
+  label: "AI・セキュリティ商材向け リード獲得サービス",
   description: "企画も集客も運営も、すべてお任せ。成果報酬型のウェビナー開催サービスです。",
   points: ["初期費用0円", "月額費用0円", "毎月4社限定"],
 };
@@ -167,13 +167,13 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           breadcrumbJsonLd([
             { name: "ホーム", url: localePath("/", locale) },
             { name: "サービス一覧", url: localePath("/services", locale) },
-            { name: "成果報酬型ウェビナー開催", url: localePath(PATH, locale) },
+            { name: "AI・セキュリティ商材向けリード獲得", url: localePath(PATH, locale) },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "成果報酬型ウェビナー開催サービス",
-            serviceType: "ウェビナー開催・リード獲得支援",
+            name: "AI・セキュリティ商材向けリード獲得サービス",
+            serviceType: "成果報酬型ウェビナーによるリード獲得支援",
             description: pageMeta.webinar.description,
             provider: { "@type": "Organization", name: site.name, url: site.url },
             areaServed: { "@type": "Country", name: "日本" },
@@ -212,7 +212,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               サービス一覧
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-ink/80">成果報酬型ウェビナー開催</span>
+            <span className="text-ink/80">AI・セキュリティ商材向けリード獲得</span>
           </nav>
 
           <p className="mt-12 inline-block border border-brand-500 px-3 py-1.5 text-sm font-bold tracking-[0.12em] text-brand-500 md:mt-16">

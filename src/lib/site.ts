@@ -263,11 +263,11 @@ export const eventCategory: Service = {
     {
       slug: "webinar",
       number: "01",
-      title: "成果報酬型ウェビナー開催",
+      title: "AI・セキュリティ商材向けリード獲得",
       href: "/services/webinar",
-      subtitle: "Webinar",
+      subtitle: "Lead Generation",
       summary:
-        "企画も集客も運営も、すべてお任せ。AI・DX・セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する成果報酬型のウェビナー開催サービスです。",
+        "企画も集客も運営も、すべてお任せ。AI・DX・セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型ウェビナーによるリード獲得サービスです。",
       features: [],
     },
   ],
