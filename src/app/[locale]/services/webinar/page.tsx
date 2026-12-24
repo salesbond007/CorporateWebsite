@@ -357,7 +357,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             {overview.lead[1]}
           </Heading>
           <Reveal variant="fade" delay={200} className="mt-8 overflow-hidden md:mt-14">
-            <OverviewScene className="-ml-[14%] h-auto w-[128%] max-w-none md:mx-auto md:w-full md:max-w-[1000px]" />
+            <OverviewScene className="mx-auto h-auto w-full max-w-[1000px]" />
           </Reveal>
           {/* スマホでは吹き出しの代わりに番号つきの一覧 */}
           <ol className="mt-8 grid gap-3 md:hidden">
