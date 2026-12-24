@@ -36,8 +36,8 @@ export function HeroBackground({ haze = "light" }: { haze?: "light" | "strong" }
           )}
         />
       ))}
-      {/* 白いもや */}
-      <div className={cn("absolute inset-0", haze === "light" ? "bg-white/[0.42]" : "bg-white/[0.66]")} />
+      {/* 白いもや。スマホは文字が写真に重なるので濃くする */}
+      <div className={cn("absolute inset-0", haze === "light" ? "bg-white/[0.68] md:bg-white/[0.42]" : "bg-white/[0.78] md:bg-white/[0.66]")} />
     </div>
   );
 }

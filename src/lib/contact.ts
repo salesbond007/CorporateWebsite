@@ -201,7 +201,7 @@ export const webSecurityDiagnosisSchema = z.object({
 export const serviceLeadServices = {
   advisory: "顧問・COO紹介",
   ciso: "情報セキュリティ顧問",
-  webinar: "リード獲得ウェビナー",
+  webinar: "リード獲得（イベント事業）",
 } as const;
 
 export type ServiceLeadService = keyof typeof serviceLeadServices;
