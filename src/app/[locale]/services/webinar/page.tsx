@@ -247,7 +247,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                   「セミナー施策」で、
                 </Reveal>
                 <Reveal as="span" variant="up" delay={100} className="block text-[clamp(1.5rem,3vw,2.5rem)] [word-break:auto-phrase]">
-                  AI・DX・セキュリティに興味のある
+                  AI/セキュリティに興味のある
                   <br className="hidden md:block" />
                   企業担当者を、
                 </Reveal>

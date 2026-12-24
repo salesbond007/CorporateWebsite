@@ -267,7 +267,7 @@ export const eventCategory: Service = {
       href: "/services/webinar",
       subtitle: "Lead Generation",
       summary:
-        "企画も集客も運営も、すべてお任せ。AI・DX・セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型ウェビナーによるリード獲得サービスです。",
+        "企画も集客も運営も、すべてお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型ウェビナーによるリード獲得サービスです。",
       features: [],
     },
   ],
