@@ -201,6 +201,7 @@ export const webSecurityDiagnosisSchema = z.object({
 export const serviceLeadServices = {
   advisory: "顧問・COO紹介",
   ciso: "情報セキュリティ顧問",
+  webinar: "リード獲得ウェビナー",
 } as const;
 
 export type ServiceLeadService = keyof typeof serviceLeadServices;
@@ -211,7 +212,7 @@ export type ServiceLeadService = keyof typeof serviceLeadServices;
  */
 export const serviceLeadSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")),
-  service: z.enum(["advisory", "ciso"]),
+  service: z.enum(["advisory", "ciso", "webinar"]),
   company: z.string().trim().min(1, "会社名を入力してください").max(200),
   department: z.string().trim().max(200).optional().or(z.literal("")),
   name: z.string().trim().min(1, "お名前を入力してください").max(100),

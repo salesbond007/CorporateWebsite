@@ -237,6 +237,11 @@ function serviceLabel(data: Record<string, unknown>): string {
   return serviceLeadServices[key] ?? "お問い合わせ";
 }
 
+/** 簡易LPのフォームの種類。リード獲得ウェビナーLPは資料請求、それ以外は無料相談 */
+function serviceAction(data: Record<string, unknown>): string {
+  return data.service === "webinar" ? "資料請求" : "無料相談のお申し込み";
+}
+
 function humanize(key: string, value: unknown): string {
   if (Array.isArray(value)) {
     const map = enumLabels[key];
@@ -270,7 +275,7 @@ function renderHtml(type: ContactFormType, data: Record<string, unknown>) {
       : type === "apokomi_lead"
         ? "【アポコミ】無料相談・見積もり依頼"
         : type === "service_lead"
-          ? `【${serviceLabel(data)}】無料相談のお申し込み`
+          ? `【${serviceLabel(data)}】${serviceAction(data)}`
           : type === "ai_check"
             ? `【${aiBrand(data)}】${aiCheckLabel(data)}`
             : type === "web_security_diagnosis"
@@ -353,7 +358,7 @@ export async function POST(req: Request) {
     type === "apokomi_lead"
       ? "【アポコミ】無料相談・見積もり依頼"
       : type === "service_lead"
-        ? `【${serviceLabel(parsed.data as Record<string, unknown>)}】無料相談のお申し込み`
+        ? `【${serviceLabel(parsed.data as Record<string, unknown>)}】${serviceAction(parsed.data as Record<string, unknown>)}`
         : type === "ai_check"
           ? `【${aiBrand(parsed.data as Record<string, unknown>)}】${aiCheckLabel(parsed.data as Record<string, unknown>)}`
           : type === "web_security_diagnosis"
@@ -467,7 +472,7 @@ ${addressee} 様
 お世話になっております。
 セールスボンド株式会社でございます。
 
-この度は「${serviceLabel(parsed.data as Record<string, unknown>)}」の無料相談にお申し込みいただき、誠にありがとうございます。
+この度は「${serviceLabel(parsed.data as Record<string, unknown>)}」の${(parsed.data as { service?: string }).service === "webinar" ? "資料をご請求いただき" : "無料相談にお申し込みいただき"}、誠にありがとうございます。
 
 いただいた内容を確認のうえ、担当者より2営業日以内にご連絡いたします。今しばらくお待ちくださいますようお願いいたします。
 
