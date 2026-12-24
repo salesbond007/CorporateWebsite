@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
-import { DocRequestForm } from "@/components/webinar/DocRequestForm";
 import { OverviewScene } from "@/components/webinar/OverviewScene";
 import { ProblemIllust } from "@/components/webinar/ProblemIllust";
 import { ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
@@ -46,7 +45,6 @@ export function generateMetadata({
 /* ------------------------------------------------------------------ 原稿 */
 
 const fv = {
-  label: "AI・セキュリティ商材向け リード獲得サービス",
   description: "企画も集客も運営も、すべてお任せ。成果報酬型のウェビナー開催サービスです。",
 };
 
@@ -264,14 +262,9 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <span className="text-ink/80">AI・セキュリティ商材向けリード獲得</span>
           </nav>
 
-          <div className="mt-10 grid items-start gap-12 md:mt-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-10">
+          <div className="mt-10 md:mt-14">
             <div>
-              <Reveal variant="fade">
-                <p className="inline-block border border-brand-500 px-3 py-1.5 text-sm font-bold tracking-[0.12em] text-brand-500">
-                  {fv.label}
-                </p>
-              </Reveal>
-              <h1 className="mt-6 font-black leading-[1.45] tracking-[0.03em] text-ink">
+              <h1 className="font-black leading-[1.45] tracking-[0.03em] text-ink">
                 <Reveal as="span" variant="up" delay={50} className="mb-4 block text-[clamp(1.75rem,3.4vw,2.75rem)]">
                   <span className="bg-brand-500 px-3 py-1 text-white [box-decoration-break:clone]">ウェビナー施策</span>
                   <span className="ml-1">で、</span>
@@ -284,7 +277,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 <Reveal as="span" variant="none" delay={300} className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[clamp(1.5rem,3vw,2.5rem)]">
                   <span className="translate-y-6 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">1リード</span>
                   <span className="relative inline-block translate-y-10 opacity-0 transition-all delay-200 duration-1000 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
-                    <Price className="text-[clamp(4rem,6.6vw,5rem)] leading-none" />
+                    <Price className="text-[clamp(4rem,9vw,6.5rem)] leading-none" />
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-2 left-0 h-[6px] w-full origin-left scale-x-0 bg-brand-500/20 transition-transform delay-[900ms] duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100"
@@ -306,17 +299,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </div>
             </div>
 
-            {/* 資料請求フォーム */}
-            <div id="document" className="scroll-mt-24">
-            <Reveal variant="up" delay={300} className="border-t-[6px] border-brand-500 bg-white px-6 pb-8 pt-7 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] md:px-8">
-              <p className="text-center text-sm font-bold tracking-[0.12em] text-brand-500">無料でお送りします</p>
-              <h2 className="mt-1 text-center text-2xl font-black tracking-[0.04em] text-ink">サービス資料のご請求</h2>
-              <p className="mt-2 text-center text-base text-ink/70">料金や開催の流れをまとめた資料です。</p>
-              <div className="mt-6">
-                <DocRequestForm privacyHref={localePath("/privacy", locale)} />
-              </div>
-            </Reveal>
-            </div>
           </div>
         </Container>
         {/* 下端の斜めの帯 */}
@@ -570,12 +552,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             </ul>
             <div className="mx-auto mt-10 flex max-w-4xl flex-col items-stretch justify-center gap-4 lg:flex-row">
               <ConsultButton locale={locale} />
-              <a
-                href="#document"
-                className="inline-flex h-20 w-full items-center justify-center border-2 border-brand-500 bg-white px-10 text-xl font-black tracking-[0.08em] text-brand-500 hover:bg-brand-50 md:h-24 lg:w-auto lg:min-w-[20rem]"
-              >
-                資料を請求する
-              </a>
             </div>
           </Reveal>
         </Container>
