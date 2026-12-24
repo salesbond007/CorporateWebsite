@@ -17,6 +17,12 @@ type Props = {
   topics: string[];
   /** プライバシーポリシーへのリンク(ロケール付き) */
   privacyHref: string;
+  /** 角を丸めず、ボタンに動きを付けない見た目にする(リード獲得LP) */
+  square?: boolean;
+  /** 選ばなくても決まっているお問い合わせ項目。入力欄の代わりに表示する */
+  fixedService?: string;
+  /** 送信ボタンの文言 */
+  submitLabel?: string;
 };
 
 /** アクセントカラーごとのクラス(Tailwindが検出できるよう、文字列をそのまま書く) */
@@ -59,17 +65,21 @@ function Label({
   text,
   required,
   accent,
+  square,
 }: {
   text: string;
   required?: boolean;
   accent: Accent;
+  square?: boolean;
 }) {
   return (
     <span className="mb-2 flex items-center gap-2 text-sm font-bold text-ink">
       {text}
       <span
         className={cn(
-          "rounded px-1.5 py-0.5 text-[10px] font-bold",
+          square
+            ? "px-1.5 py-0.5 text-[11px] font-bold"
+            : "rounded px-1.5 py-0.5 text-[10px] font-bold",
           required
             ? cn(tone[accent].solid, "text-white")
             : "bg-[#EFE9E4] text-ink/60",
@@ -87,10 +97,14 @@ export function ServiceLeadForm({
   accent,
   topics,
   privacyHref,
+  square = false,
+  fixedService,
+  submitLabel = "無料相談を申し込む",
 }: Props) {
   const t = tone[accent];
   const inputClass = cn(
-    "w-full rounded-lg border border-[#E7DED7] bg-white px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/35 focus:ring-4",
+    "w-full border bg-white px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/35 focus:ring-4",
+    square ? "rounded-none border-ink/20" : "rounded-lg border-[#E7DED7]",
     t.focus,
   );
 
@@ -171,7 +185,13 @@ export function ServiceLeadForm({
 
   if (sent) {
     return (
-      <div className="rounded-2xl bg-white p-10 text-center" role="status">
+      <div
+        className={cn(
+          "bg-white p-10 text-center",
+          square ? "rounded-none" : "rounded-2xl",
+        )}
+        role="status"
+      >
         <div
           className={cn(
             "mx-auto grid h-14 w-14 place-items-center rounded-full",
@@ -207,9 +227,24 @@ export function ServiceLeadForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
+      {fixedService ? (
+        <div>
+          <span className="mb-2 block text-sm font-bold text-ink">
+            お問い合わせ項目
+          </span>
+          <p
+            className={cn(
+              "border-l-4 border-brand-500 px-4 py-3 text-base font-bold text-ink",
+              t.soft,
+            )}
+          >
+            {fixedService}
+          </p>
+        </div>
+      ) : null}
       <div className="grid gap-6 md:grid-cols-2">
         <label className="block">
-          <Label text="会社名" required accent={accent} />
+          <Label square={square} text="会社名" required accent={accent} />
           <input
             name="company"
             type="text"
@@ -221,7 +256,7 @@ export function ServiceLeadForm({
           />
         </label>
         <label className="block">
-          <Label text="部署・役職" accent={accent} />
+          <Label square={square} text="部署・役職" accent={accent} />
           <input
             name="department"
             type="text"
@@ -233,7 +268,7 @@ export function ServiceLeadForm({
           />
         </label>
         <label className="block">
-          <Label text="お名前" required accent={accent} />
+          <Label square={square} text="お名前" required accent={accent} />
           <input
             name="name"
             type="text"
@@ -245,7 +280,12 @@ export function ServiceLeadForm({
           />
         </label>
         <label className="block">
-          <Label text="メールアドレス" required accent={accent} />
+          <Label
+            square={square}
+            text="メールアドレス"
+            required
+            accent={accent}
+          />
           <input
             name="email"
             type="email"
@@ -257,7 +297,7 @@ export function ServiceLeadForm({
           />
         </label>
         <label className="block md:col-span-2">
-          <Label text="電話番号" required accent={accent} />
+          <Label square={square} text="電話番号" required accent={accent} />
           <input
             name="phone"
             type="tel"
@@ -270,36 +310,42 @@ export function ServiceLeadForm({
         </label>
       </div>
 
-      <fieldset>
-        <legend>
-          <Label text="ご相談テーマ（複数選択可）" accent={accent} />
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {topics.map((topic) => {
-            const on = selected.includes(topic);
-            return (
-              <button
-                key={topic}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle(topic)}
-                className={cn(
-                  "rounded-full border px-4 py-2 text-sm font-bold transition",
-                  on
-                    ? t.pillOn
-                    : cn("border-[#E7DED7] bg-white text-ink", t.pillHover),
-                )}
-              >
-                {on ? "✓ " : ""}
-                {topic}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
+      {topics.length > 0 ? (
+        <fieldset>
+          <legend>
+            <Label
+              square={square}
+              text="ご相談テーマ（複数選択可）"
+              accent={accent}
+            />
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {topics.map((topic) => {
+              const on = selected.includes(topic);
+              return (
+                <button
+                  key={topic}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggle(topic)}
+                  className={cn(
+                    "rounded-full border px-4 py-2 text-sm font-bold transition",
+                    on
+                      ? t.pillOn
+                      : cn("border-[#E7DED7] bg-white text-ink", t.pillHover),
+                  )}
+                >
+                  {on ? "✓ " : ""}
+                  {topic}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : null}
 
       <label className="block">
-        <Label text="ご相談内容" accent={accent} />
+        <Label square={square} text="ご相談内容" accent={accent} />
         <textarea
           name="message"
           rows={5}
@@ -322,7 +368,11 @@ export function ServiceLeadForm({
       />
 
       <label
-        className={cn("flex items-start gap-3 rounded-lg p-4 text-sm", t.soft)}
+        className={cn(
+          "flex items-start gap-3 p-4 text-sm",
+          square ? "rounded-none" : "rounded-lg",
+          t.soft,
+        )}
       >
         <input
           type="checkbox"
@@ -341,7 +391,9 @@ export function ServiceLeadForm({
           に同意します
           <span
             className={cn(
-              "ml-2 rounded px-1.5 py-0.5 text-[10px] font-bold text-white",
+              square
+                ? "ml-2 inline-block whitespace-nowrap px-1.5 py-0.5 text-[11px] font-bold text-white"
+                : "ml-2 rounded px-1.5 py-0.5 text-[10px] font-bold text-white",
               t.solid,
             )}
           >
@@ -363,14 +415,19 @@ export function ServiceLeadForm({
         type="submit"
         disabled={sending}
         className={cn(
-          "group flex h-16 w-full items-center justify-center gap-2 rounded-xl text-base font-black text-white transition hover:-translate-y-0.5 disabled:opacity-60",
+          "group flex w-full items-center justify-center gap-2 font-black text-white disabled:opacity-60",
+          square
+            ? "h-20 rounded-none text-xl tracking-[0.1em]"
+            : cn(
+                "h-16 rounded-xl text-base transition hover:-translate-y-0.5",
+                t.shadow,
+              ),
           t.solid,
           t.hover,
-          t.shadow,
         )}
       >
-        {sending ? "送信中..." : "無料相談を申し込む"}
-        {sending ? null : (
+        {sending ? "送信中..." : submitLabel}
+        {sending || square ? null : (
           <span
             aria-hidden="true"
             className="transition-transform group-hover:translate-x-1"

@@ -237,7 +237,7 @@ function serviceLabel(data: Record<string, unknown>): string {
   return serviceLeadServices[key] ?? "お問い合わせ";
 }
 
-/** 簡易LPのフォームの種類。リード獲得ウェビナーLPは資料請求、それ以外は無料相談 */
+/** 簡易LPのフォームの種類。リード獲得(イベント事業)LPは資料請求、それ以外は無料相談 */
 function serviceAction(data: Record<string, unknown>): string {
   return data.service === "webinar" ? "資料請求" : "無料相談のお申し込み";
 }

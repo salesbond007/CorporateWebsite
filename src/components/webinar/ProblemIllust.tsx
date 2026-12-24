@@ -109,7 +109,7 @@ function MiniPerson({ x, y, color }: { x: number; y: number; color: string }) {
 
 const FLOOR = 190;
 
-export function ProblemIllust({ kind, className }: { kind: 1 | 2 | 3 | 4; className?: string }) {
+export function ProblemIllust({ kind, className }: { kind: 1 | 2 | 3; className?: string }) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true" className={className}>
       <ellipse cx={100} cy={FLOOR + 2} rx={88} ry={5} fill={LIGHT} />
@@ -158,41 +158,30 @@ export function ProblemIllust({ kind, className }: { kind: 1 | 2 | 3 | 4; classN
 
       {kind === 3 ? (
         <>
-          {/* 自社セミナーに人が集まらない: スクリーンと空いた椅子 */}
-          <rect x={96} y={10} width={96} height={40} fill="#FFFFFF" stroke={GRAY} strokeWidth={3} />
-          <rect x={96} y={10} width={96} height={9} fill={WINE} />
-          <path d="M106 30 H150 M106 39 H170" stroke={LIGHT} strokeWidth={4} />
-          <Chair x={22} y={FLOOR} />
-          <Chair x={52} y={FLOOR} />
-          <Chair x={82} y={FLOOR} />
-          <g fill={GRAY}>
-            <circle cx={36} cy={112} r={2.5} />
-            <circle cx={46} cy={112} r={2.5} />
-            <circle cx={56} cy={112} r={2.5} />
+          {/* ウェビナーで、ブランディングとリード獲得をしたい: 配信画面から広がる */}
+          <rect x={92} y={18} width={100} height={66} fill="#FFFFFF" stroke={GRAY} strokeWidth={3} />
+          <rect x={92} y={18} width={100} height={10} fill={WINE} />
+          <circle cx={182} cy={23} r={2.5} fill="#FFFFFF" />
+          {/* ブランドを表す星 */}
+          <path
+            d="M142 36 L147 47 L159 48 L150 56 L153 68 L142 62 L131 68 L134 56 L125 48 L137 47 Z"
+            fill={WINE}
+          />
+          <path d="M130 88 L126 98 M154 88 L158 98" stroke={GRAY} strokeWidth={3} />
+          {/* 画面から参加者へ広がる線 */}
+          <g fill="none" stroke={WINE_SOFT} strokeWidth={2.5} strokeDasharray="4 4">
+            <path d="M142 100 L116 128" />
+            <path d="M142 100 L146 128" />
+            <path d="M142 100 L176 128" />
           </g>
-          <Person x={160} y={FLOOR} flip woman left="hip" right="forward" scale={0.92} />
-        </>
-      ) : null}
-
-      {kind === 4 ? (
-        <>
-          {/* 個人や対象外の人が多い: 虫めがねで選別 */}
-          <MiniPerson x={146} y={128} color={WINE} />
-          <MiniPerson x={176} y={128} color={GRAY} />
-          <MiniPerson x={131} y={170} color={GRAY} />
-          <MiniPerson x={161} y={170} color={WINE} />
-          <MiniPerson x={190} y={170} color={GRAY} />
-          <g stroke={INK} strokeWidth={2.5} strokeLinecap="round">
-            <path d="M182 90 l8 8 M190 90 l-8 8" />
-            <path d="M137 132 l8 8 M145 132 l-8 8" />
-            <path d="M196 132 l-8 8 M188 132 l8 8" />
+          <MiniPerson x={116} y={162} color={WINE} />
+          <MiniPerson x={146} y={162} color={WINE} />
+          <MiniPerson x={176} y={162} color={WINE} />
+          {/* ひらめき */}
+          <g stroke={WINE} strokeWidth={2.5} strokeLinecap="round">
+            <path d="M60 30 v-8 M46 36 l-6 -6 M74 36 l6 -6" />
           </g>
-          {/* 虫めがね */}
-          <g>
-            <path d="M112 78 L122 66" stroke={INK} strokeWidth={6} strokeLinecap="round" />
-            <circle cx={132} cy={55} r={14} fill="#FFFFFF" stroke={INK} strokeWidth={4} />
-          </g>
-          <Person x={52} y={FLOOR} woman left="hip" right="forward" />
+          <Person x={60} y={FLOOR} woman left="hip" right="up" />
         </>
       ) : null}
     </svg>
