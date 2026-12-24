@@ -292,6 +292,11 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                   <li className="flex items-center border-[3px] border-brand-500 bg-white px-5 py-3 text-[1.6rem] font-black leading-none tracking-[0.06em] text-brand-500 md:px-7 md:py-4 md:text-[2.25rem]">
                     成果報酬
                   </li>
+                  <li className="flex items-baseline gap-1 border-[3px] border-brand-500 bg-white px-5 py-3 font-black leading-none text-brand-500 md:px-7 md:py-4">
+                    <span className="text-lg md:text-2xl">毎月</span>
+                    <span className="text-[2.25rem] md:text-[3.25rem]">4</span>
+                    <span className="text-lg md:text-2xl">社限定</span>
+                  </li>
                 </ul>
               </Reveal>
 
@@ -544,13 +549,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <h2 className="mx-auto mt-7 max-w-3xl text-[clamp(1.5rem,3vw,2.25rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
               {closing}
             </h2>
-            <ul className="mt-7 flex flex-wrap justify-center gap-2">
-              {["初期費用0円", "月額費用0円", "1リード5,000円〜"].map((p) => (
-                <li key={p} className="border border-ink/15 bg-white px-4 py-2 text-base font-bold text-ink">
-                  {p}
-                </li>
-              ))}
-            </ul>
             <div className="mx-auto mt-10 flex max-w-4xl flex-col items-stretch justify-center gap-4 lg:flex-row">
               <ConsultButton locale={locale} />
             </div>
