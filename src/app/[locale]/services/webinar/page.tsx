@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
-import { CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
+import { CoHostDiagram, CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -83,12 +83,12 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 /** サービス概要 */
 const overview = {
   lead: "御社の商材に合わせたテーマで、弊社と御社の共催セミナーを開催します。AI・セキュリティに関心のある企業担当者を集め、申込者のリストを御社にお渡しします。お支払いは、有効なリードの分だけです。",
-  roles: [
-    { label: "御社", who: "ご登壇", items: ["企画の打ち合わせ", "セミナーでのご登壇"] },
-    { label: "セールスボンド", who: "企画・集客・運営", items: ["テーマと構成の設計", "告知ページの作成とご案内", "当日の司会と配信"] },
-    { label: "御社へ", who: "リストの納品", items: ["対象外を除いたリスト", "件数分だけご請求"] },
-  ],
-  included: ["企画", "集客", "当日の運営", "リストの納品"],
+  client: { label: "御社にお願いすること", title: "この2つだけ", items: ["企画の打ち合わせ", "セミナーでのご登壇"] },
+  us: {
+    label: "セールスボンドが担当すること",
+    title: "企画・集客・運営・納品",
+    items: ["テーマと構成の設計", "告知ページの作成とご案内", "当日の司会と配信", "リストの納品"],
+  },
 };
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
@@ -328,50 +328,61 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           <Heading en="Service">サービス概要</Heading>
           <p className="mt-8 max-w-3xl text-[17px] leading-[2] text-ink/80 md:text-lg">{overview.lead}</p>
 
-          <Reveal variant="none" className="mt-12 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:gap-5">
-            {overview.roles.map((role, i) => (
-              <Fragment key={role.who}>
-                <div
-                  style={{ transitionDelay: `${i * 250}ms` }}
-                  className={`flex translate-y-4 flex-col px-6 py-7 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100 md:px-8 ${
-                    i === 1 ? "bg-brand-500 text-white" : "border border-ink/15 bg-white text-ink"
-                  }`}
-                >
-                  <p className={`text-sm font-bold tracking-[0.12em] ${i === 1 ? "text-white/75" : "text-brand-500"}`}>{role.label}</p>
-                  <p className="mt-2 text-2xl font-black tracking-[0.04em]">{role.who}</p>
-                  <ul className="mt-5 space-y-2">
-                    {role.items.map((it) => (
-                      <li key={it} className={`flex gap-3 text-base leading-[1.8] ${i === 1 ? "text-white/90" : "text-ink/80"}`}>
-                        <span aria-hidden="true" className={`mt-[0.75em] h-1.5 w-1.5 shrink-0 ${i === 1 ? "bg-white" : "bg-brand-500"}`} />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {i < overview.roles.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    style={{ transitionDelay: `${i * 250 + 150}ms` }}
-                    className="flex items-center justify-center text-brand-500 opacity-0 transition-opacity duration-500 group-data-[visible=true]/reveal:opacity-100"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-7 w-7 rotate-90 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth={2.4}>
-                      <path d="M4 12h15M13 6l6 6-6 6" />
+          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
+            {/* 仕組みの図 */}
+            <Reveal variant="fade" className="flex flex-col bg-[#F7F7F7] px-1 pb-5 pt-6 md:px-8 md:pb-6 md:pt-8">
+              <p className="px-4 text-sm font-bold tracking-[0.12em] text-brand-500 md:px-0">共催セミナーの仕組み</p>
+              <CoHostDiagram className="mx-auto mt-4 h-auto w-full max-w-[480px]" />
+            </Reveal>
+
+            {/* 役割分担 */}
+            <div className="flex flex-col gap-5">
+              <Reveal variant="up" className="border border-ink/15 bg-white px-6 py-7 md:px-8">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-brand-500 text-brand-500">
+                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" />
+                      <path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" />
                     </svg>
                   </span>
-                ) : null}
-              </Fragment>
-            ))}
-          </Reveal>
+                  <div>
+                    <p className="text-sm font-bold tracking-[0.12em] text-brand-500">{overview.client.label}</p>
+                    <p className="text-xl font-black tracking-[0.04em] text-ink">{overview.client.title}</p>
+                  </div>
+                </div>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {overview.client.items.map((it) => (
+                    <li key={it} className="flex items-center gap-3 bg-[#F7F7F7] px-4 py-3 text-base font-bold text-ink">
+                      <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-brand-500" />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
 
-          <div className="mt-10 border-t border-ink/10 pt-8">
-            <p className="text-base font-black tracking-[0.06em] text-ink">サービスに含まれるもの</p>
-            <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-              {overview.included.map((x) => (
-                <li key={x} className="flex items-center justify-center border border-ink/15 bg-[#F7F7F7] px-3 py-4 text-center text-base font-bold text-ink">
-                  {x}
-                </li>
-              ))}
-            </ul>
+              <Reveal variant="up" delay={150} className="flex-1 bg-brand-500 px-6 py-7 text-white md:px-8">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-brand-500">
+                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path d="M4 6h16M4 12h16M4 18h10" />
+                      <path d="M16 17l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold tracking-[0.12em] text-white/75">{overview.us.label}</p>
+                    <p className="text-xl font-black tracking-[0.04em]">{overview.us.title}</p>
+                  </div>
+                </div>
+                <ul className="mt-5 grid gap-3">
+                  {overview.us.items.map((it, i) => (
+                    <li key={it} className="flex items-center gap-4 bg-white/10 px-5 py-4 text-base font-bold md:text-[17px]">
+                      <span className="text-sm font-black tabular-nums text-white/60">{String(i + 1).padStart(2, "0")}</span>
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>
