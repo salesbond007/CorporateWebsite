@@ -19,7 +19,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 const PATH = "/services/webinar";
 
 /**
- * 「無料で相談する」ボタン(ファーストビュー・料金・お問い合わせの3か所)のリンク先。
+ * 「資料請求」ボタン(ファーストビュー・料金・お問い合わせの3か所)のリンク先。
  * 相談フォームのURLが決まったら、ここに入れる(例: "https://forms.example.com/xxxx")。
  * 空のあいだは、サイトのお問い合わせページへつなぐ。
  */
@@ -161,7 +161,7 @@ function ConsultButton({ locale }: { locale: Locale }) {
       href={consultHref(locale)}
       className="inline-flex h-20 w-full items-center justify-center gap-5 bg-brand-500 px-12 text-xl font-black tracking-[0.1em] text-white hover:bg-brand-600 sm:w-auto sm:min-w-[26rem] md:h-24 md:min-w-[30rem] md:text-2xl"
     >
-      無料で相談する
+      資料請求
       <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-500 md:h-9 md:w-9">
         <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.6}>
           <path d="M6 3l5 5-5 5" />
