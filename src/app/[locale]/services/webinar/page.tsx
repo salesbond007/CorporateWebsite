@@ -72,14 +72,17 @@ const reasons = [
   {
     title: "お支払いは、有効なリードの分だけ",
     body: "個人、フリーランス、フリーアドレスの申込は請求しません。",
+    key: { label: "ご請求の対象", value: "有効なリードのみ" },
   },
   {
-    title: "AI・DX・セキュリティに興味のある担当者に絞って集客",
-    body: "テーマを絞って開催し、関心のある企業担当者を集めます。",
+    title: "1万社以上のバイネームリストにアプローチ",
+    body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストにご案内します。",
+    key: { label: "アプローチ先", value: "1万社以上" },
   },
   {
     title: "企画から運営まで、まとめてお任せ",
     body: "御社にお願いするのは、企画の打ち合わせとご登壇だけです。",
+    key: { label: "御社のご負担", value: "ご登壇だけ" },
   },
 ];
 
@@ -283,19 +286,19 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </Reveal>
               </h1>
               <Reveal variant="up" delay={500}>
-                <ul className="mt-8 flex flex-wrap gap-3">
-                  <li className="flex items-baseline gap-2 bg-brand-500 px-5 py-3 font-black text-white md:px-7 md:py-4">
-                    <span className="text-lg md:text-2xl">初期費用</span>
-                    <span className="text-[2.25rem] leading-none md:text-[3.25rem]">0</span>
-                    <span className="text-lg md:text-2xl">円</span>
+                <ul className="mt-8 grid grid-cols-[1fr_1.2fr_1fr] gap-2 sm:flex sm:flex-wrap sm:gap-3">
+                  <li className="flex items-baseline justify-center gap-0.5 whitespace-nowrap border-[3px] border-brand-500 bg-white px-1 py-3 font-black leading-none text-brand-500 sm:gap-2 sm:px-5 md:px-7 md:py-4">
+                    <span className="text-[11px] sm:text-lg md:text-2xl">初期費用</span>
+                    <span className="text-[1.6rem] sm:text-[2.25rem] md:text-[3.25rem]">0</span>
+                    <span className="text-xs sm:text-lg md:text-2xl">円</span>
                   </li>
-                  <li className="flex items-center border-[3px] border-brand-500 bg-white px-5 py-3 text-[1.6rem] font-black leading-none tracking-[0.06em] text-brand-500 md:px-7 md:py-4 md:text-[2.25rem]">
-                    成果報酬
+                  <li className="flex items-center justify-center border-[3px] border-brand-500 bg-white px-1 whitespace-nowrap py-3 text-[0.9rem] font-black leading-none tracking-[0.02em] text-brand-500 sm:px-5 sm:text-[1.6rem] md:px-7 md:py-4 md:text-[2.25rem]">
+                    完全成果報酬
                   </li>
-                  <li className="flex items-baseline gap-1 border-[3px] border-brand-500 bg-white px-5 py-3 font-black leading-none text-brand-500 md:px-7 md:py-4">
-                    <span className="text-lg md:text-2xl">毎月</span>
-                    <span className="text-[2.25rem] md:text-[3.25rem]">4</span>
-                    <span className="text-lg md:text-2xl">社限定</span>
+                  <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 font-black leading-none text-brand-500 sm:gap-1 sm:px-5 md:px-7 md:py-4">
+                    <span className="text-xs sm:text-lg md:text-2xl">毎月</span>
+                    <span className="text-[1.6rem] sm:text-[2.25rem] md:text-[3.25rem]">4</span>
+                    <span className="text-xs sm:text-lg md:text-2xl">社限定</span>
                   </li>
                 </ul>
               </Reveal>
@@ -381,23 +384,45 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 3. 選ばれる3つの理由 */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section className="relative isolate overflow-hidden bg-[#F7F7F7] py-20 md:py-32">
+        {/* 背景の大きな文字 */}
+        <p aria-hidden="true" className="pointer-events-none absolute -top-4 left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[clamp(5rem,16vw,14rem)] font-black leading-none tracking-[0.04em] text-ink/[0.03]">
+          REASONS
+        </p>
         <Container>
           <Heading en="Reasons">選ばれる3つの理由</Heading>
-          <ol className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3 lg:gap-8">
+          <ol className="mt-14 space-y-8 md:mt-20 md:space-y-12">
             {reasons.map((r, i) => {
               const Icon = reasonIcons[i];
+              const reverse = i % 2 === 1;
               return (
                 <li key={r.title}>
-                  <Reveal variant="up" delay={i * 140} className="flex h-full flex-col items-center border-t-[6px] border-brand-500 bg-white px-7 pb-14 pt-12 text-center md:min-h-[34rem] md:px-8">
-                    <p className="text-sm font-bold tracking-[0.24em] text-brand-500">REASON</p>
-                    <p className="mt-1 text-6xl font-black tabular-nums leading-none text-brand-500">{String(i + 1).padStart(2, "0")}</p>
-                    <span className="mt-9 grid h-36 w-36 place-items-center rounded-full bg-[#F7F7F7]">
-                      <Icon className="h-20 w-20" />
-                    </span>
-                    <h3 className="mt-9 text-[1.4rem] font-black leading-[1.6] tracking-[0.03em] text-ink [word-break:auto-phrase]">{r.title}</h3>
-                    <span aria-hidden="true" className="mt-6 h-[3px] w-10 bg-brand-500" />
-                    <p className="mt-6 text-[17px] leading-[2] text-ink/75">{r.body}</p>
+                  <Reveal
+                    variant={reverse ? "right" : "left"}
+                    className={`grid overflow-hidden bg-white ${reverse ? "md:grid-cols-[minmax(0,0.58fr)_minmax(0,0.42fr)] md:[&>*:first-child]:order-2" : "md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]"}`}
+                  >
+                    {/* 数字と要点 */}
+                    <div className="relative flex flex-col justify-between gap-8 bg-brand-500 px-7 py-8 text-white md:min-h-[19rem] md:px-10 md:py-10">
+                      <div className="flex items-start justify-between">
+                        <p className="leading-none">
+                          <span className="block text-xs font-bold tracking-[0.3em] text-white/70">REASON</span>
+                          <span className="mt-2 block text-[4.5rem] font-black tabular-nums md:text-[6rem]">{String(i + 1).padStart(2, "0")}</span>
+                        </p>
+                        <span className="grid h-16 w-16 place-items-center rounded-full bg-white md:h-20 md:w-20">
+                          <Icon className="h-9 w-9 md:h-11 md:w-11" />
+                        </span>
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold tracking-[0.12em] text-white/75">{r.key.label}</p>
+                        <p className="mt-1 text-[clamp(1.75rem,3vw,2.5rem)] font-black leading-tight tracking-[0.03em]">{r.key.value}</p>
+                      </div>
+                    </div>
+                    {/* 見出しと本文 */}
+                    <div className="flex flex-col justify-center px-7 py-9 md:px-14 md:py-12">
+                      <h3 className="text-[clamp(1.4rem,2.4vw,2rem)] font-black leading-[1.55] tracking-[0.03em] text-ink [word-break:auto-phrase]">{r.title}</h3>
+                      <span aria-hidden="true" className="mt-6 block h-[3px] w-14 origin-left scale-x-0 bg-brand-500 transition-transform delay-300 duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
+                      <p className="mt-6 text-[17px] leading-[2] text-ink/75 md:text-lg">{r.body}</p>
+                    </div>
                   </Reveal>
                 </li>
               );
@@ -407,13 +432,13 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 過去の開催例 */}
-      <section id="cases" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
+      <section id="cases" className="scroll-mt-24 bg-white py-20 md:py-28">
         <Container>
           <Heading en="Cases">過去の開催例</Heading>
           <ul className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
             {cases.map((c, i) => (
               <li key={c.image}>
-                <Reveal variant="up" delay={i * 140} className="flex h-full flex-col bg-white">
+                <Reveal variant="up" delay={i * 140} className="flex h-full flex-col border border-ink/10 bg-white">
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EDEDED]">
                     <Image src={c.image} alt={`過去の開催例：${c.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                   </div>
@@ -429,7 +454,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 4. 料金 */}
-      <section id="price" className="scroll-mt-24 bg-white py-20 md:py-28">
+      <section id="price" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Price">料金</Heading>
           <div className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2">
@@ -476,7 +501,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 7. 開催までの流れ */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <Container>
           <Heading en="Flow">開催までの流れ</Heading>
           <Reveal variant="none" className="relative mt-12 md:mt-16">
@@ -509,7 +534,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 8. よくある質問 */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="FAQ">よくある質問</Heading>
           <div className="mt-10 space-y-3 md:mt-12">
