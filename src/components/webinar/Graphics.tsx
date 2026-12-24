@@ -1,5 +1,5 @@
 /**
- * AI・セキュリティ商材向けリード獲得LPの図とイラスト。
+ * 共催ウェビナー事業LPの図とイラスト。
  * 線の描画は、親の <Reveal>(group/reveal)が画面に入ったときに始まる。
  * 数字の入ったデータは使わず、仕組みを示すイメージ図だけにしている。
  */
@@ -49,7 +49,7 @@ export const ReasonIcon2 = ({ className }: { className?: string }) => (
     ]}
   />
 );
-/** 理由3: 完全審査制(チェックの入った盾) */
+/** 理由3: ほぼノーリスク(チェックの入った盾) */
 export const ReasonIcon3 = ({ className }: { className?: string }) => (
   <Icon className={className} paths={["M32 6 L54 14 V30 C54 44 44 53 32 58 C20 53 10 44 10 30 V14 Z", "M21 31 L29 39 L44 23"]} />
 );

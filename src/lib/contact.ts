@@ -124,55 +124,6 @@ export const generalContactSchema = z.object({
   product: z.enum(["ciso"]).default("ciso"),
 });
 
-/** アポコミLPの選択肢(フォーム・通知メールで共用) */
-export const apokomiChannelOptions = [
-  { id: "tele", label: "テレアポ" },
-  { id: "form", label: "問い合わせフォーム" },
-  { id: "email", label: "メール" },
-  { id: "letter", label: "手紙BDR" },
-  { id: "sns", label: "SNS（DM）" },
-  { id: "undecided", label: "相談して決めたい" },
-] as const;
-
-export const apokomiTargetOptions = [
-  { value: "under-10", label: "〜10件" },
-  { value: "10-30", label: "10〜30件" },
-  { value: "over-30", label: "30件以上" },
-  { value: "undecided", label: "未定" },
-] as const;
-
-/**
- * /services/apokomi LP の「無料相談・見積もり依頼」フォーム。
- * 会社名 / 部署・役職(任意) / お名前 / メール / 電話 / 検討中のチャネル(任意) /
- * 月間の目標アポイント数(任意) / ご相談内容(任意) / 同意
- */
-export const apokomiLeadSchema = z.object({
-  website: z.string().max(0).optional().or(z.literal("")),
-  company: z.string().trim().min(1, "会社名を入力してください").max(200),
-  department: z.string().trim().max(200).optional().or(z.literal("")),
-  name: z.string().trim().min(1, "お名前を入力してください").max(100),
-  email: z.string().trim().email("正しいメールアドレスを入力してください"),
-  phone: z
-    .string()
-    .trim()
-    .min(1, "電話番号を入力してください")
-    .max(40)
-    .refine(isValidPhone, {
-      message: "正しい電話番号をご入力ください",
-    }),
-  channels: z
-    .array(z.enum(["tele", "form", "email", "letter", "sns", "undecided"]))
-    .optional(),
-  targetApo: z
-    .enum(["under-10", "10-30", "over-30", "undecided"])
-    .optional()
-    .or(z.literal("")),
-  message: z.string().trim().max(5000).optional().or(z.literal("")),
-  agreement: z.literal("on", {
-    errorMap: () => ({ message: "個人情報の取り扱いへの同意が必要です" }),
-  }),
-});
-
 /**
  * /services/web-security LP の無料簡易診断フォーム。
  * 診断対象のURL / 会社名 / お名前 / メールアドレス / ご相談内容(任意)
@@ -304,7 +255,6 @@ export type ProfessionalContactInput = z.infer<
   typeof professionalContactSchema
 >;
 export type GeneralContactInput = z.infer<typeof generalContactSchema>;
-export type ApokomiLeadInput = z.infer<typeof apokomiLeadSchema>;
 
 export type WebSecurityDiagnosisInput = z.infer<
   typeof webSecurityDiagnosisSchema
@@ -313,7 +263,6 @@ export type WebSecurityDiagnosisInput = z.infer<
 export type ContactFormType =
   | "professional"
   | "general"
-  | "apokomi_lead"
   | "service_lead"
   | "ai_check"
   | "web_security_diagnosis"

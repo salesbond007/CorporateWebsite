@@ -7,7 +7,7 @@ import {
 } from "@/components/seo/OgImageTemplate";
 
 export const runtime = "edge";
-export const alt = "AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜AI・セキュリティ商材向けリード獲得サービス";
+export const alt = "AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜共催ウェビナー事業（成果報酬型リード獲得支援）";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

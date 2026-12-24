@@ -159,55 +159,6 @@ export function IllAdvisory({ accent = "#B9CDEE", className }: P) {
   );
 }
 
-/** アポコミ(電話・メール・手紙で新規アポイント) */
-export function IllApokomi({ accent = "#B9CDEE", className }: P) {
-  return (
-    <Svg className={className} label="電話やメールで新しいアポイントをつくる絵">
-      {/* 的 */}
-      <circle cx="100" cy="100" r="34" {...line} fill="#fff" />
-      <circle cx="100" cy="100" r="20" {...line} fill={accent} />
-      <circle cx="100" cy="100" r="6" fill={K} />
-      <path d="M100 100l34-34M128 60l8 0 0 8" {...line} />
-      {/* 電話 */}
-      <g transform="translate(46 58)">
-        <rect
-          x="-12"
-          y="-14"
-          width="24"
-          height="28"
-          rx="6"
-          {...line}
-          fill="#fff"
-        />
-        <path d="M-5 -4c2 6 6 9 10 10" {...line} />
-      </g>
-      {/* メール */}
-      <g transform="translate(48 148)">
-        <rect
-          x="-18"
-          y="-12"
-          width="36"
-          height="24"
-          rx="3"
-          {...line}
-          fill={accent}
-        />
-        <path d="M-18 -10l18 12 18-12" {...line} />
-      </g>
-      {/* 吹き出し */}
-      <g transform="translate(154 146)">
-        <path d="M-20 -14h40v24h-26l-8 8v-8h-6z" {...line} fill="#fff" />
-        <path d="M-10 -3h20M-10 4h12" {...line} />
-      </g>
-      <path
-        d="M46 72v22M58 136l14-12M134 132l-12-10"
-        {...line}
-        strokeDasharray="1 7"
-      />
-    </Svg>
-  );
-}
-
 /** 会社概要の見出し: 街とオフィス、話す人たち */
 export function IllCompany({ accent = "#E8B9C5", className }: P) {
   return (
