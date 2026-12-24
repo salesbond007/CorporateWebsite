@@ -11,7 +11,17 @@ import { HeroBackground } from "@/components/webinar/HeroBackground";
 import { OverviewScene } from "@/components/webinar/OverviewScene";
 import { ProblemIllust } from "@/components/webinar/ProblemIllust";
 import { ServiceLeadForm } from "@/components/contact/ServiceLeadForm";
-import { ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
+import {
+  FitIconConsulting,
+  FitIconDevelopment,
+  FitIconDx,
+  FitIconSaas,
+  FitIconSecurity,
+  FitIconTalent,
+  ReasonIcon1,
+  ReasonIcon2,
+  ReasonIcon3,
+} from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -107,23 +117,15 @@ const overview = {
   ],
 };
 
-/**
- * 60分開催の例(分)。順番と時間配分は案件ごとに変えられる。
- * オープニングとクロージングは合わせて5分。
- */
-const schedule = [
-  { key: "open", label: "オープニング", min: 2.5, tone: "gray" },
-  { key: "client", label: "クライアント", min: 30, tone: "wine" },
-  { key: "us", label: "セキュリタウン（弊社）", min: 25, tone: "ink" },
-  { key: "close", label: "クロージング", min: 2.5, tone: "gray" },
-] as const;
-const SCHEDULE_TOTAL = 60;
-const scheduleTone = { wine: "bg-brand-500", ink: "bg-ink", gray: "bg-[#A8A8A8]" } as const;
-const scheduleLegend = [
-  { label: "クライアント", tone: "wine", time: "30分", note: "平均トーク時間は20〜30分" },
-  { label: "セキュリタウン（弊社）", tone: "ink", time: "25分", note: "20〜30分" },
-  { label: "オープニング・クロージング", tone: "gray", time: "計5分", note: "" },
-] as const;
+/** 相性の良い企業 */
+const fits = [
+  { title: "AIコンサル・研修", items: ["AI導入支援", "生成AI研修", "AI人材の育成"], icon: FitIconConsulting },
+  { title: "AI・システムの受託開発", items: ["AI開発", "業務システム開発", "アプリ開発"], icon: FitIconDevelopment },
+  { title: "SaaS・ITツール", items: ["業務効率化ツール", "AIツール", "クラウドサービス"], icon: FitIconSaas },
+  { title: "セキュリティ", items: ["セキュリティ製品", "脆弱性診断", "認証取得の支援"], icon: FitIconSecurity },
+  { title: "DX支援・SIer", items: ["業務改善", "IT導入支援", "データ活用", "クラウド移行"], icon: FitIconDx },
+  { title: "IT人材サービス", items: ["エンジニア派遣", "フリーランス紹介", "IT人材の採用支援"], icon: FitIconTalent },
+];
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
 const cases = [
@@ -390,76 +392,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
-      {/* タイムスケジュール(サービス概要の続き) */}
-      <section className="bg-white pb-20 pt-4 md:pb-28 md:pt-8">
-        <Container>
-          <Heading en="Schedule">1回のご登壇は、約30分。</Heading>
-          <Reveal variant="up">
-            <p className="mt-5 text-center text-base leading-[1.9] text-ink/75 [word-break:auto-phrase]">
-              クライアントと弊社がそれぞれ登壇する、<strong className="font-black text-ink">共催</strong>という形式です。
-            </p>
-          </Reveal>
-          <Reveal variant="none" className="mx-auto mt-10 max-w-[960px] bg-[#F7F7F7] px-5 py-8 md:mt-12 md:px-10 md:py-10">
-            <figure>
-              <figcaption className="flex items-baseline justify-between gap-4">
-                <span className="text-lg font-black tracking-[0.04em] text-ink">60分開催の例</span>
-                <span className="sr-only">
-                  オープニング、クライアント30分、セキュリタウン（弊社）25分、クロージングの順。オープニングとクロージングは合わせて5分。
-                </span>
-              </figcaption>
-              {/* 横1本の帯 */}
-              <div className="mt-5 flex h-14 w-full gap-[2px] bg-white md:h-16">
-                {schedule.map((seg, i) => (
-                  <div
-                    key={seg.key}
-                    title={`${seg.label}${seg.key === "open" || seg.key === "close" ? "（オープニングとクロージングで計5分）" : `：${seg.min}分`}`}
-                    className={`relative flex origin-left scale-x-0 items-center justify-center overflow-hidden transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100 ${scheduleTone[seg.tone]}`}
-                    style={{ width: `${(seg.min / SCHEDULE_TOTAL) * 100}%`, transitionDelay: `${i * 200}ms` }}
-                  >
-                    {seg.min >= 20 ? (
-                      <span className="whitespace-nowrap px-2 text-sm font-black text-white md:text-base">
-                        <span className="hidden sm:inline">{seg.label} </span>
-                        {seg.min}分
-                      </span>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-              {/* 目盛り */}
-              <div aria-hidden="true" className="relative mt-2 h-5 border-t border-ink/15 text-xs tabular-nums text-ink/50">
-                {[0, 10, 20, 30, 40, 50, 60].map((m) => (
-                  <span
-                    key={m}
-                    className={`absolute top-1 whitespace-nowrap ${m === 0 ? "" : m === 60 ? "-translate-x-full" : "-translate-x-1/2"}`}
-                    style={{ left: `${(m / SCHEDULE_TOTAL) * 100}%` }}
-                  >
-                    {m}分
-                  </span>
-                ))}
-              </div>
-              {/* 凡例 */}
-              <ul className="mt-7 grid gap-3 md:grid-cols-3 md:gap-6">
-                {scheduleLegend.map((l) => (
-                  <li key={l.label} className="flex items-start gap-3">
-                    <span aria-hidden="true" className={`mt-1.5 h-3.5 w-3.5 shrink-0 ${scheduleTone[l.tone]}`} />
-                    <span>
-                      <span className="flex flex-wrap gap-x-3 text-base font-black text-ink">
-                        <span>{l.label}</span>
-                        <span className="whitespace-nowrap tabular-nums">{l.time}</span>
-                      </span>
-                      {l.note ? <span className="block text-sm text-ink/60">{l.note}</span> : null}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </figure>
-            <p className="mt-8 border-t border-ink/10 pt-5 text-sm leading-[1.8] text-ink/70">
-              ※登壇の順番や時間配分は、内容に合わせてフレキシブルに変更できます。
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
       {/* 3. 選ばれる3つの理由 */}
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
@@ -502,8 +434,40 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
+      {/* こんな企業様と相性が良いサービスです */}
+      <section className="bg-white py-20 md:py-28">
+        <Container>
+          <Heading en="Good Fit">こんな企業様と相性が良いサービスです</Heading>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-6">
+            {fits.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <li key={f.title}>
+                  <Reveal variant="up" delay={(i % 3) * 120} className="relative flex h-full flex-col border border-ink/10 bg-white px-6 pb-7 pt-8 md:px-8">
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand-500 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
+                    <div className="flex items-center gap-4">
+                      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand-50">
+                        <Icon className="h-9 w-9" />
+                      </span>
+                      <h3 className="text-xl font-black leading-snug tracking-[0.02em] text-ink [word-break:auto-phrase]">{f.title}</h3>
+                    </div>
+                    <ul className="mt-6 flex flex-wrap gap-2 border-t border-dashed border-ink/15 pt-6">
+                      {f.items.map((t) => (
+                        <li key={t} className="border border-ink/15 bg-[#F7F7F7] px-3 py-1.5 text-base font-bold text-ink/80">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
       {/* 過去の開催例 */}
-      <section id="cases" className="scroll-mt-24 bg-white py-20 md:py-28">
+      <section id="cases" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Cases">過去の開催例</Heading>
           <ul className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
@@ -525,7 +489,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 4. 料金 */}
-      <section id="price" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
+      <section id="price" className="scroll-mt-24 bg-white py-20 md:py-28">
         <Container>
           <Heading en="Price">料金</Heading>
           <div className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2">
@@ -572,7 +536,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 7. 開催までの流れ */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Flow">開催までの流れ</Heading>
           <Reveal variant="none" className="relative mt-12 md:mt-16">
@@ -605,7 +569,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 8. よくある質問 */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <Container>
           <Heading en="FAQ">よくある質問</Heading>
           <div className="mt-10 space-y-3 md:mt-12">
