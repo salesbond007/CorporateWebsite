@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { SiteMenu } from "./SiteMenu";
 import { localePath } from "@/i18n/path";
-import { advisoryCategory, communityCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
+import { advisoryCategory, communityCategory, eventCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
@@ -64,6 +64,7 @@ export function Header({ locale, dict }: Props) {
                     { ...serviceCategories[0].services[0], anchor: "security" },
                     { ...advisoryCategory, anchor: "advisory-business" },
                     { ...communityCategory, anchor: "community" },
+                    { ...eventCategory, anchor: "event" },
                   ].map((sv) => ({
                     label: sv.title,
                     href: `${localePath("/services", locale)}#${sv.anchor}`,
