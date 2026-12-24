@@ -6,7 +6,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { advisoryCategory, communityCategory, serviceCategories, site } from "@/lib/site";
+import { advisoryCategory, communityCategory, eventCategory, serviceCategories, site } from "@/lib/site";
 import { SecurityLayersDiagram, ServiceRows } from "@/components/services/SecurityLayers";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
@@ -33,7 +33,7 @@ export default function ServicesPage({
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   const security = serviceCategories[0].services[0];
-  const categories = [security, advisoryCategory, communityCategory];
+  const categories = [security, advisoryCategory, communityCategory, eventCategory];
   const allChildren = categories.flatMap((c) => c.children ?? []);
 
   return (
