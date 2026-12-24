@@ -11,6 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
 import { OverviewScene } from "@/components/webinar/OverviewScene";
 import { ProblemIllust } from "@/components/webinar/ProblemIllust";
+import { ServiceLeadForm } from "@/components/contact/ServiceLeadForm";
 import { ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -21,17 +22,6 @@ import { localePath } from "@/i18n/path";
 import { isLocale, type Locale } from "@/i18n/config";
 
 const PATH = "/services/webinar";
-
-/**
- * 「資料請求」ボタン(ファーストビュー・料金・お問い合わせの3か所)のリンク先。
- * 相談フォームのURLが決まったら、ここに入れる(例: "https://forms.example.com/xxxx")。
- * 空のあいだは、サイトのお問い合わせページへつなぐ。
- */
-const CONSULT_URL = "";
-
-function consultHref(locale: Locale) {
-  return CONSULT_URL || localePath("/contact", locale);
-}
 
 export function generateMetadata({
   params,
@@ -62,8 +52,7 @@ const lpFontStyle = {
 const problems = [
   { text: "営業代行に[固定費]を払ったが、[成果が出なかった]" },
   { text: "広告の[クリック単価]が上がり、獲得単価が合わない" },
-  { text: "自社でセミナーを開いても、[人が集まらない]" },
-  { text: "リードは取れても、[個人や対象外]の人が多い" },
+  { text: "ウェビナーを通して、[ブランディング]と[リード獲得]をしたい" },
 ];
 
 function Emphasis({ text }: { text: string }) {
@@ -90,7 +79,7 @@ const reasons = [
   },
   {
     title: "[1万社以上]のバイネームリストにアプローチ",
-    body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストにご案内します。",
+    body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストを中心にご案内。そのほかSNSなども幅広く活用して集客します。",
   },
   {
     title: "毎月4社限定の、[完全審査制]",
@@ -110,7 +99,7 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 
 /** サービス概要 */
 const overview = {
-  lead: ["企画は、御社と一緒に。", "集客と配信は、弊社が担います。"],
+  lead: ["企画は一緒に。", "集客と配信は、弊社が担います。"],
   rows: [
     { label: "御社", text: "企画とご登壇" },
     { label: "セールスボンド", text: "企画のすり合わせ・集客・配信" },
@@ -169,11 +158,11 @@ const closing = "毎月4社限定で受け付けています。まずは、開�
 
 /* ------------------------------------------------------------------ 部品 */
 
-/** 相談ボタン。LPのボタンは動きを付けない */
-function ConsultButton({ locale }: { locale: Locale }) {
+/** 資料請求ボタン。ページ下部の入力フォームへ移動する。LPのボタンは動きを付けない */
+function ConsultButton() {
   return (
     <a
-      href={consultHref(locale)}
+      href="#contact"
       className="inline-flex h-20 w-full items-center justify-center gap-5 bg-brand-500 px-12 text-xl font-black tracking-[0.1em] text-white hover:bg-brand-600 sm:w-auto sm:min-w-[26rem] md:h-24 md:min-w-[30rem] md:text-2xl"
     >
       資料請求
@@ -285,7 +274,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                   <br className="hidden md:block" />
                   企業担当者を、
                 </Reveal>
-                <Reveal as="span" variant="none" delay={300} className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[clamp(1.5rem,3vw,2.5rem)]">
+                <Reveal as="span" variant="none" delay={300} className="mt-2 flex flex-col items-start gap-y-1 text-[clamp(1.5rem,3vw,2.5rem)] sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
                   <span className="translate-y-6 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">1リード</span>
                   <span className="relative inline-block translate-y-10 opacity-0 transition-all delay-200 duration-1000 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
                     <Price className="text-[clamp(4rem,9vw,6.5rem)] leading-none" />
@@ -298,25 +287,25 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </Reveal>
               </h1>
               <Reveal variant="up" delay={500}>
-                <ul className="mt-8 grid grid-cols-[1fr_1.2fr_1fr] gap-2 sm:flex sm:flex-wrap sm:gap-3">
-                  <li className="flex items-baseline justify-center gap-0.5 whitespace-nowrap border-[3px] border-brand-500 bg-white px-1 py-3 font-black leading-none text-brand-500 sm:gap-2 sm:px-5 md:px-7 md:py-4">
-                    <span className="text-[11px] sm:text-lg md:text-2xl">初期費用</span>
-                    <span className="text-[1.6rem] sm:text-[2.25rem] md:text-[3.25rem]">0</span>
-                    <span className="text-xs sm:text-lg md:text-2xl">円</span>
+                <ul className="mt-8 grid grid-cols-[1fr_1.2fr_1fr] gap-2 whitespace-nowrap font-black leading-none text-brand-500 sm:flex sm:flex-wrap sm:gap-3">
+                  <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 sm:gap-1.5 sm:px-5 lg:px-7 lg:py-4">
+                    <span className="text-[11px] sm:text-base lg:text-2xl">初期費用</span>
+                    <span className="text-[1.6rem] sm:text-[2rem] lg:text-[3.25rem]">0</span>
+                    <span className="text-xs sm:text-base lg:text-2xl">円</span>
                   </li>
-                  <li className="flex items-center justify-center border-[3px] border-brand-500 bg-white px-1 whitespace-nowrap py-3 text-[0.9rem] font-black leading-none tracking-[0.02em] text-brand-500 sm:px-5 sm:text-[1.6rem] md:px-7 md:py-4 md:text-[2.25rem]">
+                  <li className="flex items-center justify-center border-[3px] border-brand-500 bg-white px-1 py-3 text-[0.9rem] tracking-[0.02em] sm:px-5 sm:text-[1.4rem] lg:px-7 lg:py-4 lg:text-[2.25rem]">
                     完全成果報酬
                   </li>
-                  <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 font-black leading-none text-brand-500 sm:gap-1 sm:px-5 md:px-7 md:py-4">
-                    <span className="text-xs sm:text-lg md:text-2xl">毎月</span>
-                    <span className="text-[1.6rem] sm:text-[2.25rem] md:text-[3.25rem]">4</span>
-                    <span className="text-xs sm:text-lg md:text-2xl">社限定</span>
+                  <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 sm:gap-1 sm:px-5 lg:px-7 lg:py-4">
+                    <span className="text-xs sm:text-base lg:text-2xl">毎月</span>
+                    <span className="text-[1.6rem] sm:text-[2rem] lg:text-[3.25rem]">4</span>
+                    <span className="text-xs sm:text-base lg:text-2xl">社限定</span>
                   </li>
                 </ul>
               </Reveal>
 
               <div className="mt-10">
-                <ConsultButton locale={locale} />
+                <ConsultButton />
               </div>
             </div>
 
@@ -333,7 +322,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Problems">こんなお悩みはありませんか？</Heading>
-          <ul className="mt-16 grid grid-cols-2 gap-x-3 gap-y-14 md:mt-20 lg:grid-cols-4 lg:gap-5">
+          <ul className="mx-auto mt-16 grid max-w-[1080px] gap-y-14 md:mt-20 md:grid-cols-3 md:gap-x-4 lg:gap-6">
             {problems.map((p, i) => (
               <li key={p.text} className="h-full">
                 <Reveal variant="up" delay={i * 120} className="relative flex h-full flex-col items-center border border-ink/10 bg-white px-3 pb-12 pt-14 text-center md:px-6 md:pt-16">
@@ -346,7 +335,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                     <span aria-hidden="true" className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-brand-500" />
                   </span>
                   <ProblemIllust
-                    kind={(i + 1) as 1 | 2 | 3 | 4}
+                    kind={(i + 1) as 1 | 2 | 3}
                     className="h-32 w-auto scale-90 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 md:h-44 lg:h-48"
                   />
                   <p className="mt-5 text-base font-black leading-[1.7] tracking-[0.02em] text-ink [word-break:auto-phrase] md:mt-6 md:text-lg">
@@ -501,7 +490,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             </Reveal>
           </div>
           <div className="mt-12 flex justify-center">
-            <ConsultButton locale={locale} />
+            <ConsultButton />
           </div>
         </Container>
       </section>
@@ -580,8 +569,20 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <h2 className="mx-auto mt-7 max-w-3xl text-[clamp(1.5rem,3vw,2.25rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
               {closing}
             </h2>
-            <div className="mx-auto mt-10 flex max-w-4xl flex-col items-stretch justify-center gap-4 lg:flex-row">
-              <ConsultButton locale={locale} />
+          </Reveal>
+          <Reveal variant="up" delay={150} className="mx-auto mt-12 max-w-3xl bg-white px-5 py-8 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] sm:px-8 md:mt-14 md:px-12 md:py-12">
+            <p className="text-center text-xl font-black tracking-[0.04em] text-ink md:text-2xl">資料請求フォーム</p>
+            <p className="mt-3 text-center text-base leading-[1.8] text-ink/70">ご入力いただいた内容を確認し、担当者より資料をお送りします。</p>
+            <div className="mt-8">
+              <ServiceLeadForm
+                service="webinar"
+                accent="wine"
+                square
+                topics={[]}
+                fixedService="リード獲得（イベント事業）"
+                submitLabel="資料を請求する"
+                privacyHref={localePath("/privacy", locale)}
+              />
             </div>
           </Reveal>
         </Container>
