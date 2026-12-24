@@ -250,6 +250,29 @@ export const communityCategory: Service = {
   ],
 };
 
+/** イベント事業(成果報酬型ウェビナー)。サービス一覧・ナビ・フッターに掲載する */
+export const eventCategory: Service = {
+  slug: "event",
+  number: "04",
+  title: "イベント事業",
+  subtitle: "Event",
+  summary:
+    "AI・DX・セキュリティをテーマにしたウェビナーを企画から集客、運営まで担い、関心のある企業担当者との接点をつくります。",
+  features: [],
+  children: [
+    {
+      slug: "webinar",
+      number: "01",
+      title: "成果報酬型ウェビナー開催",
+      href: "/services/webinar",
+      subtitle: "Webinar",
+      summary:
+        "企画も集客も運営も、すべてお任せ。AI・DX・セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する成果報酬型のウェビナー開催サービスです。",
+      features: [],
+    },
+  ],
+};
+
 /** 個人(セキュリティ人材)向けの登録ページ。コーポレートサイトからは別タブで開く */
 export const talentLpPath = "/services/security-talent";
 
