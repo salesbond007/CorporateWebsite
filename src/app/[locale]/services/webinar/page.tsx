@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { HeroBackground } from "@/components/webinar/HeroBackground";
 import {
   CostChart,
   CostLegend,
@@ -219,7 +220,8 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       />
 
       {/* 1. ファーストビュー */}
-      <section className="overflow-x-clip bg-white">
+      <section className="relative isolate overflow-x-clip bg-white">
+        <HeroBackground />
         <Container className="pb-20 pt-10 md:pb-28 md:pt-16">
           <nav aria-label="パンくずリスト" className="text-xs text-ink/50">
             <Link href={localePath("/", locale)} className="hover:text-ink">
@@ -241,6 +243,9 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </p>
               </Reveal>
               <h1 className="mt-6 font-black leading-[1.45] tracking-[0.03em] text-ink">
+                <Reveal as="span" variant="up" delay={50} className="mb-3 block text-[clamp(1.75rem,3.6vw,3rem)] text-brand-500">
+                  「セミナー施策」で、
+                </Reveal>
                 <Reveal as="span" variant="up" delay={100} className="block text-[clamp(1.5rem,3vw,2.5rem)] [word-break:auto-phrase]">
                   AI・DX・セキュリティに興味のある
                   <br className="hidden md:block" />
@@ -268,7 +273,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                     <li
                       key={p}
                       style={{ transitionDelay: `${700 + i * 120}ms` }}
-                      className="flex translate-y-4 items-center justify-center border border-ink/15 bg-[#F7F7F7] px-2 py-4 text-center text-base font-bold tracking-[0.04em] text-ink opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100 md:text-lg"
+                      className="flex translate-y-4 items-center justify-center border border-ink/15 bg-white px-2 py-4 text-center text-base font-bold tracking-[0.04em] text-ink opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100 md:text-lg"
                     >
                       {p}
                     </li>
@@ -281,7 +286,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </div>
             </div>
 
-            <Reveal variant="fade" delay={400} className="mx-auto w-full max-w-[460px] border border-ink/10 bg-[#FAFAFA] p-4 md:p-6">
+            <Reveal variant="fade" delay={400} className="mx-auto w-full max-w-[460px] border border-ink/10 bg-white p-4 md:p-6">
               <LeadFunnel className="h-auto w-full" />
             </Reveal>
           </div>
