@@ -107,13 +107,23 @@ const overview = {
   ],
 };
 
-/** 当日のタイムスケジュール(分)。時間配分は案件ごとに変えられる */
+/**
+ * 60分開催の例(分)。順番と時間配分は案件ごとに変えられる。
+ * オープニングとクロージングは合わせて5分。
+ */
 const schedule = [
-  { label: "クライアント", note: "ご登壇（平均トーク時間）", min: 20, max: 30, tone: "wine" },
-  { label: "セキュリタウン（弊社）", note: "ご登壇", min: 20, max: 30, tone: "ink" },
-  { label: "オープニング・クロージング", note: "冒頭と締めくくり", min: 5, max: 5, tone: "gray" },
+  { key: "open", label: "オープニング", min: 2.5, tone: "gray" },
+  { key: "client", label: "クライアント", min: 30, tone: "wine" },
+  { key: "us", label: "セキュリタウン（弊社）", min: 25, tone: "ink" },
+  { key: "close", label: "クロージング", min: 2.5, tone: "gray" },
 ] as const;
-const SCHEDULE_AXIS = 30;
+const SCHEDULE_TOTAL = 60;
+const scheduleTone = { wine: "bg-brand-500", ink: "bg-ink", gray: "bg-[#A8A8A8]" } as const;
+const scheduleLegend = [
+  { label: "クライアント", tone: "wine", time: "30分", note: "平均トーク時間は20〜30分" },
+  { label: "セキュリタウン（弊社）", tone: "ink", time: "25分", note: "20〜30分" },
+  { label: "オープニング・クロージング", tone: "gray", time: "計5分", note: "" },
+] as const;
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
 const cases = [
@@ -161,7 +171,7 @@ const faq = [
   },
 ];
 
-const closing = "毎月4社限定で受け付けています。まずは、開拓したい担当者をお聞かせください。";
+const closing = "毎月5社限定で受け付けています。まずは、開拓したい担当者をお聞かせください。";
 
 /* ------------------------------------------------------------------ 部品 */
 
@@ -294,7 +304,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                   </li>
                   <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 sm:gap-1 sm:px-5 lg:px-7 lg:py-4">
                     <span className="text-xs sm:text-base lg:text-2xl">毎月</span>
-                    <span className="text-[1.6rem] sm:text-[2rem] lg:text-[3.25rem]">4</span>
+                    <span className="text-[1.6rem] sm:text-[2rem] lg:text-[3.25rem]">5</span>
                     <span className="text-xs sm:text-base lg:text-2xl">社限定</span>
                   </li>
                 </ul>
@@ -383,68 +393,68 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       {/* タイムスケジュール(サービス概要の続き) */}
       <section className="bg-white pb-20 pt-4 md:pb-28 md:pt-8">
         <Container>
-          <Heading en="Schedule">当日のタイムスケジュール</Heading>
+          <Heading en="Schedule">1回のご登壇は、約30分。</Heading>
           <Reveal variant="up">
             <p className="mt-5 text-center text-base leading-[1.9] text-ink/75 [word-break:auto-phrase]">
-              クライアントと弊社がそれぞれ登壇する、<strong className="font-black text-ink">共催</strong>という形式になります。
+              クライアントと弊社がそれぞれ登壇する、<strong className="font-black text-ink">共催</strong>という形式です。
             </p>
           </Reveal>
           <Reveal variant="none" className="mx-auto mt-10 max-w-[960px] bg-[#F7F7F7] px-5 py-8 md:mt-12 md:px-10 md:py-10">
             <figure>
-              <figcaption className="sr-only">
-                当日の時間配分。クライアント20〜30分、セキュリタウン（弊社）20〜30分、オープニング・クロージングで計5分。
+              <figcaption className="flex items-baseline justify-between gap-4">
+                <span className="text-lg font-black tracking-[0.04em] text-ink">60分開催の例</span>
+                <span className="sr-only">
+                  オープニング、クライアント30分、セキュリタウン（弊社）25分、クロージングの順。オープニングとクロージングは合わせて5分。
+                </span>
               </figcaption>
-              <ul className="space-y-7">
-                {schedule.map((r, i) => (
-                  <li key={r.label} className="md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-6">
-                    <p className="mb-2 md:mb-0">
-                      <span className="block text-base font-black text-ink">{r.label}</span>
-                      <span className="block text-sm text-ink/60">{r.note}</span>
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="relative h-9 flex-1 bg-white"
-                        title={`${r.label}：${r.min === r.max ? `計${r.min}分` : `${r.min}〜${r.max}分`}`}
-                      >
-                        {/* 下限まで濃く、上限までの幅は薄く */}
-                        <span
-                          className={`absolute inset-y-0 left-0 origin-left scale-x-0 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100 ${
-                            r.tone === "wine" ? "bg-brand-500" : r.tone === "ink" ? "bg-ink" : "bg-[#9A9A9A]"
-                          }`}
-                          style={{ width: `${(r.min / SCHEDULE_AXIS) * 100}%`, transitionDelay: `${i * 150}ms` }}
-                        />
-                        {r.max > r.min ? (
-                          <span
-                            className={`absolute inset-y-0 origin-left scale-x-0 border-l-2 border-white transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100 ${
-                              r.tone === "wine" ? "bg-brand-100" : "bg-[#C9C9C9]"
-                            }`}
-                            style={{
-                              left: `${(r.min / SCHEDULE_AXIS) * 100}%`,
-                              width: `${((r.max - r.min) / SCHEDULE_AXIS) * 100}%`,
-                              transitionDelay: `${i * 150 + 600}ms`,
-                            }}
-                          />
-                        ) : null}
-                      </div>
-                      <span className="w-[5.5rem] shrink-0 text-right text-lg font-black tabular-nums text-ink">
-                        {r.min === r.max ? `計${r.min}分` : `${r.min}〜${r.max}分`}
+              {/* 横1本の帯 */}
+              <div className="mt-5 flex h-14 w-full gap-[2px] bg-white md:h-16">
+                {schedule.map((seg, i) => (
+                  <div
+                    key={seg.key}
+                    title={`${seg.label}${seg.key === "open" || seg.key === "close" ? "（オープニングとクロージングで計5分）" : `：${seg.min}分`}`}
+                    className={`relative flex origin-left scale-x-0 items-center justify-center overflow-hidden transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100 ${scheduleTone[seg.tone]}`}
+                    style={{ width: `${(seg.min / SCHEDULE_TOTAL) * 100}%`, transitionDelay: `${i * 200}ms` }}
+                  >
+                    {seg.min >= 20 ? (
+                      <span className="whitespace-nowrap px-2 text-sm font-black text-white md:text-base">
+                        <span className="hidden sm:inline">{seg.label} </span>
+                        {seg.min}分
                       </span>
-                    </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+              {/* 目盛り */}
+              <div aria-hidden="true" className="relative mt-2 h-5 border-t border-ink/15 text-xs tabular-nums text-ink/50">
+                {[0, 10, 20, 30, 40, 50, 60].map((m) => (
+                  <span
+                    key={m}
+                    className={`absolute top-1 whitespace-nowrap ${m === 0 ? "" : m === 60 ? "-translate-x-full" : "-translate-x-1/2"}`}
+                    style={{ left: `${(m / SCHEDULE_TOTAL) * 100}%` }}
+                  >
+                    {m}分
+                  </span>
+                ))}
+              </div>
+              {/* 凡例 */}
+              <ul className="mt-7 grid gap-3 md:grid-cols-3 md:gap-6">
+                {scheduleLegend.map((l) => (
+                  <li key={l.label} className="flex items-start gap-3">
+                    <span aria-hidden="true" className={`mt-1.5 h-3.5 w-3.5 shrink-0 ${scheduleTone[l.tone]}`} />
+                    <span>
+                      <span className="flex flex-wrap gap-x-3 text-base font-black text-ink">
+                        <span>{l.label}</span>
+                        <span className="whitespace-nowrap tabular-nums">{l.time}</span>
+                      </span>
+                      {l.note ? <span className="block text-sm text-ink/60">{l.note}</span> : null}
+                    </span>
                   </li>
                 ))}
               </ul>
-              {/* 目盛り */}
-              <div aria-hidden="true" className="mt-4 md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:gap-6">
-                <span className="hidden md:block" />
-                <div className="mr-[6.25rem] flex justify-between border-t border-ink/15 pt-2 text-xs tabular-nums text-ink/50">
-                  {[0, 10, 20, 30].map((m) => (
-                    <span key={m}>{m}分</span>
-                  ))}
-                </div>
-              </div>
             </figure>
             <p className="mt-8 border-t border-ink/10 pt-5 text-sm leading-[1.8] text-ink/70">
-              ※グラフの濃い部分は短い場合、薄い部分は長い場合の時間です。<br />※時間配分は、内容に合わせてフレキシブルに変更できます。
+              ※登壇の順番や時間配分は、内容に合わせてフレキシブルに変更できます。
             </p>
           </Reveal>
         </Container>
@@ -629,7 +639,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-brand-500">Contact</p>
             <p className="mt-6 inline-flex items-baseline gap-1 bg-brand-500 px-5 py-2 font-black text-white">
               <span className="text-base">毎月</span>
-              <span className="text-3xl leading-none">4</span>
+              <span className="text-3xl leading-none">5</span>
               <span className="text-base">社限定で受付中</span>
             </p>
             <h2 className="mx-auto mt-7 max-w-3xl text-[clamp(1.5rem,3vw,2.25rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
