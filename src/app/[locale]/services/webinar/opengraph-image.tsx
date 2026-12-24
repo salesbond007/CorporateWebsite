@@ -22,7 +22,7 @@ const content = {
   ],
   lead: undefined as string | undefined,
   band: "企画・集客・運営をすべてお任せ　初期費用0円／月額費用0円",
-  cta: "無料で相談する",
+  cta: "資料請求",
 };
 
 export default async function OgImage() {
