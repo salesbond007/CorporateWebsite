@@ -49,10 +49,7 @@ export const ReasonIcon2 = ({ className }: { className?: string }) => (
     ]}
   />
 );
-/** 理由3: まとめてお任せ(チェックの付いた一覧) */
+/** 理由3: 完全審査制(チェックの入った盾) */
 export const ReasonIcon3 = ({ className }: { className?: string }) => (
-  <Icon
-    className={className}
-    paths={["M12 10 H52 V58 H12 Z", "M19 22 L23 26 L30 18", "M35 22 H45", "M19 36 L23 40 L30 32", "M35 36 H45", "M19 50 L23 54 L30 46", "M35 50 H45"]}
-  />
+  <Icon className={className} paths={["M32 6 L54 14 V30 C54 44 44 53 32 58 C20 53 10 44 10 30 V14 Z", "M21 31 L29 39 L44 23"]} />
 );
