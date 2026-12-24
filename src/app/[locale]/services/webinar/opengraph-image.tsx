@@ -21,7 +21,7 @@ const content = {
     [{ t: "1リード" }, { t: "5,000円〜", wine: true }, { t: "で開拓。" }],
   ],
   lead: undefined as string | undefined,
-  band: "企画・集客・運営をすべてお任せ　初期費用0円／月額費用0円",
+  band: "企画は一緒に、集客・配信はお任せ　初期費用0円／月額費用0円",
   cta: "資料請求",
 };
 

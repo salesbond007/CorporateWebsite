@@ -68,7 +68,7 @@ export function OverviewScene({ className }: { className?: string }) {
     <svg viewBox="0 0 1000 560" role="img" aria-labelledby="wb-scene-title wb-scene-desc" className={className}>
       <title id="wb-scene-title">オンラインウェビナーの役割分担</title>
       <desc id="wb-scene-desc">
-        御社にオンラインでご登壇いただき、セールスボンドが企画・集客・配信と当日の司会を担当します。AI・セキュリティに関心のある企業担当者がオンラインで参加し、有効なリードのリストを御社にお渡しします。
+        御社にオンラインでご登壇いただき、企画は御社とセールスボンドで一緒にすり合わせ、集客と配信をセールスボンドが担当します。AI・セキュリティに関心のある企業担当者がオンラインで参加し、有効なリードのリストを御社にお渡しします。
       </desc>
       <style>{`
         .wb-scene-flow{animation:wb-scene 1.4s linear infinite}
@@ -87,7 +87,7 @@ export function OverviewScene({ className }: { className?: string }) {
       <circle cx={236} cy={72} r={5} fill="#FFFFFF" opacity={0.5} />
       <circle cx={254} cy={72} r={5} fill="#FFFFFF" opacity={0.5} />
       <text x={500} y={78} textAnchor="middle" fontSize={16} fontWeight={700} fill="#FFFFFF">
-        共催ウェビナー
+        ウェビナー
       </text>
       <rect x={720} y={62} width={66} height={22} fill={WINE} />
       <circle cx={734} cy={73} r={4.5} fill="#FFFFFF" className="wb-scene-live" />
@@ -184,15 +184,12 @@ export function OverviewScene({ className }: { className?: string }) {
       <Num n={4} x={960} y={200} />
 
       {/* ラベル(PCのみ) */}
-      <Label x={95} y={372} title="② セールスボンド" text="企画・集客・" strong />
-      <text x={95} y={418} textAnchor="middle" fontSize={18} fontWeight={900} fill={INK} className="max-md:hidden">
-        配信と当日の司会
-      </text>
+      <Label x={95} y={372} title="② セールスボンド" text="集客・配信" strong />
       <Label x={918} y={366} title="④ 御社へ納品" text="有効なリードの" strong />
       <text x={918} y={412} textAnchor="middle" fontSize={18} fontWeight={900} fill={INK} className="max-md:hidden">
         リスト
       </text>
-      <Label x={404} y={516} title="① 御社" text="オンラインでご登壇" />
+      <Label x={404} y={516} title="① 御社" text="企画とご登壇" />
       <Label x={698} y={516} title="③ 参加者" text="AI・セキュリティに関心のある企業担当者" />
     </svg>
   );
