@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
+import { DocRequestForm } from "@/components/webinar/DocRequestForm";
+import { OverviewScene } from "@/components/webinar/OverviewScene";
+import { ProblemIllust } from "@/components/webinar/ProblemIllust";
 import { CostChart, CostLegend, ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -50,10 +53,10 @@ const fv = {
 
 /** お悩み。[ ] で囲んだ部分を強調する */
 const problems = [
-  { text: "営業代行に[固定費]を払ったが、[成果が出なかった]", image: "/illustrations/ld-1523-wine.webp" },
-  { text: "広告の[クリック単価]が上がり、獲得単価が合わない", image: "/illustrations/ld-1528-wine.webp" },
-  { text: "自社でセミナーを開いても、[人が集まらない]", image: "/illustrations/ld-1531-wine.webp" },
-  { text: "リードは取れても、[個人や対象外]の人が多い", image: "/illustrations/ld-1538-wine.webp" },
+  { text: "営業代行に[固定費]を払ったが、[成果が出なかった]" },
+  { text: "広告の[クリック単価]が上がり、獲得単価が合わない" },
+  { text: "自社でセミナーを開いても、[人が集まらない]" },
+  { text: "リードは取れても、[個人や対象外]の人が多い" },
 ];
 
 function Emphasis({ text }: { text: string }) {
@@ -99,12 +102,12 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 
 /** サービス概要 */
 const overview = {
-  lead: "御社の商材に合わせたテーマで、弊社と御社の共催セミナーを開催します。",
+  lead: ["御社は、ご登壇いただくだけ。", "企画から集客、運営、リストの納品まで弊社が担います。"],
   rows: [
-    { label: "御社", text: "企画の打ち合わせと、セミナーでのご登壇をお願いします。" },
-    { label: "弊社", text: "テーマと構成の設計、告知ページの作成とご案内、当日の司会と配信を担当します。" },
-    { label: "納品", text: "AI・セキュリティに関心のある企業担当者のリストを、御社にお渡しします。" },
-    { label: "お支払い", text: "有効なリードの分だけです。初期費用・月額費用はかかりません。" },
+    { label: "御社", text: "ご登壇いただくだけ" },
+    { label: "セールスボンド", text: "企画・集客・当日の司会と配信" },
+    { label: "参加者", text: "AI・セキュリティに関心のある企業担当者" },
+    { label: "御社へ納品", text: "有効なリードのリスト" },
   ],
 };
 
@@ -179,11 +182,12 @@ function ConsultButton({ locale }: { locale: Locale }) {
 function Heading({ en, children }: { en: string; children: ReactNode }) {
   return (
     <Reveal variant="none">
-      <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-brand-500">
-        <span aria-hidden="true" className="h-px w-8 origin-left scale-x-0 bg-brand-500 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
+      <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-brand-500">
+        <span aria-hidden="true" className="h-px w-8 origin-right scale-x-0 bg-brand-500 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
         {en}
+        <span aria-hidden="true" className="h-px w-8 origin-left scale-x-0 bg-brand-500 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
       </p>
-      <h2 className="mt-4 translate-y-5 text-[clamp(1.6rem,3.2vw,2.4rem)] font-black leading-snug tracking-[0.04em] text-ink opacity-0 transition-all delay-150 duration-700 ease-expo [word-break:auto-phrase] group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
+      <h2 className="mt-4 translate-y-5 text-center text-[clamp(1.75rem,3.6vw,2.75rem)] font-black leading-snug tracking-[0.04em] text-ink opacity-0 transition-all delay-150 duration-700 ease-expo [word-break:auto-phrase] group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
         {children}
       </h2>
     </Reveal>
@@ -248,7 +252,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       {/* 1. ファーストビュー */}
       <section className="relative isolate overflow-x-clip bg-white">
         <HeroBackground />
-        <Container className="pb-20 pt-10 md:pb-28 md:pt-16">
+        <Container className="pb-32 pt-10 md:pb-44 md:pt-16">
           <nav aria-label="パンくずリスト" className="text-xs text-ink/50">
             <Link href={localePath("/", locale)} className="hover:text-ink">
               ホーム
@@ -261,7 +265,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <span className="text-ink/80">AI・セキュリティ商材向けリード獲得</span>
           </nav>
 
-          <div className="mt-12 md:mt-16">
+          <div className="mt-10 grid items-start gap-12 md:mt-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-10">
             <div>
               <Reveal variant="fade">
                 <p className="inline-block border border-brand-500 px-3 py-1.5 text-sm font-bold tracking-[0.12em] text-brand-500">
@@ -269,8 +273,9 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </p>
               </Reveal>
               <h1 className="mt-6 font-black leading-[1.45] tracking-[0.03em] text-ink">
-                <Reveal as="span" variant="up" delay={50} className="mb-3 block text-[clamp(1.75rem,3.6vw,3rem)] text-brand-500">
-                  「共催セミナー施策」で、
+                <Reveal as="span" variant="up" delay={50} className="mb-4 block text-[clamp(1.75rem,3.4vw,2.75rem)]">
+                  <span className="bg-brand-500 px-3 py-1 text-white [box-decoration-break:clone]">ウェビナー施策</span>
+                  <span className="ml-1">で、</span>
                 </Reveal>
                 <Reveal as="span" variant="up" delay={100} className="block text-[clamp(1.5rem,3vw,2.5rem)] [word-break:auto-phrase]">
                   AI/セキュリティに興味のある
@@ -280,7 +285,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 <Reveal as="span" variant="none" delay={300} className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[clamp(1.5rem,3vw,2.5rem)]">
                   <span className="translate-y-6 opacity-0 transition-all duration-700 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">1リード</span>
                   <span className="relative inline-block translate-y-10 opacity-0 transition-all delay-200 duration-1000 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
-                    <Price className="text-[clamp(4rem,10vw,6.75rem)] leading-none" />
+                    <Price className="text-[clamp(4rem,8.5vw,6.25rem)] leading-none" />
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-2 left-0 h-[6px] w-full origin-left scale-x-0 bg-brand-500/20 transition-transform delay-[900ms] duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100"
@@ -312,8 +317,24 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </div>
             </div>
 
+            {/* 資料請求フォーム */}
+            <div id="document" className="scroll-mt-24">
+            <Reveal variant="up" delay={300} className="border-t-[6px] border-brand-500 bg-white px-6 pb-8 pt-7 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] md:px-8">
+              <p className="text-center text-sm font-bold tracking-[0.12em] text-brand-500">無料でお送りします</p>
+              <h2 className="mt-1 text-center text-2xl font-black tracking-[0.04em] text-ink">サービス資料のご請求</h2>
+              <p className="mt-2 text-center text-base text-ink/70">料金や開催の流れをまとめた資料です。</p>
+              <div className="mt-6">
+                <DocRequestForm privacyHref={localePath("/privacy", locale)} />
+              </div>
+            </Reveal>
+            </div>
           </div>
         </Container>
+        {/* 下端の斜めの帯 */}
+        <svg aria-hidden="true" viewBox="0 0 1440 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full md:h-28">
+          <polygon points="0,140 0,128 1440,10 1440,34 0,140" fill="#7A1E35" className="wb-band" />
+          <polygon points="0,140 1440,44 1440,140" fill="#F7F7F7" />
+        </svg>
       </section>
 
       {/* 2. こんなお悩みはありませんか？ */}
@@ -332,13 +353,9 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                     </span>
                     <span aria-hidden="true" className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-brand-500" />
                   </span>
-                  <Image
-                    src={p.image}
-                    alt=""
-                    width={400}
-                    height={400}
-                    sizes="(min-width: 1024px) 200px, 40vw"
-                    className="h-28 w-auto object-contain transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 md:h-40 lg:h-44 scale-90"
+                  <ProblemIllust
+                    kind={(i + 1) as 1 | 2 | 3 | 4}
+                    className="h-32 w-auto scale-90 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-100 md:h-44 lg:h-48"
                   />
                   <p className="mt-5 text-base font-black leading-[1.7] tracking-[0.02em] text-ink [word-break:auto-phrase] md:mt-6 md:text-lg">
                     <Emphasis text={p.text} />
@@ -354,43 +371,38 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           </ul>
           <Reveal variant="up">
             <p className="mt-16 text-center text-[clamp(1.2rem,2.4vw,1.6rem)] font-black leading-[1.8] tracking-[0.04em] text-ink [word-break:auto-phrase]">
-              そのお悩み、<span className="text-brand-500">共催セミナー</span>で解決しませんか。
+              そのお悩み、<span className="text-brand-500">ウェビナー</span>で解決しませんか。
             </p>
           </Reveal>
         </Container>
       </section>
 
       {/* サービス概要 */}
-      <section id="overview" className="scroll-mt-24 bg-white py-20 md:py-32">
+      <section id="overview" className="scroll-mt-24 bg-white py-20 md:py-28">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-            <div>
-              <Heading en="Service">サービス概要</Heading>
-            </div>
-            <div>
-              <Reveal variant="none">
-                <span
-                  aria-hidden="true"
-                  className="block h-[2px] w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-[1400ms] ease-expo group-data-[visible=true]/reveal:scale-x-100"
-                />
-              </Reveal>
-              <Reveal variant="up" delay={150}>
-                <p className="mt-10 text-[clamp(1.15rem,1.9vw,1.45rem)] font-bold leading-[2] tracking-[0.04em] text-ink [word-break:auto-phrase]">
-                  {overview.lead}
-                </p>
-              </Reveal>
-              <dl className="mt-10 space-y-5">
-                {overview.rows.map((r, i) => (
-                  <Reveal key={r.label} variant="up" delay={250 + i * 120}>
-                    <div className="flex flex-col gap-1 border-b border-ink/10 pb-5 sm:flex-row sm:gap-6">
-                      <dt className="w-24 shrink-0 text-base font-black tracking-[0.1em] text-brand-500">{r.label}</dt>
-                      <dd className="text-base leading-[2] tracking-[0.04em] text-ink/80">{r.text}</dd>
-                    </div>
-                  </Reveal>
-                ))}
-              </dl>
-            </div>
-          </div>
+          <Heading en="Service">サービス概要</Heading>
+          <Reveal variant="up" delay={100}>
+            <p className="mx-auto mt-8 max-w-4xl text-center text-[clamp(1.25rem,2.6vw,2rem)] font-black leading-[1.6] tracking-[0.03em] text-ink [word-break:auto-phrase]">
+              {overview.lead[0]}
+              <br />
+              {overview.lead[1]}
+            </p>
+          </Reveal>
+          <Reveal variant="fade" delay={200} className="mt-8 overflow-hidden md:mt-14">
+            <OverviewScene className="-ml-[14%] h-auto w-[128%] max-w-none md:mx-auto md:w-full md:max-w-[1000px]" />
+          </Reveal>
+          {/* スマホでは吹き出しの代わりに番号つきの一覧 */}
+          <ol className="mt-8 grid gap-3 md:hidden">
+            {overview.rows.map((r, i) => (
+              <li key={r.label} className="flex items-start gap-4 border border-ink/10 bg-white px-4 py-4">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-500 text-base font-black text-white">{i + 1}</span>
+                <span>
+                  <span className="block text-sm font-bold text-brand-500">{r.label}</span>
+                  <span className="block text-base font-bold leading-[1.7] text-ink">{r.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
