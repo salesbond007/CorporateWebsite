@@ -10,18 +10,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
 import { OverviewScene } from "@/components/webinar/OverviewScene";
 import { ProblemIllust } from "@/components/webinar/ProblemIllust";
+import { LogoMarquee } from "@/components/webinar/LogoMarquee";
 import { ServiceLeadForm } from "@/components/contact/ServiceLeadForm";
-import {
-  FitIconConsulting,
-  FitIconDevelopment,
-  FitIconDx,
-  FitIconSaas,
-  FitIconSecurity,
-  FitIconTalent,
-  ReasonIcon1,
-  ReasonIcon2,
-  ReasonIcon3,
-} from "@/components/webinar/Graphics";
+import { ReasonIcon1, ReasonIcon2, ReasonIcon3 } from "@/components/webinar/Graphics";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -119,12 +110,12 @@ const overview = {
 
 /** 相性の良い企業 */
 const fits = [
-  { title: "AIコンサル・研修", items: ["AI導入支援", "生成AI研修", "AI人材の育成"], icon: FitIconConsulting },
-  { title: "AI・システムの受託開発", items: ["AI開発", "業務システム開発", "アプリ開発"], icon: FitIconDevelopment },
-  { title: "SaaS・ITツール", items: ["業務効率化ツール", "AIツール", "クラウドサービス"], icon: FitIconSaas },
-  { title: "セキュリティ", items: ["セキュリティ製品", "脆弱性診断", "認証取得の支援"], icon: FitIconSecurity },
-  { title: "DX支援・SIer", items: ["業務改善", "IT導入支援", "データ活用", "クラウド移行"], icon: FitIconDx },
-  { title: "IT人材サービス", items: ["エンジニア派遣", "フリーランス紹介", "IT人材の採用支援"], icon: FitIconTalent },
+  { en: "AI Consulting", title: "AIコンサル・研修", items: ["AI導入支援", "生成AI研修", "AI人材の育成"] },
+  { en: "Development", title: "AI・システムの受託開発", items: ["AI開発", "業務システム開発", "アプリ開発"] },
+  { en: "SaaS / IT Tools", title: "SaaS・ITツール", items: ["業務効率化ツール", "AIツール", "クラウドサービス"] },
+  { en: "Security", title: "セキュリティ", items: ["セキュリティ製品", "脆弱性診断", "認証取得の支援"] },
+  { en: "DX / SIer", title: "DX支援・SIer", items: ["業務改善", "IT導入支援", "データ活用", "クラウド移行"] },
+  { en: "IT Talent", title: "IT人材サービス", items: ["エンジニア派遣", "フリーランス紹介", "IT人材の採用支援"] },
 ];
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
@@ -322,8 +313,22 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         {/* 下端の斜めの帯 */}
         <svg aria-hidden="true" viewBox="0 0 1440 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full md:h-28">
           <polygon points="0,140 0,128 1440,10 1440,34 0,140" fill="#7A1E35" className="wb-band" />
-          <polygon points="0,140 1440,44 1440,140" fill="#F7F7F7" />
+          <polygon points="0,140 1440,44 1440,140" fill="#FFFFFF" />
         </svg>
+      </section>
+
+      {/* 共催企業のロゴ */}
+      <section aria-label="共催企業" className="bg-white pb-14 pt-4 md:pb-20 md:pt-6">
+        <Container>
+          <Reveal variant="up">
+            <p className="text-center text-xl font-black leading-[1.6] tracking-[0.04em] text-ink [word-break:auto-phrase] md:text-[1.75rem]">
+              <span className="text-brand-500">スタートアップ〜大手</span>まで、セミナー実績あり
+            </p>
+          </Reveal>
+        </Container>
+        <div className="mt-6 md:mt-8">
+          <LogoMarquee />
+        </div>
       </section>
 
       {/* 2. こんなお悩みはありませんか？ */}
@@ -438,30 +443,30 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section className="bg-white py-20 md:py-28">
         <Container>
           <Heading en="Good Fit">こんな企業様と相性が良いサービスです</Heading>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-6">
-            {fits.map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <li key={f.title}>
-                  <Reveal variant="up" delay={(i % 3) * 120} className="relative flex h-full flex-col border border-ink/10 bg-white px-6 pb-7 pt-8 md:px-8">
-                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand-500 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
-                    <div className="flex items-center gap-4">
-                      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand-50">
-                        <Icon className="h-9 w-9" />
-                      </span>
-                      <h3 className="text-xl font-black leading-snug tracking-[0.02em] text-ink [word-break:auto-phrase]">{f.title}</h3>
-                    </div>
-                    <ul className="mt-6 flex flex-wrap gap-2 border-t border-dashed border-ink/15 pt-6">
-                      {f.items.map((t) => (
-                        <li key={t} className="border border-ink/15 bg-[#F7F7F7] px-3 py-1.5 text-base font-bold text-ink/80">
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                </li>
-              );
-            })}
+          {/* 罫線で区切った一覧。番号・英字・分野名・サービス例を文字だけで見せる */}
+          <ul className="mt-12 grid gap-px border-y border-t-2 border-b-ink/15 border-t-ink bg-ink/15 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+            {fits.map((f, i) => (
+              <li key={f.title} className="min-w-0 bg-white">
+                <Reveal variant="fade" delay={(i % 3) * 120} className="flex h-full flex-col px-1 py-8 sm:px-8 md:py-10">
+                  <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-ink/45">
+                    <span className="text-sm tabular-nums text-brand-500">{String(i + 1).padStart(2, "0")}</span>
+                    <span aria-hidden="true" className="h-px w-6 origin-left scale-x-0 bg-brand-500 transition-transform delay-200 duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
+                    {f.en}
+                  </p>
+                  <h3 className="mt-4 text-[1.4rem] font-black leading-snug tracking-[0.02em] text-ink [word-break:auto-phrase] md:text-2xl">
+                    {f.title}
+                  </h3>
+                  <ul className="mt-4 flex flex-wrap gap-x-2 text-base leading-[1.9] text-ink/70">
+                    {f.items.map((t, k) => (
+                      <li key={t} className="whitespace-nowrap">
+                        {t}
+                        {k < f.items.length - 1 ? <span aria-hidden="true" className="ml-2 text-ink/25">/</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </li>
+            ))}
           </ul>
         </Container>
       </section>
