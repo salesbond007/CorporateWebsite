@@ -3,7 +3,6 @@ import "@fontsource/m-plus-1p/400.css";
 import "@fontsource/m-plus-1p/500.css";
 import "@fontsource/m-plus-1p/700.css";
 import "@fontsource/m-plus-1p/800.css";
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -82,8 +81,8 @@ const reasons = [
     body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストを中心にご案内。そのほかSNSなども幅広く活用して集客します。",
   },
   {
-    title: "毎月4社限定の、[完全審査制]",
-    body: "お申し込みいただいた企業様を審査したうえで、毎月4社まで受け付けています。",
+    title: "ほぼ[ノーリスク]で始められる",
+    body: "申込がなければ、費用は発生しません。単価は1リード5,000円〜。集客にかかるマーケティング費用も弊社が負担します。",
   },
 ];
 
@@ -100,13 +99,21 @@ const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
 /** サービス概要 */
 const overview = {
   lead: ["企画は一緒に。", "集客と配信は、弊社が担います。"],
-  rows: [
-    { label: "御社", text: "企画とご登壇" },
-    { label: "セールスボンド", text: "企画のすり合わせ・集客・配信" },
-    { label: "参加者", text: "AI・セキュリティに関心のある企業担当者" },
-    { label: "御社へ納品", text: "有効なリードのリスト" },
-  ],
+  /** 役割分担。who: joint=共同 / client=クライアント / us=セールスボンド */
+  roles: [
+    { step: "企画", who: "joint", text: "クライアントと弊社で、ベストなテーマと内容を厳密にすり合わせます" },
+    { step: "集客", who: "us", text: "バイネームリストを中心に、SNSなども活用します" },
+    { step: "登壇", who: "client", text: "オンラインでご登壇いただきます" },
+    { step: "配信", who: "us", text: "当日の配信を担当します" },
+    { step: "納品", who: "us", text: "有効なリードのリストをお渡しします" },
+  ] as const,
 };
+
+const roleLabel = {
+  joint: "共同",
+  client: "クライアント",
+  us: "セールスボンド",
+} as const;
 
 /** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
 const cases = [
@@ -129,9 +136,9 @@ const cases = [
 
 const flow = [
   { title: "ご相談", body: "開拓したい担当者と、ご紹介したい商材を伺います。" },
-  { title: "企画", body: "ベストなテーマと内容を、御社と厳密にすり合わせて決めます。" },
+  { title: "企画", body: "ベストなテーマと内容を、クライアントと弊社で厳密にすり合わせて決めます。" },
   { title: "集客", body: "告知ページの作成からご案内まで、弊社が担当します。" },
-  { title: "開催", body: "配信は弊社が担当します。御社はご登壇ください。" },
+  { title: "開催", body: "配信は弊社が担当します。クライアントにはご登壇いただきます。" },
   { title: "リストの納品・ご請求", body: "対象外を除いたリストをお渡しし、件数分だけご請求します。" },
 ];
 
@@ -150,7 +157,7 @@ const faq = [
   },
   {
     q: "開催後の営業もお願いできますか？",
-    a: "リストの納品までが対象です。その後の営業は御社でお願いします。",
+    a: "リストの納品までが対象です。その後の営業は、クライアントにてお願いします。",
   },
 ];
 
@@ -213,12 +220,12 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           breadcrumbJsonLd([
             { name: "ホーム", url: localePath("/", locale) },
             { name: "サービス一覧", url: localePath("/services", locale) },
-            { name: "AI・セキュリティ商材向けリード獲得", url: localePath(PATH, locale) },
+            { name: "共催ウェビナー事業（成果報酬型リード獲得支援）", url: localePath(PATH, locale) },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "AI・セキュリティ商材向けリード獲得サービス",
+            name: "共催ウェビナー事業（成果報酬型リード獲得支援）",
             serviceType: "成果報酬型ウェビナーによるリード獲得支援",
             description: pageMeta.webinar.description,
             provider: { "@type": "Organization", name: site.name, url: site.url },
@@ -249,20 +256,9 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       {/* 1. ファーストビュー */}
       <section className="relative isolate overflow-x-clip bg-white">
         <HeroBackground />
-        <Container className="pb-32 pt-10 md:pb-44 md:pt-16">
-          <nav aria-label="パンくずリスト" className="text-xs text-ink/50">
-            <Link href={localePath("/", locale)} className="hover:text-ink">
-              ホーム
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href={localePath("/services", locale)} className="hover:text-ink">
-              サービス一覧
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-ink/80">AI・セキュリティ商材向けリード獲得</span>
-          </nav>
+        <Container className="pb-32 pt-14 md:pb-44 md:pt-24">
 
-          <div className="mt-10 md:mt-14">
+          <div>
             <div>
               <h1 className="font-black leading-[1.45] tracking-[0.03em] text-ink">
                 <Reveal as="span" variant="up" delay={50} className="mb-4 block text-[clamp(1.75rem,3.4vw,2.75rem)]">
@@ -369,14 +365,27 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           <Reveal variant="fade" delay={200} className="mt-8 overflow-hidden md:mt-14">
             <OverviewScene className="mx-auto h-auto w-full max-w-[1000px]" />
           </Reveal>
-          {/* スマホでは吹き出しの代わりに番号つきの一覧 */}
-          <ol className="mt-8 grid gap-3 md:hidden">
-            {overview.rows.map((r, i) => (
-              <li key={r.label} className="flex items-start gap-4 border border-ink/10 bg-white px-4 py-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-500 text-base font-black text-white">{i + 1}</span>
-                <span>
-                  <span className="block text-sm font-bold text-brand-500">{r.label}</span>
-                  <span className="block text-base font-bold leading-[1.7] text-ink">{r.text}</span>
+          {/* 役割分担の表 */}
+          <ol className="mx-auto mt-10 grid max-w-[1080px] border-l border-t border-ink/15 sm:grid-cols-2 md:mt-14 lg:grid-cols-5">
+            {overview.roles.map((r, i) => (
+              <li key={r.step} className="flex gap-4 border-b border-r border-ink/15 bg-white px-5 py-5 lg:flex-col lg:gap-0 lg:px-6 lg:py-7">
+                <span className="w-16 shrink-0 text-[1.75rem] font-black leading-none tracking-[0.06em] text-ink lg:w-auto">
+                  <span className="mb-2 block text-xs font-bold tracking-[0.2em] text-ink/40">STEP {i + 1}</span>
+                  {r.step}
+                </span>
+                <span className="flex flex-1 flex-col lg:mt-5">
+                  <span
+                    className={
+                      r.who === "joint"
+                        ? "self-start bg-brand-500 px-3 py-1 text-sm font-black text-white"
+                        : r.who === "client"
+                          ? "self-start border-2 border-brand-500 px-3 py-0.5 text-sm font-black text-brand-500"
+                          : "self-start bg-ink px-3 py-1 text-sm font-black text-white"
+                    }
+                  >
+                    {roleLabel[r.who]}
+                  </span>
+                  <span className="mt-3 text-base font-bold leading-[1.7] text-ink/80 [word-break:auto-phrase]">{r.text}</span>
                 </span>
               </li>
             ))}
@@ -489,6 +498,18 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               </div>
             </Reveal>
           </div>
+          {/* こだわり: 完全審査制 */}
+          <Reveal variant="up" className="mt-6 flex flex-col gap-4 border-2 border-brand-500 bg-white px-6 py-6 md:flex-row md:items-center md:gap-8 md:px-10">
+            <p className="shrink-0 text-center md:text-left">
+              <span className="block text-xs font-bold tracking-[0.3em] text-brand-500">OUR POLICY</span>
+              <span className="mt-1 block text-2xl font-black tracking-[0.06em] text-ink">
+                毎月4社限定の<span className="text-brand-500">完全審査制</span>
+              </span>
+            </p>
+            <p className="border-t border-ink/10 pt-4 text-base leading-[1.9] text-ink/80 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+              参加者にとって価値のあるウェビナーをお届けするため、お申し込みいただいた企業様を審査したうえで、毎月4社まで受け付けています。
+            </p>
+          </Reveal>
           <div className="mt-12 flex justify-center">
             <ConsultButton />
           </div>

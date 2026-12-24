@@ -41,7 +41,6 @@ export const site = {
     "WordPress保守",
     "脆弱性診断",
     "新規開拓",
-    "新規開拓支援",
     "経営顧問",
     "事業グロース",
     "営業顧問",
@@ -201,7 +200,7 @@ export const advisoryCategory: Service = {
   title: "経営顧問事業",
   subtitle: "Growth Advisory",
   summary:
-    "事業グロースを担う経営顧問・COOの紹介と、新規開拓のプロによるアポイント創出で、ベンチャー企業や新規事業の成長を支援します。",
+    "事業グロースを担う経営顧問・COOの紹介で、ベンチャー企業や新規事業の成長を支援します。",
   features: [],
   children: [
     {
@@ -212,16 +211,6 @@ export const advisoryCategory: Service = {
       subtitle: "Executive Advisor / COO",
       summary:
         "3年の成長を1年で。元上場企業役員や元メガバンクCOOなど各業界のプロが経営に伴走し、販路開拓・アライアンス開拓・つながりの紹介でベンチャー企業や新規事業の早期グロースを支援します。",
-      features: [],
-    },
-    {
-      slug: "apokomi",
-      number: "02",
-      title: "アポコミ（新規開拓支援）",
-      href: "/services/apokomi",
-      subtitle: "Inside Sales",
-      summary:
-        "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
       features: [],
     },
   ],
@@ -257,17 +246,17 @@ export const eventCategory: Service = {
   title: "イベント事業",
   subtitle: "Event",
   summary:
-    "AI・DX・セキュリティをテーマにしたウェビナーを企画から集客、運営まで担い、関心のある企業担当者との接点をつくります。",
+    "AI・セキュリティをテーマにした共催ウェビナーで、関心のある企業担当者との接点をつくります。企画はクライアントと共同で行い、集客と配信は弊社が担当します。",
   features: [],
   children: [
     {
       slug: "webinar",
       number: "01",
-      title: "AI・セキュリティ商材向けリード獲得",
+      title: "共催ウェビナー事業（成果報酬型リード獲得支援）",
       href: "/services/webinar",
       subtitle: "Lead Generation",
       summary:
-        "企画も集客も運営も、すべてお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型ウェビナーによるリード獲得サービスです。",
+        "企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型のリード獲得支援です。",
       features: [],
     },
   ],
