@@ -2,17 +2,17 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { SecurityLayersDiagram, ServiceRows } from "@/components/services/SecurityLayers";
+import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
 import { communityCategory, serviceCategories, vendorCategory } from "@/lib/site";
 
 type Props = { locale: Locale };
 
-/** トップページのサービス。コミュニティ事業・セキュリティ対策事業(守りの層の図つき)・AI/セキュリティ企業向け事業の順に並べる。 */
+/** トップページのサービス。3つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
 export function ServicesSection({ locale }: Props) {
-  const security = serviceCategories[0].services[0];
-  const categories = [communityCategory, security, vendorCategory];
+  const categories = [communityCategory, serviceCategories[0].services[0], vendorCategory];
+  const servicesHref = localePath("/services", locale);
 
   return (
     <section id="services" className="relative isolate scroll-mt-20 overflow-x-clip bg-white py-24 md:py-36">
@@ -25,35 +25,51 @@ export function ServicesSection({ locale }: Props) {
           />
         </Reveal>
 
-        {categories.map((cat, ci) => (
-          <div
-            key={cat.slug}
-            className={`grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 ${ci === 0 ? "mt-14 md:mt-20" : "mt-20 border-t border-ink/10 pt-14 md:mt-28 md:pt-20"}`}
-          >
-            <div className={cat === security ? "lg:sticky lg:top-24" : undefined}>
-              <Reveal variant="up">
-                <p className="flex items-baseline gap-3 text-xs font-bold uppercase tracking-[0.24em] text-brand-500">
-                  <span className="text-2xl font-black tracking-normal">{cat.number}</span>
-                  {cat.subtitle}
-                </p>
-                <h3 className="mt-3 text-[clamp(1.5rem,2.8vw,2rem)] font-black tracking-[0.06em] text-ink [word-break:auto-phrase]">
-                  {cat.title}
-                </h3>
-                <p className="mt-5 text-[15px] font-bold leading-[2] tracking-[0.04em] text-ink/70">{cat.summary}</p>
-              </Reveal>
-              {cat === security ? (
-                <div className="mx-auto mt-10 max-w-[360px]">
-                  <SecurityLayersDiagram layers={(cat.children ?? []).map((s) => s.layer ?? "")} />
-                </div>
-              ) : null}
-            </div>
-            <ServiceRows items={cat.children ?? []} locale={locale} />
-          </div>
-        ))}
+        <ul className="mt-12 grid gap-px border border-ink/10 bg-ink/10 md:mt-16 md:grid-cols-3">
+          {categories.map((cat, i) => {
+            const Icon = categoryIcons[cat.slug];
+            return (
+              <li key={cat.slug} className="bg-white">
+                <Reveal variant="up" delay={i * 120} className="h-full">
+                  <Link
+                    href={`${servicesHref}#${cat.slug === "ai-security" ? "security" : cat.slug}`}
+                    className="group/card relative flex h-full flex-col overflow-hidden px-7 pb-8 pt-9 transition-colors duration-300 hover:bg-brand-500 md:min-h-[360px] md:px-9 md:pb-10 md:pt-11"
+                  >
+                    <span className="flex items-start justify-between">
+                      <span className="text-[3.5rem] font-black leading-none tabular-nums text-brand-500 transition-colors group-hover/card:text-white md:text-[4.5rem]">
+                        {cat.number}
+                      </span>
+                      {Icon ? (
+                        <Icon className="h-12 w-12 text-ink/70 transition-colors group-hover/card:text-white md:h-14 md:w-14" />
+                      ) : null}
+                    </span>
+                    <span className="mt-10 block text-xs font-bold uppercase tracking-[0.24em] text-ink/45 transition-colors group-hover/card:text-white/70 md:mt-auto">
+                      {cat.subtitle}
+                    </span>
+                    <h3 className="mt-3 text-[1.6rem] font-black leading-snug tracking-[0.04em] text-ink transition-colors group-hover/card:text-white md:text-[1.75rem]">
+                      <CategoryTitle text={cat.title} />
+                    </h3>
+                    <span className="mt-7 flex items-center justify-between border-t border-ink/10 pt-5 text-sm font-bold tracking-[0.12em] text-ink transition-colors group-hover/card:border-white/30 group-hover/card:text-white">
+                      サービスを見る
+                      <span
+                        aria-hidden="true"
+                        className="grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-current transition-transform duration-300 group-hover/card:translate-x-1"
+                      >
+                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
+                          <path d="M6 3l5 5-5 5" />
+                        </svg>
+                      </span>
+                    </span>
+                  </Link>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
 
         <Reveal variant="up" className="mt-14 flex justify-center md:mt-20">
           <Link
-            href={localePath("/services", locale)}
+            href={servicesHref}
             className="group inline-flex h-14 w-full items-center justify-center gap-6 bg-ink px-9 text-[15px] font-bold tracking-[0.08em] text-white transition-colors hover:bg-brand-500 sm:w-auto"
           >
             サービス一覧を見る
