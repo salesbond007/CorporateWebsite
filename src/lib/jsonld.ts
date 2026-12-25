@@ -31,8 +31,8 @@ export function organizationJsonLd() {
       "SCS評価制度",
       "上場準備（IPO）の情報セキュリティ体制整備",
       "ホームページの情報セキュリティ対策",
-      "経営顧問",
-      "COO紹介",
+      "成果報酬型リード獲得",
+      "ウェビナー",
     ],
     foundingDate: site.founded,
     founder: {

@@ -108,7 +108,7 @@ export function ServiceRows({
                 <span className="text-brand-500">{s.number}</span>
                 {s.layer ? `${s.layer}の守り` : s.subtitle}
               </span>
-              <Heading className="mt-2 text-[clamp(1.35rem,2.4vw,1.8rem)] font-black leading-snug tracking-[0.04em] text-ink transition-colors group-hover/row:text-brand-500">
+              <Heading className="mt-2 text-[clamp(1.35rem,2.4vw,1.8rem)] font-black leading-snug tracking-[0.04em] text-ink transition-colors [word-break:auto-phrase] group-hover/row:text-brand-500">
                 {s.title}
               </Heading>
               <span className="mt-3 block text-[15px] leading-[2] tracking-[0.03em] text-ink/65">

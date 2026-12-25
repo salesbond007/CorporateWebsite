@@ -148,11 +148,10 @@ export const webSecurityDiagnosisSchema = z.object({
   product: z.enum(["ciso"]).default("ciso"),
 });
 
-/** 簡易LP(顧問・COO紹介 / CISO・情報セキュリティ顧問)の無料相談フォームで扱うサービス */
+/** 簡易LP(CISO・情報セキュリティ顧問 / ウェビナー事業)のフォームで扱うサービス */
 export const serviceLeadServices = {
-  advisory: "顧問・COO紹介",
   ciso: "情報セキュリティ顧問",
-  webinar: "リード獲得（イベント事業）",
+  webinar: "成果報酬型リード獲得（ウェビナー事業）",
 } as const;
 
 export type ServiceLeadService = keyof typeof serviceLeadServices;
@@ -163,7 +162,7 @@ export type ServiceLeadService = keyof typeof serviceLeadServices;
  */
 export const serviceLeadSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")),
-  service: z.enum(["advisory", "ciso", "webinar"]),
+  service: z.enum(["ciso", "webinar"]),
   company: z.string().trim().min(1, "会社名を入力してください").max(200),
   department: z.string().trim().max(200).optional().or(z.literal("")),
   name: z.string().trim().min(1, "お名前を入力してください").max(100),

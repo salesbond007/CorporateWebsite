@@ -22,7 +22,7 @@ export const companyRows: Row[] = [
       <ul className="space-y-1">
         <li>・セキュリティコミュニティ「SecuriTown」の運営（交流会・カンファレンスなどのイベント企画）</li>
         <li>・情報セキュリティ人材サービス「セキュプロ」の運営</li>
-        <li>・経営顧問事業（顧問・COO紹介）</li>
+        <li>・AI/セキュリティ企業向けの成果報酬型リード獲得（ウェビナー事業）</li>
       </ul>
     ),
   },

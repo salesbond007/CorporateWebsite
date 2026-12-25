@@ -12,3 +12,63 @@ Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
  GET /ja/services/webinar 200 in 4442ms
  GET /ja/services/webinar 200 in 393ms
  GET /ja/services/webinar 200 in 306ms
+ ⚠ ./src/components/layout/Header.tsx
+Attempted import error: 'advisoryCategory' is not exported from '@/lib/site' (imported as 'advisoryCategory').
+
+Import trace for requested module:
+./src/components/layout/Header.tsx
+
+./src/components/layout/Header.tsx
+Attempted import error: 'eventCategory' is not exported from '@/lib/site' (imported as 'eventCategory').
+
+Import trace for requested module:
+./src/components/layout/Header.tsx
+
+./src/components/layout/Header.tsx
+Attempted import error: 'advisoryCategory' is not exported from '@/lib/site' (imported as 'advisoryCategory').
+
+Import trace for requested module:
+./src/components/layout/Header.tsx
+
+./src/components/layout/Header.tsx
+Attempted import error: 'eventCategory' is not exported from '@/lib/site' (imported as 'eventCategory').
+
+Import trace for requested module:
+./src/components/layout/Header.tsx
+
+./src/components/layout/Footer.tsx
+Attempted import error: 'advisoryCategory' is not exported from '@/lib/site' (imported as 'advisoryCategory').
+
+Import trace for requested module:
+./src/components/layout/Footer.tsx
+./src/app/[locale]/layout.tsx
+
+./src/components/layout/Footer.tsx
+Attempted import error: 'eventCategory' is not exported from '@/lib/site' (imported as 'eventCategory').
+
+Import trace for requested module:
+./src/components/layout/Footer.tsx
+./src/app/[locale]/layout.tsx
+ ✓ Compiled in 785ms (673 modules)
+ ✓ Compiled in 619ms (672 modules)
+ ✓ Compiled in 748ms (672 modules)
+ ○ Compiling /[locale] ...
+ ✓ Compiled /[locale] in 1301ms (679 modules)
+ GET /ja 200 in 1690ms
+ ✓ Compiled /[locale]/services in 358ms (683 modules)
+ GET /ja/services 200 in 730ms
+ ✓ Compiled /[locale]/company in 261ms (688 modules)
+ GET /ja/company 200 in 574ms
+ ✓ Compiled /[locale]/contact in 495ms (703 modules)
+ GET /ja/contact 200 in 834ms
+ GET /ja/services/webinar 200 in 343ms
+ ✓ Compiled /_not-found in 334ms (707 modules)
+ GET /ja/services/advisory 404 in 430ms
+ GET /ja/services/sales 404 in 28ms
+ GET /ja/services 200 in 125ms
+ GET /ja 200 in 152ms
+ ✓ Compiled in 1130ms (721 modules)
+ ✓ Compiled in 1901ms (704 modules)
+ ✓ Compiled in 555ms (703 modules)
+ ✓ Compiled in 785ms (703 modules)
+[?25h
