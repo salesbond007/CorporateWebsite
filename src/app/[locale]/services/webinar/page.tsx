@@ -572,7 +572,16 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Flow">開催までの流れ</Heading>
-          <Reveal variant="none" className="relative mt-12 md:mt-16">
+          <Reveal variant="up" className="mt-8 flex justify-center md:mt-10">
+            <p className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-2 border-brand-500 bg-white px-6 py-3 md:px-8">
+              <span className="text-base font-bold text-ink">準備〜開催までの平均期間</span>
+              <span className="whitespace-nowrap font-black leading-none text-brand-500">
+                <span className="text-[2rem] tabular-nums md:text-[2.25rem]">1〜2</span>
+                <span className="ml-0.5 text-lg">ヶ月</span>
+              </span>
+            </p>
+          </Reveal>
+          <Reveal variant="none" className="relative mt-10 md:mt-14">
             {/* つなぐ線(PCは横、スマホは縦) */}
             <span aria-hidden="true" className="absolute left-[27px] top-7 hidden h-[2px] w-[calc(80%+1.2rem)] origin-left scale-x-0 bg-brand-500/30 transition-transform duration-[1600ms] ease-out group-data-[visible=true]/reveal:scale-x-100 lg:block" />
             <span aria-hidden="true" className="absolute bottom-7 left-[27px] top-7 w-[2px] origin-top scale-y-0 bg-brand-500/30 transition-transform duration-[1600ms] ease-out group-data-[visible=true]/reveal:scale-y-100 lg:hidden" />
