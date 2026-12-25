@@ -1,7 +1,7 @@
 /**
  * サイト共通のやわらかい線画イラスト(オリジナル)。
  * 黒の太めの線 + 1色のアクセントの塗り。丸い背景の上に置いて使う。
- * accent でアクセントの色を変えられる(情報セキュリティ=ピンク / 経営顧問=水色)。
+ * accent でアクセントの色を変えられる(情報セキュリティ=ピンク など)。
  */
 
 const K = "#1F1A1C";
@@ -140,21 +140,6 @@ export function IllWebSecurity({ accent = "#E8B9C5", className }: P) {
         <path d="M0 11v7" {...line} />
       </g>
       <path d="M86 136l-6 18h40l-6-18M70 154h60" {...line} />
-    </Svg>
-  );
-}
-
-/** 顧問・COO紹介(握手とのびる矢印) */
-export function IllAdvisory({ accent = "#B9CDEE", className }: P) {
-  return (
-    <Svg className={className} label="経営のプロと握手し、事業がのびていく絵">
-      <path d="M40 130l34-30 24 18 46-50" {...line} />
-      <path d="M128 66l18 2-2 18" {...line} />
-      <Bust x={62} y={150} s={0.8} accent={accent} />
-      <Bust x={138} y={150} s={0.8} />
-      <circle cx="74" cy="100" r="6" {...line} fill={accent} />
-      <circle cx="98" cy="118" r="6" {...line} fill="#fff" />
-      <path d="M30 40h26M43 27v26" {...line} />
     </Svg>
   );
 }

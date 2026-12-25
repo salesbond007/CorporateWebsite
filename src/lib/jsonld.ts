@@ -31,8 +31,8 @@ export function organizationJsonLd() {
       "（削除済み）",
       "上場準備（IPO）の情報セキュリティ体制整備",
       "（削除済み）",
-      "経営顧問",
-      "COO紹介",
+      "成果報酬型リード獲得",
+      "ウェビナー",
     ],
     foundingDate: site.founded,
     founder: {
