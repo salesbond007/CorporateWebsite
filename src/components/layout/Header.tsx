@@ -68,7 +68,7 @@ export function Header({ locale, dict }: Props) {
                     label: sv.title,
                     href: `${localePath("/services", locale)}#${sv.anchor}`,
                     children: (sv.children ?? []).map((ch) => ({
-                      label: ch.title,
+                      label: ch.comingSoon ? `${ch.title}（準備中）` : ch.title,
                       href: ch.href
                         ? localePath(ch.href, locale)
                         : `${localePath("/services", locale)}#${ch.slug}`,

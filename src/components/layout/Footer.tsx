@@ -34,7 +34,7 @@ export function Footer({ locale, dict }: Props) {
   const service: FooterLink[] = [communityCategory, ...serviceCategories.flatMap((c) => c.services), vendorCategory]
     .flatMap((s) => s.children ?? [s])
     .map((s) => ({
-      label: s.title,
+      label: s.comingSoon ? `${s.title}（準備中）` : s.title,
       href: s.href ? localePath(s.href, locale) : `${localePath("/services", locale)}#${s.slug}`,
     }));
 
