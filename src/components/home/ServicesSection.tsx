@@ -10,13 +10,6 @@ import { communityCategory, serviceCategories, vendorCategory } from "@/lib/site
 
 type Props = { locale: Locale };
 
-/**
- * カードを押した(ホバーした)ときに敷く写真。トップ(Hero)の背景の3枚目と同じもので、
- * カードごとに違う部分を見せる。
- */
-const CARD_PHOTO = "/hero/slide-3.png";
-const CARD_PHOTO_POSITIONS = ["12% 50%", "55% 50%", "95% 50%"];
-
 /** カード上部に常に見せる、事業ごとの写真 */
 const CATEGORY_PHOTOS: Record<string, string> = {
   community: "/photos/securitown/hero-1.webp",
@@ -48,31 +41,10 @@ export function ServicesSection({ locale }: Props) {
                 <Reveal variant="up" delay={i * 120} className="h-full">
                   <Link
                     href={`${servicesHref}#${cat.slug === "ai-security" ? "security" : cat.slug}`}
-                    className="group/card relative flex h-full flex-col overflow-hidden bg-white shadow-card ring-1 ring-ink/10 transition duration-500 ease-expo [perspective:900px] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(74,16,32,0.18)] active:translate-y-0"
+                    className="group/card relative flex h-full flex-col overflow-hidden bg-white shadow-card ring-1 ring-ink/10 transition duration-500 ease-expo hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(74,16,32,0.18)] active:translate-y-0"
                   >
-                    {/* 奥行きをつけて傾けた写真 + 白いモヤ */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 [transform-style:preserve-3d] group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-active/card:opacity-100 group-active/card:duration-150"
-                    >
-                      <span className="absolute inset-0 transition-transform duration-[1200ms] ease-expo [transform:rotateY(-24deg)_scale(1.65)] group-hover/card:[transform:rotateY(-12deg)_scale(1.35)] group-focus-visible/card:[transform:rotateY(-12deg)_scale(1.35)] group-active/card:[transform:rotateY(-12deg)_scale(1.35)]">
-                        <Image
-                          src={CARD_PHOTO}
-                          alt=""
-                          fill
-                          sizes="800px"
-                          className="object-cover"
-                          style={{ objectPosition: CARD_PHOTO_POSITIONS[i] }}
-                        />
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 to-white/80 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-active/card:opacity-100 group-active/card:duration-150"
-                    />
-
-                    {/* 写真の帯: 番号とアイコンを重ねる */}
-                    <span className="relative block aspect-[16/9] shrink-0 overflow-hidden bg-brand-700">
+                    {/* 写真の帯: 通常は白いモヤ、触れると赤いモヤに変わる */}
+                    <span className="relative block aspect-[16/9] shrink-0 overflow-hidden bg-white">
                       <Image
                         src={CATEGORY_PHOTOS[cat.slug]}
                         alt=""
@@ -80,19 +52,28 @@ export function ServicesSection({ locale }: Props) {
                         sizes="(min-width: 1024px) 400px, 100vw"
                         className="object-cover transition-transform duration-[1200ms] ease-expo group-hover/card:scale-[1.07] group-active/card:scale-[1.07]"
                       />
-                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-800/90 via-brand-600/35 to-brand-500/10" />
-                      <span className="absolute bottom-5 left-7 text-[4rem] font-black leading-none tabular-nums text-white md:left-8 md:text-[4.5rem]">
-                        {cat.number}
-                      </span>
-                      {Icon ? <Icon className="absolute bottom-6 right-7 h-12 w-12 text-white md:right-8" /> : null}
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/45 to-white/25 transition-opacity duration-500 group-hover/card:opacity-0 group-focus-visible/card:opacity-0 group-active/card:opacity-0 group-active/card:duration-150"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-brand-800/90 via-brand-600/50 to-brand-500/25 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-active/card:opacity-100 group-active/card:duration-150"
+                      />
+                      {Icon ? (
+                        <Icon className="absolute bottom-5 right-7 h-12 w-12 text-brand-500 transition-colors duration-500 group-hover/card:text-white group-focus-visible/card:text-white group-active/card:text-white md:right-8" />
+                      ) : null}
                     </span>
 
                     <span className="relative flex flex-1 flex-col px-7 pb-7 pt-7 md:px-8 md:pb-8">
                       <span className="block text-xs font-bold uppercase tracking-[0.2em] text-brand-500">{cat.subtitle}</span>
-                      <h3 className="mt-3 text-[1.5rem] font-black leading-snug tracking-[0.03em] text-ink">
-                        <CategoryTitle text={cat.title} />
+                      <h3 className="mt-3 flex items-baseline gap-3 font-black leading-snug text-ink">
+                        <span className="shrink-0 text-[2.25rem] leading-none lg:text-[1.875rem] xl:text-[2.25rem] tabular-nums text-brand-500">{cat.number}.</span>
+                        <span className="min-w-0 text-[clamp(1rem,5.2vw,1.375rem)] tracking-[0.02em] lg:text-[1.05rem] xl:text-[1.375rem]">
+                          <CategoryTitle text={cat.title} />
+                        </span>
                       </h3>
-                      <span className="mt-4 block text-[15px] leading-[1.9] text-ink/75 transition-colors group-hover/card:text-ink group-active/card:text-ink">
+                      <span className="mt-4 block text-[15px] leading-[1.9] text-ink/75">
                         {cat.summary}
                       </span>
 
