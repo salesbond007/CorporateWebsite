@@ -12,7 +12,7 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 const content = {
-  brand: "セールスボンド",
+  brand: "SecuriTown",
   headingSize: 54,
   audience: "AI・セキュリティ商材向け",
   lines: [
