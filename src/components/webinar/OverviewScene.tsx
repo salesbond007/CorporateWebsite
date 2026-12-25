@@ -1,6 +1,6 @@
 /*
  * サービス概要のイラスト。オンライン会議の画面(登壇者・参加者・操作バー)を正面から描き、
- * 左に運営(セールスボンド)、右にクライアントへ納品するリストを置く。
+ * 左に運営(SecuriTown)、右にクライアントへ納品するリストを置く。
  * スマホでは文字のラベルを隠し、番号と下の一覧で説明する。人物は顔のパーツを描かない。
  */
 
@@ -68,7 +68,7 @@ export function OverviewScene({ className }: { className?: string }) {
     <svg viewBox="0 0 1000 560" role="img" aria-labelledby="wb-scene-title wb-scene-desc" className={className}>
       <title id="wb-scene-title">オンラインウェビナーの役割分担</title>
       <desc id="wb-scene-desc">
-        企画はクライアントとセールスボンドが共同で行い、集客と配信をセールスボンドが担当します。クライアントにはオンラインでご登壇いただきます。AI・セキュリティに関心のある企業担当者がオンラインで参加し、有効なリードのリストをクライアントにお渡しします。
+        企画はクライアントとSecuriTown（運営）が共同で行い、集客と配信をSecuriTown（運営）が担当します。クライアントにはオンラインでご登壇いただきます。AI・セキュリティに関心のある企業担当者がオンラインで参加し、有効なリードのリストをクライアントにお渡しします。
       </desc>
       <style>{`
         .wb-scene-flow{animation:wb-scene 1.4s linear infinite}
@@ -143,7 +143,7 @@ export function OverviewScene({ className }: { className?: string }) {
       <rect x={582} y={429} width={20} height={14} fill="none" stroke={INK} strokeWidth={2.4} />
       <path d="M592 439 v-6 m-3.5 3 l3.5 -3.5 l3.5 3.5" stroke={INK} strokeWidth={2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
 
-      {/* ===== 左: 運営(セールスボンド) ===== */}
+      {/* ===== 左: 運営(SecuriTown) ===== */}
       <g>
         <path className={flow} d="M156 268 C176 268 178 250 196 250" stroke={WINE} strokeWidth={3} strokeDasharray="7 6" fill="none" />
         {/* 机とPC */}
@@ -184,7 +184,7 @@ export function OverviewScene({ className }: { className?: string }) {
       <Num n={4} x={960} y={200} />
 
       {/* ラベル(PCのみ) */}
-      <Label x={95} y={372} title="② セールスボンド" text="集客・配信" strong />
+      <Label x={95} y={372} title="② SecuriTown（運営）" text="集客・配信" strong />
       <Label x={918} y={366} title="④ クライアントへ納品" text="有効なリードの" strong />
       <text x={918} y={412} textAnchor="middle" fontSize={18} fontWeight={900} fill={INK} className="max-md:hidden">
         リスト
