@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,6 +9,13 @@ import type { Locale } from "@/i18n/config";
 import { communityCategory, serviceCategories, vendorCategory } from "@/lib/site";
 
 type Props = { locale: Locale };
+
+/**
+ * カードを押した(ホバーした)ときに敷く写真。トップ(Hero)の背景の3枚目と同じもので、
+ * カードごとに違う部分を見せる。
+ */
+const CARD_PHOTO = "/hero/slide-3.png";
+const CARD_PHOTO_POSITIONS = ["12% 50%", "55% 50%", "95% 50%"];
 
 /** トップページのサービス。3つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
 export function ServicesSection({ locale }: Props) {
@@ -33,23 +41,44 @@ export function ServicesSection({ locale }: Props) {
                 <Reveal variant="up" delay={i * 120} className="h-full">
                   <Link
                     href={`${servicesHref}#${cat.slug === "ai-security" ? "security" : cat.slug}`}
-                    className="group/card relative flex h-full flex-col overflow-hidden px-7 pb-8 pt-9 transition-colors duration-300 hover:bg-brand-500 md:min-h-[360px] md:px-9 md:pb-10 md:pt-11"
+                    className="group/card relative flex h-full flex-col overflow-hidden px-7 pb-8 pt-9 [perspective:900px] md:min-h-[360px] md:px-9 md:pb-10 md:pt-11"
                   >
-                    <span className="flex items-start justify-between">
-                      <span className="text-[3.5rem] font-black leading-none tabular-nums text-brand-500 transition-colors group-hover/card:text-white md:text-[4.5rem]">
+                    {/* 奥行きをつけて傾けた写真 + 白いモヤ */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 [transform-style:preserve-3d] group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-active/card:opacity-100 group-active/card:duration-150"
+                    >
+                      <span className="absolute inset-0 transition-transform duration-[1200ms] ease-expo [transform:rotateY(-24deg)_scale(1.65)] group-hover/card:[transform:rotateY(-12deg)_scale(1.35)] group-focus-visible/card:[transform:rotateY(-12deg)_scale(1.35)] group-active/card:[transform:rotateY(-12deg)_scale(1.35)]">
+                        <Image
+                          src={CARD_PHOTO}
+                          alt=""
+                          fill
+                          sizes="800px"
+                          className="object-cover"
+                          style={{ objectPosition: CARD_PHOTO_POSITIONS[i] }}
+                        />
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 to-white/80 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-active/card:opacity-100 group-active/card:duration-150"
+                    />
+
+                    <span className="relative flex items-start justify-between">
+                      <span className="text-[3.5rem] font-black leading-none tabular-nums text-brand-500 md:text-[4.5rem]">
                         {cat.number}
                       </span>
                       {Icon ? (
-                        <Icon className="h-12 w-12 text-ink/70 transition-colors group-hover/card:text-white md:h-14 md:w-14" />
+                        <Icon className="h-12 w-12 text-ink/70 transition-colors group-hover/card:text-ink group-active/card:text-ink md:h-14 md:w-14" />
                       ) : null}
                     </span>
-                    <span className="mt-10 block text-xs font-bold uppercase tracking-[0.24em] text-ink/45 transition-colors group-hover/card:text-white/70 md:mt-auto">
+                    <span className="relative mt-10 block text-xs font-bold uppercase tracking-[0.24em] text-ink/45 transition-colors group-hover/card:text-ink/80 group-active/card:text-ink/80 md:mt-auto">
                       {cat.subtitle}
                     </span>
-                    <h3 className="mt-3 text-[1.6rem] font-black leading-snug tracking-[0.04em] text-ink transition-colors group-hover/card:text-white md:text-[1.75rem]">
+                    <h3 className="relative mt-3 text-[1.6rem] font-black leading-snug tracking-[0.04em] text-ink md:text-[1.75rem]">
                       <CategoryTitle text={cat.title} />
                     </h3>
-                    <span className="mt-7 flex items-center justify-between border-t border-ink/10 pt-5 text-sm font-bold tracking-[0.12em] text-ink transition-colors group-hover/card:border-white/30 group-hover/card:text-white">
+                    <span className="relative mt-7 flex items-center justify-between border-t border-ink/10 pt-5 text-sm font-bold tracking-[0.12em] text-ink transition-colors group-hover/card:border-ink/30 group-active/card:border-ink/30">
                       サービスを見る
                       <span
                         aria-hidden="true"
