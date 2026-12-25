@@ -38,6 +38,8 @@ export function LogoMarquee() {
                 width={Math.round(160 * l.ratio)}
                 height={160}
                 sizes="300px"
+                // 流れて画面に入るため、遅延読み込みにしない(画像は小さい)
+                loading="eager"
                 className="h-[calc(var(--h)*0.72)] w-auto max-w-none md:h-[var(--h)]"
                 style={{ ["--h" as string]: `${l.h}px` }}
               />
