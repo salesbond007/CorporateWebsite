@@ -225,12 +225,12 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           breadcrumbJsonLd([
             { name: "ホーム", url: localePath("/", locale) },
             { name: "サービス一覧", url: localePath("/services", locale) },
-            { name: "共催ウェビナー事業（成果報酬型リード獲得支援）", url: localePath(PATH, locale) },
+            { name: "成果報酬型リード獲得（ウェビナー事業）", url: localePath(PATH, locale) },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "共催ウェビナー事業（成果報酬型リード獲得支援）",
+            name: "成果報酬型リード獲得（ウェビナー事業）",
             serviceType: "成果報酬型ウェビナーによるリード獲得支援",
             description: pageMeta.webinar.description,
             provider: { "@type": "Organization", name: site.name, url: site.url },
@@ -651,7 +651,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 accent="wine"
                 square
                 topics={[]}
-                fixedService="リード獲得（イベント事業）"
+                fixedService="成果報酬型リード獲得（ウェビナー事業）"
                 submitLabel="資料を請求する"
                 privacyHref={localePath("/privacy", locale)}
               />

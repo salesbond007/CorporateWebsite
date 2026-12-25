@@ -40,18 +40,10 @@ export const site = {
     "情報漏洩対策",
     "WordPress保守",
     "脆弱性診断",
-    "新規開拓",
-    "経営顧問",
-    "事業グロース",
-    "営業顧問",
-    "顧問紹介",
-    "COO紹介",
-    "営業代行",
-    "インサイドセールス",
-    "アポイント獲得",
-    "BtoB営業",
-    "BtoB営業支援",
-    "営業BPO",
+    "リード獲得",
+    "成果報酬型リード獲得",
+    "ウェビナー",
+    "共催ウェビナー",
     "飯住",
     "イイズミ",
   ],
@@ -147,11 +139,11 @@ export const serviceCategories: ServiceCategory[] = [
     services: [
       {
         slug: "ai-security",
-        number: "01",
+        number: "02",
         title: "セキュリティ対策事業",
         subtitle: "Security",
         summary:
-          "人材・仕組み・ツールの3つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
+          "人材と仕組みの2つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
         features: [],
         image: "/services/cards/ai-solutions.jpg",
         children: [
@@ -177,40 +169,30 @@ export const serviceCategories: ServiceCategory[] = [
               "取引先から求められるセキュリティ対策の水準を示す「SCS評価制度」の取得に向けて、現状の確認から規程・体制の整備、審査への対応までを支援します。",
             features: [],
           },
-          {
-            slug: "selection",
-            layer: "ツール",
-            number: "03",
-            title: "セキュリティサービスの選定/導入支援",
-            subtitle: "Selection & Implementation",
-            summary:
-              "数多くあるセキュリティ製品・サービスの中から、企業の課題と予算に合うものを選び、導入と社内への定着までを支援します。",
-            features: [],
-          },
         ],
       },
     ],
   },
 ];
 
-/** 経営顧問事業。サービス一覧・ナビ・フッターに掲載する */
-export const advisoryCategory: Service = {
-  slug: "advisory-business",
-  number: "02",
-  title: "経営顧問事業",
-  subtitle: "Growth Advisory",
+/** AI/セキュリティ企業向けの事業。サービス一覧・ナビ・フッターに掲載する */
+export const vendorCategory: Service = {
+  slug: "for-vendors",
+  number: "03",
+  title: "AI/セキュリティ企業向け事業",
+  subtitle: "For AI & Security Companies",
   summary:
-    "事業グロースを担う経営顧問・COOの紹介で、ベンチャー企業や新規事業の成長を支援します。",
+    "AIやセキュリティのソリューションを提供する企業に向けて、ウェビナーを通じたリード獲得など、販路を広げるための支援を行います。",
   features: [],
   children: [
     {
-      slug: "advisory",
+      slug: "webinar",
       number: "01",
-      title: "顧問・COO紹介",
-      href: "/services/advisory",
-      subtitle: "Executive Advisor / COO",
+      title: "成果報酬型リード獲得（ウェビナー事業）",
+      href: "/services/webinar",
+      subtitle: "Lead Generation",
       summary:
-        "3年の成長を1年で。元上場企業役員や元メガバンクCOOなど各業界のプロが経営に伴走し、販路開拓・アライアンス開拓・つながりの紹介でベンチャー企業や新規事業の早期グロースを支援します。",
+        "企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型のリード獲得サービスです。",
       features: [],
     },
   ],
@@ -219,7 +201,7 @@ export const advisoryCategory: Service = {
 /** コミュニティ事業(SecuriTown)。サービス一覧・ナビ・フッターに掲載する */
 export const communityCategory: Service = {
   slug: "community",
-  number: "03",
+  number: "01",
   title: "コミュニティ事業",
   subtitle: "Community",
   summary:
@@ -229,34 +211,19 @@ export const communityCategory: Service = {
     {
       slug: "securitown",
       number: "01",
-      title: "SecuriTown",
+      title: "コミュニティ運営",
       href: "/services/securitown",
-      subtitle: "Security Community",
+      subtitle: "SecuriTown",
       summary:
-        "学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まるコミュニティです。交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
+        "セキュリティコミュニティ「SecuriTown」の運営。学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まり、交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
       features: [],
     },
-  ],
-};
-
-/** イベント事業(成果報酬型ウェビナー)。サービス一覧・ナビ・フッターに掲載する */
-export const eventCategory: Service = {
-  slug: "event",
-  number: "04",
-  title: "イベント事業",
-  subtitle: "Event",
-  summary:
-    "AI・セキュリティをテーマにした共催ウェビナーで、関心のある企業担当者との接点をつくります。企画はクライアントと共同で行い、集客と配信は弊社が担当します。",
-  features: [],
-  children: [
     {
-      slug: "webinar",
-      number: "01",
-      title: "共催ウェビナー事業（成果報酬型リード獲得支援）",
-      href: "/services/webinar",
-      subtitle: "Lead Generation",
-      summary:
-        "企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型のリード獲得支援です。",
+      slug: "media",
+      number: "02",
+      title: "メディア運営（準備中）",
+      subtitle: "Media",
+      summary: "セキュリティやAIに関する情報を発信するメディアの運営を準備しています。",
       features: [],
     },
   ],

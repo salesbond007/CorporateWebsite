@@ -6,7 +6,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { advisoryCategory, communityCategory, eventCategory, serviceCategories, site } from "@/lib/site";
+import { communityCategory, serviceCategories, site, vendorCategory } from "@/lib/site";
 import { SecurityLayersDiagram, ServiceRows } from "@/components/services/SecurityLayers";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
@@ -33,7 +33,7 @@ export default function ServicesPage({
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   const security = serviceCategories[0].services[0];
-  const categories = [security, advisoryCategory, communityCategory, eventCategory];
+  const categories = [communityCategory, security, vendorCategory];
   const allChildren = categories.flatMap((c) => c.children ?? []);
 
   return (
@@ -86,12 +86,12 @@ export default function ServicesPage({
 
       {categories.map((cat, ci) => {
         const items = cat.children ?? [];
-        const isSecurity = ci === 0;
+        const isSecurity = cat === security;
         return (
           <section
             key={cat.slug}
             id={isSecurity ? "security" : cat.slug}
-            className={`scroll-mt-24 py-20 md:py-28 ${isSecurity ? "bg-white pt-0 md:pt-0" : ci % 2 === 1 ? "bg-[#F7F7F7]" : "bg-white"}`}
+            className={`scroll-mt-24 py-20 md:py-28 ${ci === 0 ? "bg-white pt-0 md:pt-0" : ci % 2 === 1 ? "bg-[#F7F7F7]" : "bg-white"}`}
           >
             <Container>
               <Reveal variant="none">
@@ -106,7 +106,7 @@ export default function ServicesPage({
                     <span className="text-2xl font-black tracking-normal">{cat.number}</span>
                     {cat.subtitle}
                   </p>
-                  <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-black tracking-[0.06em] text-ink">{cat.title}</h2>
+                  <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-black tracking-[0.06em] text-ink [word-break:auto-phrase]">{cat.title}</h2>
                 </div>
                 <p className="text-[clamp(1rem,1.5vw,1.1rem)] font-bold leading-[2.1] tracking-[0.04em] text-ink/80 md:pt-8">{cat.summary}</p>
               </Reveal>

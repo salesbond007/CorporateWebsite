@@ -17,7 +17,7 @@ export function LpHeader({
   items: Item[];
   ctaHref: string;
   ctaLabel: string;
-  /** "wine": ブランドカラー(角ボタン) / "blue": 経営顧問事業のLP(丸ボタン) */
+  /** "wine": ブランドカラー(角ボタン) / "blue": 丸ボタン */
   accent?: "wine" | "blue";
 }) {
   const blue = accent === "blue";

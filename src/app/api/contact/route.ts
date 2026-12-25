@@ -187,7 +187,7 @@ const enumLabels: Record<string, Record<string, string>> = {
   },
   serviceTypes: {
     "ai-security": "セキュリティ対策事業",
-    "new-business-development": "経営顧問事業",
+    "lead-generation": "成果報酬型リード獲得（ウェビナー事業）",
     "web-security": "ホームページの情報セキュリティ対策",
     "other-service": "その他",
   },
@@ -200,7 +200,6 @@ const enumLabels: Record<string, Record<string, string>> = {
   area: Object.fromEntries(talentAreaOptions.map((o) => [o.value, o.label])),
   partnerTypes: {
     "security-partner": "セキュリティ対策事業のパートナー",
-    "new-business-partner": "経営顧問事業のパートナー",
   },
 };
 
@@ -220,7 +219,7 @@ function serviceLabel(data: Record<string, unknown>): string {
   return serviceLeadServices[key] ?? "お問い合わせ";
 }
 
-/** 簡易LPのフォームの種類。リード獲得(イベント事業)LPは資料請求、それ以外は無料相談 */
+/** 簡易LPのフォームの種類。リード獲得(ウェビナー事業)LPは資料請求、それ以外は無料相談 */
 function serviceAction(data: Record<string, unknown>): string {
   return data.service === "webinar" ? "資料請求" : "無料相談のお申し込み";
 }
