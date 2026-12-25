@@ -1,0 +1,14 @@
+  ▲ Next.js 14.2.5
+  - Local:        http://localhost:3100
+
+ ✓ Starting...
+ ✓ Ready in 1686ms
+ ✓ Compiled /src/middleware in 249ms (74 modules)
+ ○ Compiling /[locale]/services/webinar ...
+Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled /[locale]/services/webinar in 3.9s (672 modules)
+ GET /ja/services/webinar 200 in 4442ms
+ GET /ja/services/webinar 200 in 393ms
+ GET /ja/services/webinar 200 in 306ms

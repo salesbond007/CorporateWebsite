@@ -166,7 +166,7 @@ const faq = [
   },
 ];
 
-const closing = "毎月5社限定で受け付けています。まずは、開拓したい担当者をお聞かせください。";
+const closing = "まずは、開拓したい担当者をお聞かせください。";
 
 /* ------------------------------------------------------------------ 部品 */
 
@@ -288,19 +288,14 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </Reveal>
               </h1>
               <Reveal variant="up" delay={500}>
-                <ul className="mt-8 grid grid-cols-[1fr_1.2fr_1fr] gap-2 whitespace-nowrap font-black leading-none text-brand-500 sm:flex sm:flex-wrap sm:gap-3">
+                <ul className="mt-8 grid grid-cols-2 gap-2 whitespace-nowrap font-black leading-none text-brand-500 sm:flex sm:flex-wrap sm:gap-3">
                   <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 sm:gap-1.5 sm:px-5 lg:px-7 lg:py-4">
-                    <span className="text-[11px] sm:text-base lg:text-2xl">初期費用</span>
-                    <span className="text-[1.6rem] sm:text-[2rem] lg:text-[3.25rem]">0</span>
-                    <span className="text-xs sm:text-base lg:text-2xl">円</span>
+                    <span className="text-sm sm:text-base lg:text-2xl">初期費用</span>
+                    <span className="text-[2rem] lg:text-[3.25rem]">0</span>
+                    <span className="text-sm sm:text-base lg:text-2xl">円</span>
                   </li>
-                  <li className="flex items-center justify-center border-[3px] border-brand-500 bg-white px-1 py-3 text-[0.9rem] tracking-[0.02em] sm:px-5 sm:text-[1.4rem] lg:px-7 lg:py-4 lg:text-[2.25rem]">
+                  <li className="flex items-center justify-center border-[3px] border-brand-500 bg-white px-1 py-3 text-[1.15rem] tracking-[0.02em] sm:px-5 sm:text-[1.4rem] lg:px-7 lg:py-4 lg:text-[2.25rem]">
                     完全成果報酬
-                  </li>
-                  <li className="flex items-baseline justify-center gap-0.5 border-[3px] border-brand-500 bg-white px-1 py-3 sm:gap-1 sm:px-5 lg:px-7 lg:py-4">
-                    <span className="text-xs sm:text-base lg:text-2xl">毎月</span>
-                    <span className="text-[1.6rem] sm:text-[2rem] lg:text-[3.25rem]">5</span>
-                    <span className="text-xs sm:text-base lg:text-2xl">社限定</span>
                   </li>
                 </ul>
               </Reveal>
@@ -643,11 +638,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         <Container className="text-center">
           <Reveal variant="up">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-brand-500">Contact</p>
-            <p className="mt-6 inline-flex items-baseline gap-1 bg-brand-500 px-5 py-2 font-black text-white">
-              <span className="text-base">毎月</span>
-              <span className="text-3xl leading-none">5</span>
-              <span className="text-base">社限定で受付中</span>
-            </p>
             <h2 className="mx-auto mt-7 max-w-3xl text-[clamp(1.5rem,3vw,2.25rem)] font-black leading-[1.7] tracking-[0.04em] text-ink [word-break:auto-phrase]">
               {closing}
             </h2>
