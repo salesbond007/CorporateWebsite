@@ -83,16 +83,18 @@ const reasons = [
   },
   {
     title: "ほぼ[ノーリスク]で始められる",
-    body: "申込がなければ、費用は発生しません。単価は1リード5,000円〜。集客にかかるマーケティング費用も弊社が負担します。",
+    body: "申込がなければ、費用は発生しません。単価は1リード5,000円〜。集客にかかるマーケティング費用もSecuriTown（運営）が負担します。",
   },
 ];
 
-const online = [
-  "企画のすり合わせ、集客、配信、リストの納品を含みます",
-  "初期費用、月額費用は0円です",
-  "単価は開催内容や対象の条件により異なり、開催前に確定します",
+/** 料金(オンライン開催)。費用が0円のもの */
+const priceZero = [
+  { label: "初期費用", value: "0", unit: "円" },
+  { label: "月額費用", value: "0", unit: "円" },
+  { label: "集客費用", value: "0", unit: "円" },
 ];
-const offline = ["会場、人数、内容に合わせてご提案します"];
+/** 料金に含まれるもの */
+const priceIncludes = ["企画のすり合わせ", "集客（バイネームリスト・SNSなど）", "当日の配信", "有効なリードのリストの納品"];
 
 const WINE = "#7A1E35";
 const reasonIcons = [ReasonIcon1, ReasonIcon2, ReasonIcon3];
@@ -102,7 +104,7 @@ const overview = {
   lead: ["ウェビナーを通じて、", "有効リードを獲得。"],
   rows: [
     { label: "クライアント", text: "オンラインでご登壇" },
-    { label: "セールスボンド", text: "集客・配信" },
+    { label: "SecuriTown（運営）", text: "集客・配信" },
     { label: "参加者", text: "AI・セキュリティに関心のある企業担当者" },
     { label: "クライアントへ納品", text: "有効なリードのリスト" },
   ],
@@ -139,9 +141,9 @@ const cases = [
 
 const flow = [
   { title: "ご相談", body: "開拓したい担当者と、ご紹介したい商材を伺います。" },
-  { title: "企画", body: "ベストなテーマと内容を、クライアントと弊社で厳密にすり合わせて決めます。" },
-  { title: "集客", body: "告知ページの作成からご案内まで、弊社が担当します。" },
-  { title: "開催", body: "配信は弊社が担当します。クライアントにはご登壇いただきます。" },
+  { title: "企画", body: "ベストなテーマと内容を、クライアントとSecuriTown（運営）で厳密にすり合わせて決めます。" },
+  { title: "集客", body: "告知ページの作成からご案内まで、SecuriTown（運営）が担当します。" },
+  { title: "開催", body: "配信はSecuriTown（運営）が担当します。クライアントにはご登壇いただきます。" },
   { title: "リストの納品・ご請求", body: "対象外を除いたリストをお渡しし、件数分だけご請求します。" },
 ];
 
@@ -322,7 +324,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         <Container>
           <Reveal variant="up">
             <p className="text-center text-xl font-black leading-[1.6] tracking-[0.04em] text-ink [word-break:auto-phrase] md:text-[1.75rem]">
-              <span className="text-brand-500">スタートアップ〜大手</span>まで、セミナー実績あり
+              <span className="text-brand-500">スタートアップ〜大手</span>まで、ウェビナー実績あり
             </p>
           </Reveal>
         </Container>
@@ -497,43 +499,69 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       <section id="price" className="scroll-mt-24 bg-white py-20 md:py-28">
         <Container>
           <Heading en="Price">料金</Heading>
-          <div className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2">
-            <Reveal variant="none" className="flex flex-col border border-t-0 border-ink/10 bg-white">
-              <span aria-hidden="true" className="block h-1 w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
-              <div className="flex flex-1 flex-col px-6 py-8 md:px-10 md:py-10">
-                <h3 className="text-xl font-black tracking-[0.06em] text-ink">オンライン開催</h3>
-                <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
+          <Reveal variant="up" className="mx-auto mt-12 max-w-[1000px] border-2 border-brand-500 bg-white md:mt-16">
+            {/* 見出しの帯 */}
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-brand-500 px-6 py-4 text-white md:px-10">
+              <p className="flex items-baseline gap-3">
+                <span className="text-xs font-bold tracking-[0.3em] text-white/70">ONLINE</span>
+                <span className="text-xl font-black tracking-[0.06em] md:text-2xl">オンライン開催</span>
+              </p>
+              <p className="bg-white px-3 py-1 text-sm font-black tracking-[0.08em] text-brand-500 md:text-base">完全成果報酬</p>
+            </div>
+
+            <div className="grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+              {/* 単価 */}
+              <div className="px-6 py-9 md:px-10 md:py-12">
+                <p className="text-base font-bold text-ink">1リードあたり</p>
+                <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
                   <span className="inline-block translate-y-6 opacity-0 transition-all delay-200 duration-1000 ease-expo group-data-[visible=true]/reveal:translate-y-0 group-data-[visible=true]/reveal:opacity-100">
-                    <Price className="text-[clamp(3.5rem,7vw,5rem)] leading-none" />
+                    <Price className="text-[clamp(4.25rem,9vw,6.75rem)] leading-none" />
                   </span>
-                  <span className="text-base font-bold text-ink">／1リード（税別）</span>
+                  <span className="text-base font-bold text-ink/70">（税別）</span>
                 </p>
-                <ul className="mt-8 space-y-3 border-t border-ink/10 pt-6">
-                  {online.map((t) => (
-                    <li key={t} className="flex gap-3 text-base leading-[1.9] text-ink/80">
-                      <span aria-hidden="true" className="mt-[0.8em] h-1.5 w-1.5 shrink-0 bg-brand-500" />
-                      {t}
+                <ul className="mt-9 grid grid-cols-3 gap-3 md:gap-5">
+                  {priceZero.map((z, i) => (
+                    <li key={z.label} className="relative pt-4">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100"
+                        style={{ transitionDelay: `${500 + i * 150}ms` }}
+                      />
+                      <span className="block text-xs font-bold leading-snug text-ink/60 md:text-sm">{z.label}</span>
+                      <span className="mt-1 block whitespace-nowrap font-black leading-none text-ink">
+                        {z.unit ? (
+                          <>
+                            <span className="text-[2rem] tabular-nums md:text-[2.5rem]">{z.value}</span>
+                            <span className="ml-0.5 text-base">{z.unit}</span>
+                          </>
+                        ) : (
+                          <span className="text-lg leading-[2.2rem] md:text-xl md:leading-[2.5rem]">{z.value}</span>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
-            </Reveal>
-            <Reveal variant="none" delay={150} className="flex flex-col border border-t-0 border-ink/10 bg-white">
-              <span aria-hidden="true" className="block h-1 w-full origin-left scale-x-0 bg-ink/30 transition-transform duration-1000 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
-              <div className="flex flex-1 flex-col px-6 py-8 md:px-10 md:py-10">
-                <h3 className="text-xl font-black tracking-[0.06em] text-ink">オフライン開催</h3>
-                <p className="mt-5 text-[clamp(2rem,4vw,2.75rem)] font-black leading-none tracking-[0.04em] text-ink">お見積もり</p>
-                <ul className="mt-8 space-y-3 border-t border-ink/10 pt-6">
-                  {offline.map((t) => (
-                    <li key={t} className="flex gap-3 text-base leading-[1.9] text-ink/80">
-                      <span aria-hidden="true" className="mt-[0.8em] h-1.5 w-1.5 shrink-0 bg-ink/40" />
+
+              {/* 料金に含まれるもの */}
+              <div className="border-t border-ink/10 bg-[#F7F7F7] px-6 py-9 md:border-l md:border-t-0 md:px-10 md:py-12">
+                <h3 className="text-lg font-black tracking-[0.04em] text-ink">料金に含まれるもの</h3>
+                <ul className="mt-5 space-y-3">
+                  {priceIncludes.map((t) => (
+                    <li key={t} className="flex items-center gap-3 border-b border-ink/10 pb-3 text-base font-bold text-ink">
+                      <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center bg-brand-500 text-white">
+                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.6}>
+                          <path d="M3 8.5l3.2 3L13 4.5" />
+                        </svg>
+                      </span>
                       {t}
                     </li>
                   ))}
                 </ul>
+                <p className="mt-5 text-sm leading-[1.8] text-ink/60">※単価は開催内容や対象の条件により異なり、開催前に確定します。</p>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
           <div className="mt-12 flex justify-center">
             <ConsultButton />
           </div>
