@@ -49,7 +49,7 @@ export const ReasonIcon2 = ({ className }: { className?: string }) => (
     ]}
   />
 );
-/** 理由3: ほぼノーリスク(チェックの入った盾) */
+/** 理由3: 低コスト(円のコイン) */
 export const ReasonIcon3 = ({ className }: { className?: string }) => (
-  <Icon className={className} paths={["M32 6 L54 14 V30 C54 44 44 53 32 58 C20 53 10 44 10 30 V14 Z", "M21 31 L29 39 L44 23"]} />
+  <Icon className={className} paths={["M32 6 A26 26 0 1 1 31.9 6", "M21 18 L32 33 L43 18", "M32 33 V48", "M23 34 H41", "M23 41 H41"]} />
 );

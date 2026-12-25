@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { HazePhoto } from "@/components/services/HazePhoto";
 import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
@@ -44,22 +44,8 @@ export function ServicesSection({ locale }: Props) {
                     className="group/card relative flex h-full flex-col overflow-hidden bg-white shadow-card ring-1 ring-ink/10 transition duration-500 ease-expo hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(74,16,32,0.18)] active:translate-y-0"
                   >
                     {/* 写真の帯: 通常は白いモヤ、触れると赤いモヤに変わる */}
-                    <span className="relative block aspect-[16/9] shrink-0 overflow-hidden bg-white">
-                      <Image
-                        src={CATEGORY_PHOTOS[cat.slug]}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 400px, 100vw"
-                        className="object-cover transition-transform duration-[1200ms] ease-expo group-hover/card:scale-[1.07] group-active/card:scale-[1.07]"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/45 to-white/25 transition-opacity duration-500 group-hover/card:opacity-0 group-focus-visible/card:opacity-0 group-active/card:opacity-0 group-active/card:duration-150"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-brand-800/90 via-brand-600/50 to-brand-500/25 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-active/card:opacity-100 group-active/card:duration-150"
-                      />
+                    <span className="relative block shrink-0">
+                      <HazePhoto src={CATEGORY_PHOTOS[cat.slug]} sizes="(min-width: 1024px) 400px, 100vw" className="aspect-[16/9]" />
                       {Icon ? (
                         <Icon className="absolute bottom-5 right-7 h-12 w-12 text-brand-500 transition-colors duration-500 group-hover/card:text-white group-focus-visible/card:text-white group-active/card:text-white md:right-8" />
                       ) : null}
