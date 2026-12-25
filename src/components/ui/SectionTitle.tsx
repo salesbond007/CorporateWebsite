@@ -60,7 +60,15 @@ export function SectionTitle({
         )}
       >
         {words.map((word, w) => (
-          <span key={w} className="inline-block overflow-hidden whitespace-nowrap pb-[0.06em] align-bottom">
+          // overflow-hidden だと枠の下端で行にそろい、語ごとに上下へずれることがある。
+          // clip-path で隠し、文字のベースラインでそろえる
+          <span
+            key={w}
+            className={cn(
+              "inline-block whitespace-nowrap pb-[0.06em] align-baseline [clip-path:inset(0_0_-0.17em)]",
+              w < words.length - 1 && "mr-[0.22em]",
+            )}
+          >
             {word.split("").map((ch) => {
               const i = charIndex++;
               return (
@@ -73,7 +81,6 @@ export function SectionTitle({
                 </span>
               );
             })}
-            {w < words.length - 1 ? <span className="inline-block">&nbsp;</span> : null}
           </span>
         ))}
         <span className="text-brand-500">.</span>
