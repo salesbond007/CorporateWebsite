@@ -8,8 +8,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { communityCategory, serviceCategories, site, vendorCategory, type Service } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
-import { SecurityLayersDiagram } from "@/components/services/SecurityLayers";
-import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
+import { CategoryTitle } from "@/components/services/CategoryIcons";
+import { HazePhoto } from "@/components/services/HazePhoto";
+import { CommunityFigure, ShieldFigure, WebinarFigure } from "@/components/services/ServiceFigures";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -32,45 +33,82 @@ function anchorOf(cat: Service) {
   return cat.slug === "ai-security" ? "security" : cat.slug;
 }
 
-/** サービスのカード。専用ページがあればリンク、準備中ならリンクなしで「準備中」と出す */
-function ServiceCard({ service: s, locale }: { service: Service; locale: Locale }) {
+/** 事業ごとの色と図。色はページ上部の目次と、各事業の面でそろえる */
+const looks: Record<
+  string,
+  { ground: string; dark?: boolean; Figure: (p: { className?: string }) => JSX.Element; figureFirst?: boolean }
+> = {
+  community: { ground: "bg-[#F6EBDC]", Figure: CommunityFigure },
+  "ai-security": { ground: "bg-brand-700", dark: true, Figure: ShieldFigure, figureFirst: true },
+  "for-vendors": { ground: "bg-[#DCE8EC]", Figure: WebinarFigure },
+};
+
+/** サービスごとの写真。無いもの(準備中のYOJIN)は文字だけの面にする */
+const photos: Record<string, string> = {
+  securitown: "/photos/securitown/hero-1.webp",
+  ciso: "/services/security-talent/ideal-01.webp",
+  scs: "/photos/ciso/governance.webp",
+  webinar: "/photos/webinar/hero-1.webp",
+};
+
+/** サービスのカード。専用ページがあればリンク、なければリンクなし。wide は写真を横に置く */
+function ServiceCard({ service: s, locale, wide }: { service: Service; locale: Locale; wide?: boolean }) {
+  const linked = Boolean(s.href && !s.comingSoon);
+  const media = wide ? "aspect-[16/9] md:aspect-auto md:w-1/2" : "aspect-[16/9]";
   const inner = (
     <>
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-brand-500" />
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/45">
-          <span className="text-brand-500">Service {s.number}</span>
-          {s.subtitle}
-          {s.comingSoon ? (
-            <span className="bg-ink/70 px-2.5 py-1 text-[11px] tracking-[0.12em] text-white">準備中</span>
-          ) : null}
+      {photos[s.slug] ? (
+        <HazePhoto src={photos[s.slug]} sizes="(min-width: 768px) 600px, 100vw" className={media} />
+      ) : (
+        <span aria-hidden="true" className={`flex shrink-0 items-end bg-[#F2B45F] px-7 pb-5 md:px-9 ${media}`}>
+          <span className="text-[clamp(3.5rem,8vw,6.5rem)] font-black leading-[0.8] tracking-[-0.04em] text-ink">
+            {s.title.split("｜")[0]}
+          </span>
         </span>
-        <h3 className="mt-3 text-[1.35rem] font-black leading-snug tracking-[0.03em] text-ink [word-break:auto-phrase] md:text-[1.6rem]">
+      )}
+      <span className={`flex flex-1 flex-col px-7 py-8 md:px-9 md:py-9 ${wide ? "md:justify-center md:py-14" : ""}`}>
+        {s.layer || s.comingSoon ? (
+          <span className="mb-3 flex">
+            <span
+              className={`px-2.5 py-1 text-[13px] font-bold ${
+                s.comingSoon ? "bg-ink/70 text-white" : s.layer === "人材" ? "bg-[#F2B45F] text-ink" : "bg-brand-400 text-white"
+              }`}
+            >
+              {s.comingSoon ? "準備中" : s.layer}
+            </span>
+          </span>
+        ) : null}
+        <h3 className="text-[1.4rem] font-black leading-snug tracking-[0.02em] text-ink [word-break:auto-phrase] md:text-[1.7rem]">
           {s.title}
         </h3>
-        <span className="mt-3 block text-base leading-[1.9] text-ink/65">{s.summary}</span>
+        <span className="mt-4 block text-base leading-[1.9] text-ink/75">{s.summary}</span>
+        {linked ? (
+          <span className="mt-auto flex items-center justify-between pt-8 text-[15px] font-bold text-ink">
+            詳しく見る
+            <span
+              aria-hidden="true"
+              className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white transition-transform duration-300 group-hover/card:translate-x-1"
+            >
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M6 3l5 5-5 5" />
+              </svg>
+            </span>
+          </span>
+        ) : null}
       </span>
-      {s.href ? (
-        <span
-          aria-hidden="true"
-          className="hidden h-12 w-12 shrink-0 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-colors sm:grid group-hover/card:border-brand-500 group-hover/card:bg-brand-500 group-hover/card:text-white md:h-14 md:w-14"
-        >
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-            <path d="M6 3l5 5-5 5" />
-          </svg>
-        </span>
-      ) : null}
     </>
   );
-  const cls = "relative flex items-center gap-6 border border-ink/10 bg-white py-7 pl-7 pr-5 md:gap-8 md:py-9 md:pl-10 md:pr-8";
-  if (s.href && !s.comingSoon) {
-    return (
-      <Link href={localePath(s.href, locale)} className={`group/card ${cls} transition-colors hover:border-brand-500`}>
-        {inner}
-      </Link>
-    );
-  }
-  return <div className={`${cls} ${s.comingSoon ? "border-dashed bg-white/60" : ""}`}>{inner}</div>;
+  const cls = `flex h-full flex-col overflow-hidden bg-white ${wide ? "md:flex-row" : ""}`;
+  return linked ? (
+    <Link
+      href={localePath(s.href!, locale)}
+      className={`group/card ${cls} transition duration-500 ease-expo hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(29,5,11,0.22)] active:translate-y-0`}
+    >
+      {inner}
+    </Link>
+  ) : (
+    <div className={cls}>{inner}</div>
+  );
 }
 
 export default function ServicesPage({
@@ -114,12 +152,6 @@ export default function ServicesPage({
 
       {/* ===== ページ見出し ===== */}
       <section className="relative isolate overflow-hidden bg-white">
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-4 top-8 -z-10 select-none whitespace-nowrap text-[clamp(6rem,17vw,16rem)] font-black leading-none tracking-tight text-brand-500/[0.04]"
-        >
-          Service
-        </p>
         <Container className="pb-10 pt-10 md:pb-14 md:pt-16">
           <nav aria-label="パンくずリスト" className="text-xs text-ink/50">
             <Link href={localePath("/", locale)} className="hover:text-ink">
@@ -132,77 +164,78 @@ export default function ServicesPage({
         </Container>
       </section>
 
-      {/* ===== 事業の目次 ===== */}
-      <nav aria-label="事業の一覧" className="bg-white pb-16 md:pb-24">
-        <Container>
-          <ul className="grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-3">
-            {categories.map((cat) => {
-              const Icon = categoryIcons[cat.slug];
-              return (
-                <li key={cat.slug} className="bg-white">
-                  <a
-                    href={`#${anchorOf(cat)}`}
-                    className="group/idx flex h-full items-center gap-4 px-6 py-6 transition-colors hover:bg-brand-500 md:px-8 md:py-7"
+      {/* ===== 事業の目次: 各事業の面と同じ色で並べる ===== */}
+      <nav aria-label="事業の一覧" className="bg-white">
+        <ul className="grid md:grid-cols-3">
+          {categories.map((cat) => {
+            const look = looks[cat.slug];
+            return (
+              <li key={cat.slug} className={`${look.ground} ${look.dark ? "text-white" : "text-ink"}`}>
+                <a
+                  href={`#${anchorOf(cat)}`}
+                  className="group/idx flex h-full items-center gap-4 px-5 py-6 sm:px-6 md:min-h-[11rem] md:items-end md:px-8 md:py-8"
+                >
+                  <span className="min-w-0 flex-1 text-lg font-black leading-snug tracking-[0.02em] lg:text-[1.45rem]">
+                    <span className="mr-3 tabular-nums md:mb-2 md:block">{cat.number}.</span>
+                    <CategoryTitle text={cat.title} />
+                  </span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover/idx:translate-y-1"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
                   >
-                    <span className="text-3xl font-black tabular-nums leading-none text-brand-500 transition-colors group-hover/idx:text-white">
-                      {cat.number}
-                    </span>
-                    <span className="min-w-0 flex-1 text-base font-black leading-snug tracking-[0.04em] text-ink transition-colors group-hover/idx:text-white md:text-lg">
-                      <CategoryTitle text={cat.title} />
-                    </span>
-                    {Icon ? <Icon className="h-9 w-9 shrink-0 text-ink/50 transition-colors group-hover/idx:text-white" /> : null}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
+                    <path d="M12 3v17M5 13l7 7 7-7" />
+                  </svg>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
 
-      {categories.map((cat, ci) => {
+      {categories.map((cat) => {
         const items = cat.children ?? [];
-        const isSecurity = cat === security;
-        const Icon = categoryIcons[cat.slug];
+        const look = looks[cat.slug];
         return (
           <section
             key={cat.slug}
             id={anchorOf(cat)}
-            className={`scroll-mt-24 py-20 md:py-28 ${ci % 2 === 0 ? "bg-[#F7F7F7]" : "bg-white"}`}
+            className={`scroll-mt-16 py-20 md:scroll-mt-20 md:py-28 ${look.ground} ${look.dark ? "text-white" : "text-ink"}`}
           >
             <Container>
-              <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-                {/* 事業(ジャンル)の見出し: 大きな番号と事業名 */}
-                <div className="lg:sticky lg:top-28">
-                  <Reveal variant="up">
-                    <p className="flex items-center gap-4">
-                      <span className="text-[4.5rem] font-black leading-none tabular-nums text-brand-500 md:text-[5.5rem]">{cat.number}</span>
-                      <span className="h-px flex-1 bg-ink/20" aria-hidden="true" />
-                      {Icon ? <Icon className="h-12 w-12 shrink-0 text-ink/60" /> : null}
-                    </p>
-                    <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-brand-500">{cat.subtitle}</p>
-                    <h2 className="mt-3 text-[clamp(1.9rem,3.6vw,2.75rem)] font-black leading-[1.35] tracking-[0.04em] text-ink">
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <Reveal variant="up">
+                  <h2 className="flex items-baseline gap-3 font-black leading-[1.35] md:gap-5">
+                    <span
+                      className={`shrink-0 text-[clamp(2.5rem,6vw,4.5rem)] leading-none tabular-nums ${look.dark ? "text-[#F2B45F]" : "text-brand-500"}`}
+                    >
+                      {cat.number}.
+                    </span>
+                    <span className="min-w-0 text-[clamp(1.35rem,3vw,2.35rem)] tracking-[0.02em]">
                       <CategoryTitle text={cat.title} />
-                    </h2>
-                    <p className="mt-6 text-base font-bold leading-[2] tracking-[0.03em] text-ink/70">{cat.summary}</p>
-                  </Reveal>
-                  {isSecurity ? (
-                    <div className="mx-auto mt-10 hidden max-w-[300px] lg:block">
-                      <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
-                    </div>
-                  ) : null}
-                </div>
-
-                {/* 各サービス: カードで見せる */}
-                <ul className="grid gap-5">
-                  {items.map((s, i) => (
-                    <li key={s.slug} id={s.slug} className="scroll-mt-28">
-                      <Reveal variant="up" delay={i * 120}>
-                        <ServiceCard service={s} locale={locale} />
-                      </Reveal>
-                    </li>
-                  ))}
-                </ul>
+                    </span>
+                  </h2>
+                  <p className={`mt-7 max-w-[34em] text-base font-medium leading-[2.05] md:text-[17px] ${look.dark ? "text-white/85" : "text-ink/80"}`}>
+                    {cat.summary}
+                  </p>
+                </Reveal>
+                <Reveal variant="fade" delay={150} className={look.figureFirst ? "lg:order-first" : undefined}>
+                  <look.Figure className="mx-auto h-auto w-full max-w-[520px]" />
+                </Reveal>
               </div>
+
+              <ul className={`mt-14 grid gap-6 md:mt-20 md:gap-8 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>
+                {items.map((s, i) => (
+                  <li key={s.slug} id={s.slug} className="scroll-mt-28">
+                    <Reveal variant="up" delay={i * 120} className="h-full">
+                      <ServiceCard service={s} locale={locale} wide={items.length === 1} />
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
             </Container>
           </section>
         );
@@ -212,8 +245,7 @@ export default function ServicesPage({
       <section className="bg-ink py-16 text-white md:py-20">
         <Container className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-bold tracking-[0.3em] text-white/60">CONTACT</p>
-            <p className="mt-3 text-xl font-black tracking-[0.04em] md:text-2xl">
+            <p className="text-xl font-black tracking-[0.04em] md:text-2xl">
               どのサービスが合うか、まずはご相談ください。
             </p>
           </div>
