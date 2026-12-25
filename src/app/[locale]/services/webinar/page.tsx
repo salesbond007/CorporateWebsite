@@ -75,14 +75,14 @@ function Emphasis({ text }: { text: string }) {
 const reasons = [
   {
     title: "お支払いは、[有効なリードの分だけ]",
-    body: "個人、フリーランス、フリーアドレスの申込は請求しません。",
+    body: "個人、フリーランス、学生、競合、重複、フリーアドレスの申込は請求しません。",
   },
   {
-    title: "[1万社以上]のバイネームリストにアプローチ",
-    body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストを中心にご案内。そのほかSNSなども幅広く活用して集客します。",
+    title: "[1万名以上]のバイネームリストにアプローチ",
+    body: "過去にAI関連の展示会やイベントに参加した、1万名以上のバイネームリストを中心にご案内。そのほかSNSなども幅広く活用して集客します。",
   },
   {
-    title: "ほぼ[ノーリスク]で始められる",
+    title: "[低コスト]で始められる",
     body: "申込がなければ、費用は発生しません。単価は1リード5,000円〜。集客にかかるマーケティング費用もSecuriTown（運営）が負担します。",
   },
 ];
@@ -93,6 +93,8 @@ const priceZero = [
   { label: "月額費用", value: "0", unit: "円" },
   { label: "集客費用", value: "0", unit: "円" },
 ];
+/** 有効リードに数えないもの(請求の対象外) */
+const excluded = ["個人", "フリーランス", "学生", "競合", "重複", "フリーアドレス"];
 /** 料金に含まれるもの */
 const priceIncludes = ["企画のすり合わせ", "集客（バイネームリスト・SNSなど）", "当日の配信", "有効なリードのリストの納品"];
 
@@ -148,6 +150,10 @@ const flow = [
 ];
 
 const faq = [
+  {
+    q: "有効リードの条件は何ですか？",
+    a: "お申込のうち、個人、フリーランス、学生、競合にあたる企業、重複、フリーアドレスを除いたものを有効リードとします。除いた分は請求しません。",
+  },
   {
     q: "申込が少なかった場合、費用はどうなりますか？",
     a: "集まった有効リードの分だけのご請求です。最低件数はありません。",
@@ -553,7 +559,15 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 text-sm leading-[1.8] text-ink/60">※単価は開催内容や対象の条件により異なり、開催前に確定します。</p>
+                <h3 className="mt-8 text-lg font-black tracking-[0.04em] text-ink">請求の対象外</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {excluded.map((t) => (
+                    <li key={t} className="border border-ink/20 bg-white px-3 py-1.5 text-[15px] font-bold text-ink">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-sm leading-[1.8] text-ink/60">※単価は開催内容や対象の条件により異なり、開催前に確定します。</p>
               </div>
             </div>
           </Reveal>
