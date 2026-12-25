@@ -122,6 +122,8 @@ export type Service = {
   image?: string;
   /** サービス図で示す「守りの層」の名前(例: 人材) */
   layer?: string;
+  /** 準備中(リンクなし、「準備中」と表示する) */
+  comingSoon?: boolean;
   /** このサービスに含まれる個別サービス(例: 情報セキュリティ対策 > ホームページの情報セキュリティ対策) */
   children?: Service[];
 };
@@ -211,9 +213,9 @@ export const communityCategory: Service = {
     {
       slug: "securitown",
       number: "01",
-      title: "コミュニティ運営",
+      title: "SecuriTown｜コミュニティ",
       href: "/services/securitown",
-      subtitle: "SecuriTown",
+      subtitle: "Community",
       summary:
         "セキュリティコミュニティ「SecuriTown」の運営。学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まり、交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
       features: [],
@@ -221,9 +223,10 @@ export const communityCategory: Service = {
     {
       slug: "media",
       number: "02",
-      title: "メディア運営（準備中）",
+      title: "YOJIN｜セキュリティ専門メディア",
       subtitle: "Media",
-      summary: "セキュリティやAIに関する情報を発信するメディアの運営を準備しています。",
+      summary: "セキュリティの最新動向や、企業がとるべき対策をわかりやすく発信する専門メディアです。現在、公開に向けて準備中です。",
+      comingSoon: true,
       features: [],
     },
   ],
