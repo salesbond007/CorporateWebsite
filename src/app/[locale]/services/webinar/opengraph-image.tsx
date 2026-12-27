@@ -14,7 +14,7 @@ export const contentType = OG_CONTENT_TYPE;
 const content = {
   brand: "SecuriTown",
   headingSize: 54,
-  audience: "AI・セキュリティ商材向け",
+  audience: "AI事業者・セキュリティ企業向け",
   lines: [
     [{ t: "AI/セキュリティに興味のある" }],
     [{ t: "企業担当者を、" }],
