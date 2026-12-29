@@ -6,19 +6,20 @@ import { HazePhoto } from "@/components/services/HazePhoto";
 import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
-import { serviceCategories, vendorCategory } from "@/lib/site";
+import { communityCategory, serviceCategories, vendorCategory } from "@/lib/site";
 
 type Props = { locale: Locale };
 
 /** カード上部に常に見せる、事業ごとの写真 */
 const CATEGORY_PHOTOS: Record<string, string> = {
+  community: "/photos/securitown/hero-1.webp",
   "ai-security": "/photos/ciso/governance.webp",
   "for-vendors": "/photos/webinar/hero-1.webp",
 };
 
-/** トップページのサービス。2つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
+/** トップページのサービス。3つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
 export function ServicesSection({ locale }: Props) {
-  const categories = [serviceCategories[0].services[0], vendorCategory];
+  const categories = [communityCategory, serviceCategories[0].services[0], vendorCategory];
   const servicesHref = localePath("/services", locale);
 
   return (
@@ -32,7 +33,7 @@ export function ServicesSection({ locale }: Props) {
           />
         </Reveal>
 
-        <ul className="mt-12 grid gap-7 md:mt-16 md:grid-cols-2">
+        <ul className="mt-12 grid gap-7 md:mt-16 lg:grid-cols-3">
           {categories.map((cat, i) => {
             const Icon = categoryIcons[cat.slug];
             return (
@@ -44,7 +45,7 @@ export function ServicesSection({ locale }: Props) {
                   >
                     {/* 写真の帯: 通常は白いモヤ、触れると赤いモヤに変わる */}
                     <span className="relative block shrink-0">
-                      <HazePhoto src={CATEGORY_PHOTOS[cat.slug]} sizes="(min-width: 768px) 600px, 100vw" className="aspect-[16/9]" />
+                      <HazePhoto src={CATEGORY_PHOTOS[cat.slug]} sizes="(min-width: 1024px) 400px, 100vw" className="aspect-[16/9]" />
                       {Icon ? (
                         <Icon className="absolute bottom-5 right-7 h-12 w-12 text-brand-500 transition-colors duration-500 group-hover/card:text-white group-focus-visible/card:text-white group-active/card:text-white md:right-8" />
                       ) : null}
@@ -53,8 +54,8 @@ export function ServicesSection({ locale }: Props) {
                     <span className="relative flex flex-1 flex-col px-7 pb-7 pt-7 md:px-8 md:pb-8">
                       <span className="block text-xs font-bold uppercase tracking-[0.2em] text-brand-500">{cat.subtitle}</span>
                       <h3 className="mt-3 flex items-baseline gap-3 font-black leading-snug text-ink">
-                        <span className="shrink-0 text-[2.25rem] leading-none tabular-nums text-brand-500">{cat.number}.</span>
-                        <span className="min-w-0 text-[clamp(1rem,5.2vw,1.375rem)] tracking-[0.02em] md:text-[1.2rem] lg:text-[1.5rem]">
+                        <span className="shrink-0 text-[2.25rem] leading-none lg:text-[1.875rem] xl:text-[2.25rem] tabular-nums text-brand-500">{cat.number}.</span>
+                        <span className="min-w-0 text-[clamp(1rem,5.2vw,1.375rem)] tracking-[0.02em] lg:text-[1.05rem] xl:text-[1.375rem]">
                           <CategoryTitle text={cat.title} />
                         </span>
                       </h3>

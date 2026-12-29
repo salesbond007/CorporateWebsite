@@ -40,6 +40,7 @@ export function IconVendor({ className }: P) {
 }
 
 export const categoryIcons: Record<string, (p: P) => JSX.Element> = {
+  community: IconCommunity,
   "ai-security": IconSecurity,
   "for-vendors": IconVendor,
 };
