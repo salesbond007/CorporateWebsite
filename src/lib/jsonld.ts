@@ -8,6 +8,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${base}/#organization`,
     name: site.legalName,
     legalName: site.legalName,
     alternateName: [site.legalNameEn, "Sales Bond", "セールスボンド"],
@@ -33,6 +34,8 @@ export function organizationJsonLd() {
       "ホームページの情報セキュリティ対策",
       "成果報酬型リード獲得",
       "ウェビナー",
+      "セミナー集客",
+      "AI事業者向けのリード獲得支援",
     ],
     foundingDate: site.founded,
     founder: {

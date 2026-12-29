@@ -1,7 +1,11 @@
 import type { Dictionary } from "@/i18n/dictionary";
 
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.salesbond1962.com",
+  // 公開先は www ありに統一する(環境変数が www なしでも、正式URL・サイトマップを www にそろえる)
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.salesbond1962.com").replace(
+    "://salesbond1962.com",
+    "://www.salesbond1962.com",
+  ),
   /** 構造化データ(Organization)に出力する公式URL */
   officialUrl: "https://www.salesbond1962.com",
   /** Used by site-wide JSON-LD; locale-specific copy comes from the dictionary. */
@@ -44,6 +48,8 @@ export const site = {
     "成果報酬型リード獲得",
     "ウェビナー",
     "共催ウェビナー",
+    "セミナー",
+    "AI事業者向けリード獲得",
     "飯住",
     "イイズミ",
   ],
@@ -193,7 +199,7 @@ export const vendorCategory: Service = {
       href: "/services/webinar",
       subtitle: "Lead Generation",
       summary:
-        "企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓する、成果報酬型のリード獲得サービスです。",
+        "AI事業者・セキュリティ企業向けの、成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓します。",
       features: [],
     },
   ],

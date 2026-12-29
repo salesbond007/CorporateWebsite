@@ -11,6 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     path: string;
     priority: number;
     changeFrequency: "daily" | "weekly" | "monthly" | "yearly";
+    /** 本文が日本語だけのページは、日本語URLだけを載せる */
+    jaOnly?: boolean;
   };
   const staticPaths: StaticPath[] = [
     { path: "", priority: 1.0, changeFrequency: "weekly" },
@@ -21,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
     },
     { path: "/services/ciso", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/services/webinar", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/services/webinar", priority: 0.9, changeFrequency: "monthly", jaOnly: true },
     { path: "/blog", priority: 0.8, changeFrequency: "daily" },
     { path: "/news", priority: 0.7, changeFrequency: "weekly" },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
@@ -31,14 +33,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const staticEntries: MetadataRoute.Sitemap = locales.flatMap((locale) =>
-    staticPaths.map(({ path, priority, changeFrequency }) => ({
+    staticPaths.filter((p) => !p.jaOnly || locale === "ja").map(({ path, priority, changeFrequency, jaOnly }) => ({
       url: `${base}/${locale}${path}`,
       lastModified: now,
       changeFrequency,
       priority,
       alternates: {
         languages: Object.fromEntries(
-          locales.map((l) => [l, `${base}/${l}${path}`]),
+          (jaOnly ? (["ja"] as const) : locales).map((l) => [l, `${base}/${l}${path}`]),
         ),
       },
     })),

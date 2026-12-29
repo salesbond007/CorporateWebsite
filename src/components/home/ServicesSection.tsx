@@ -2,12 +2,19 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { HazePhoto } from "@/components/services/HazePhoto";
 import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
 import { serviceCategories, vendorCategory } from "@/lib/site";
 
 type Props = { locale: Locale };
+
+/** カード上部に常に見せる、事業ごとの写真 */
+const CATEGORY_PHOTOS: Record<string, string> = {
+  "ai-security": "/photos/ciso/governance.webp",
+  "for-vendors": "/photos/webinar/hero-1.webp",
+};
 
 /** トップページのサービス。2つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
 export function ServicesSection({ locale }: Props) {
@@ -25,39 +32,62 @@ export function ServicesSection({ locale }: Props) {
           />
         </Reveal>
 
-        <ul className="mt-12 grid gap-px border border-ink/10 bg-ink/10 md:mt-16 md:grid-cols-2">
+        <ul className="mt-12 grid gap-7 md:mt-16 md:grid-cols-2">
           {categories.map((cat, i) => {
             const Icon = categoryIcons[cat.slug];
             return (
-              <li key={cat.slug} className="bg-white">
+              <li key={cat.slug}>
                 <Reveal variant="up" delay={i * 120} className="h-full">
                   <Link
                     href={`${servicesHref}#${cat.slug === "ai-security" ? "security" : cat.slug}`}
-                    className="group/card relative flex h-full flex-col overflow-hidden px-7 pb-8 pt-9 transition-colors duration-300 hover:bg-brand-500 md:min-h-[360px] md:px-9 md:pb-10 md:pt-11"
+                    className="group/card relative flex h-full flex-col overflow-hidden bg-white shadow-card ring-1 ring-ink/10 transition duration-500 ease-expo hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(74,16,32,0.18)] active:translate-y-0"
                   >
-                    <span className="flex items-start justify-between">
-                      <span className="text-[3.5rem] font-black leading-none tabular-nums text-brand-500 transition-colors group-hover/card:text-white md:text-[4.5rem]">
-                        {cat.number}
-                      </span>
+                    {/* 写真の帯: 通常は白いモヤ、触れると赤いモヤに変わる */}
+                    <span className="relative block shrink-0">
+                      <HazePhoto src={CATEGORY_PHOTOS[cat.slug]} sizes="(min-width: 768px) 600px, 100vw" className="aspect-[16/9]" />
                       {Icon ? (
-                        <Icon className="h-12 w-12 text-ink/70 transition-colors group-hover/card:text-white md:h-14 md:w-14" />
+                        <Icon className="absolute bottom-5 right-7 h-12 w-12 text-brand-500 transition-colors duration-500 group-hover/card:text-white group-focus-visible/card:text-white group-active/card:text-white md:right-8" />
                       ) : null}
                     </span>
-                    <span className="mt-10 block text-xs font-bold uppercase tracking-[0.24em] text-ink/45 transition-colors group-hover/card:text-white/70 md:mt-auto">
-                      {cat.subtitle}
-                    </span>
-                    <h3 className="mt-3 text-[1.6rem] font-black leading-snug tracking-[0.04em] text-ink transition-colors group-hover/card:text-white md:text-[1.75rem]">
-                      <CategoryTitle text={cat.title} />
-                    </h3>
-                    <span className="mt-7 flex items-center justify-between border-t border-ink/10 pt-5 text-sm font-bold tracking-[0.12em] text-ink transition-colors group-hover/card:border-white/30 group-hover/card:text-white">
-                      サービスを見る
-                      <span
-                        aria-hidden="true"
-                        className="grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-current transition-transform duration-300 group-hover/card:translate-x-1"
-                      >
-                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
-                          <path d="M6 3l5 5-5 5" />
-                        </svg>
+
+                    <span className="relative flex flex-1 flex-col px-7 pb-7 pt-7 md:px-8 md:pb-8">
+                      <span className="block text-xs font-bold uppercase tracking-[0.2em] text-brand-500">{cat.subtitle}</span>
+                      <h3 className="mt-3 flex items-baseline gap-3 font-black leading-snug text-ink">
+                        <span className="shrink-0 text-[2.25rem] leading-none tabular-nums text-brand-500">{cat.number}.</span>
+                        <span className="min-w-0 text-[clamp(1rem,5.2vw,1.375rem)] tracking-[0.02em] md:text-[1.2rem] lg:text-[1.5rem]">
+                          <CategoryTitle text={cat.title} />
+                        </span>
+                      </h3>
+                      <span className="mt-4 block text-[15px] leading-[1.9] text-ink/75">
+                        {cat.summary}
+                      </span>
+
+                      {/* この事業に含まれるサービス */}
+                      <span className="mt-6 block border-t border-ink/15">
+                        {(cat.children ?? []).map((c) => (
+                          <span
+                            key={c.slug}
+                            className="flex items-center gap-3 border-b border-ink/15 py-3 text-sm font-bold leading-snug text-ink"
+                          >
+                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-brand-500" />
+                            <span className="min-w-0 flex-1 [word-break:auto-phrase]">{c.title}</span>
+                            {c.comingSoon ? (
+                              <span className="shrink-0 bg-ink/70 px-2 py-0.5 text-[11px] tracking-[0.1em] text-white">準備中</span>
+                            ) : null}
+                          </span>
+                        ))}
+                      </span>
+
+                      <span className="mt-auto flex items-center justify-between pt-7 text-sm font-bold tracking-[0.12em] text-ink">
+                        サービスを見る
+                        <span
+                          aria-hidden="true"
+                          className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white transition-transform duration-300 group-hover/card:translate-x-1"
+                        >
+                          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
+                            <path d="M6 3l5 5-5 5" />
+                          </svg>
+                        </span>
                       </span>
                     </span>
                   </Link>

@@ -11,6 +11,8 @@ type PageMetaInput = {
   locale: Locale;
   /** meta keywords(任意) */
   keywords?: readonly string[];
+  /** 本文が日本語だけのページ。英語URLも日本語ページを正式URLとし、重複を避ける */
+  jaOnly?: boolean;
   /** SNS共有時のサイト名(既定は会社名。セキュプロLPでは「セキュプロ」) */
   siteName?: string;
 };
@@ -25,10 +27,11 @@ export function pageMetadata({
   path,
   locale,
   keywords,
+  jaOnly = false,
   siteName = site.name,
 }: PageMetaInput): Metadata {
   const suffix = path === "/" ? "" : path;
-  const url = `/${locale}${suffix}`;
+  const url = `/${jaOnly ? "ja" : locale}${suffix}`;
   return {
     title: { absolute: title },
     description,
@@ -37,7 +40,7 @@ export function pageMetadata({
       canonical: url,
       languages: {
         ja: `/ja${suffix}`,
-        en: `/en${suffix}`,
+        ...(jaOnly ? {} : { en: `/en${suffix}` }),
         "x-default": `/ja${suffix}`,
       },
     },
@@ -118,9 +121,32 @@ export const pageMeta = {
     ],
   },
   webinar: {
-    title: "成果報酬型リード獲得（ウェビナー事業）｜1リード5,000円〜｜SecuriTown",
+    title: "AI事業者向けリード獲得ウェビナー・セミナー｜1リード5,000円〜｜セールスボンド株式会社",
     description:
-      "AI/セキュリティに興味のある企業担当者を、1リード5,000円〜（税別）で開拓できる、成果報酬型のリード獲得サービス（ウェビナー事業）。企画はクライアントと共同で行い、集客と配信はSecuriTown（運営）が担当します。初期費用0円・月額費用0円。個人やフリーアドレスの申込は請求しません。資料請求を受付中。",
+      "AI事業者・セキュリティ企業向けの成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の集客から配信までをセールスボンド株式会社が担当し、1リード5,000円〜（税別）で、有効リードの分だけご請求します。初期費用・月額費用は0円。",
+    keywords: [
+      "ウェビナー",
+      "セミナー",
+      "オンラインセミナー",
+      "リード獲得",
+      "成果報酬型リード獲得",
+      "BtoBリード獲得",
+      "見込み客獲得",
+      "AI事業者向け",
+      "AI企業",
+      "セキュリティ企業",
+      "SaaS",
+      "ウェビナー集客",
+      "セミナー集客",
+      "集客代行",
+      "共催ウェビナー",
+      "共催セミナー",
+      "ウェビナー運営代行",
+      "成果報酬",
+      "SecuriTown",
+      "セールスボンド",
+      "セールスボンド株式会社",
+    ],
   },
   contact: {
     title: "お問い合わせ｜セールスボンド株式会社",

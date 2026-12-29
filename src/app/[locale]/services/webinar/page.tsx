@@ -33,6 +33,7 @@ export function generateMetadata({
     ...pageMeta.webinar,
     path: PATH,
     locale: params.locale,
+    jaOnly: true,
   });
 }
 
@@ -75,14 +76,14 @@ function Emphasis({ text }: { text: string }) {
 const reasons = [
   {
     title: "お支払いは、[有効なリードの分だけ]",
-    body: "個人、フリーランス、フリーアドレスの申込は請求しません。",
+    body: "個人、フリーランス、学生、競合、重複、フリーアドレスの申込は請求しません。",
   },
   {
-    title: "[1万社以上]のバイネームリストにアプローチ",
-    body: "過去にAI関連の展示会やイベントに参加した、1万社以上のバイネームリストを中心にご案内。そのほかSNSなども幅広く活用して集客します。",
+    title: "[1万名以上]のバイネームリストにアプローチ",
+    body: "過去にAI関連の展示会やイベントに参加した、1万名以上のバイネームリストを中心にご案内。そのほかSNSなども幅広く活用して集客します。",
   },
   {
-    title: "ほぼ[ノーリスク]で始められる",
+    title: "[低コスト]で始められる",
     body: "申込がなければ、費用は発生しません。単価は1リード5,000円〜。集客にかかるマーケティング費用もSecuriTown（運営）が負担します。",
   },
 ];
@@ -93,6 +94,8 @@ const priceZero = [
   { label: "月額費用", value: "0", unit: "円" },
   { label: "集客費用", value: "0", unit: "円" },
 ];
+/** 有効リードに数えないもの(請求の対象外) */
+const excluded = ["個人", "フリーランス", "学生", "競合", "重複", "フリーアドレス"];
 /** 料金に含まれるもの */
 const priceIncludes = ["企画のすり合わせ", "集客（バイネームリスト・SNSなど）", "当日の配信", "有効なリードのリストの納品"];
 
@@ -149,8 +152,32 @@ const flow = [
 
 const faq = [
   {
+    q: "どのようなサービスですか？",
+    a: "セールスボンド株式会社が提供する、AI事業者・セキュリティ企業向けの成果報酬型リード獲得サービスです。ウェビナー（オンラインセミナー）の集客と配信をSecuriTown（運営）が担当し、集まった有効リードのリストを1リード5,000円〜（税別）で納品します。",
+  },
+  {
+    q: "有効リードの条件は何ですか？",
+    a: "お申込のうち、個人、フリーランス、学生、競合にあたる企業、重複、フリーアドレスを除いたものを有効リードとします。除いた分は請求しません。",
+  },
+  {
     q: "申込が少なかった場合、費用はどうなりますか？",
     a: "集まった有効リードの分だけのご請求です。最低件数はありません。",
+  },
+  {
+    q: "費用はいくらかかりますか？",
+    a: "1リード5,000円〜（税別）です。初期費用、月額費用、集客費用はかかりません。単価は開催内容や対象の条件により異なり、開催前に確定します。",
+  },
+  {
+    q: "ウェビナーとセミナーは違うものですか？",
+    a: "ウェビナーは、オンラインで開催するセミナーのことです。本サービスのセミナーは、オンラインで開催します。",
+  },
+  {
+    q: "AI事業者以外でも利用できますか？",
+    a: "はい。セキュリティ企業のほか、SaaS・ITツール、システムの受託開発、DX支援・SIer、IT人材サービスの企業とも相性の良いサービスです。",
+  },
+  {
+    q: "相談から開催まで、どのくらいかかりますか？",
+    a: "準備から開催までの平均期間は1〜2ヶ月です。",
   },
   {
     q: "リード数の保証はありますか？",
@@ -164,6 +191,17 @@ const faq = [
     q: "開催後の営業もお願いできますか？",
     a: "リストの納品までが対象です。その後の営業は、クライアントにてお願いします。",
   },
+];
+
+/** サービス概要の表。検索やAIの回答で引用されやすいよう、要点を1か所にまとめる */
+const summary = [
+  { label: "サービス名", text: "成果報酬型リード獲得（ウェビナー事業）" },
+  { label: "提供会社", text: "セールスボンド株式会社（SecuriTownを運営）" },
+  { label: "対象", text: "AI事業者、セキュリティ企業、SaaS・ITツール、受託開発、DX支援・SIer、IT人材サービスなど" },
+  { label: "内容", text: "ウェビナー（オンラインセミナー）の企画のすり合わせ、集客、当日の配信、有効リードのリストの納品" },
+  { label: "料金", text: "1リード5,000円〜（税別）。初期費用・月額費用・集客費用は0円" },
+  { label: "請求の対象外", text: excluded.join("、") },
+  { label: "準備期間", text: "準備から開催まで平均1〜2ヶ月" },
 ];
 
 const closing = "まずは、開拓したい担当者をお聞かせください。";
@@ -231,9 +269,18 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             "@context": "https://schema.org",
             "@type": "Service",
             name: "成果報酬型リード獲得（ウェビナー事業）",
-            serviceType: "成果報酬型ウェビナーによるリード獲得支援",
+            alternateName: ["AI事業者向けリード獲得ウェビナー", "成果報酬型セミナー集客"],
+            serviceType: "ウェビナー（オンラインセミナー）による成果報酬型リード獲得支援",
+            url: `${site.url.replace(/\/$/, "")}/ja${PATH}`,
+            audience: { "@type": "BusinessAudience", audienceType: "AI事業者・セキュリティ企業・SaaS企業" },
+            brand: { "@type": "Brand", name: "SecuriTown" },
             description: pageMeta.webinar.description,
-            provider: { "@type": "Organization", name: site.name, url: site.url },
+            provider: {
+              "@type": "Organization",
+              "@id": `${site.url.replace(/\/$/, "")}/#organization`,
+              name: site.legalName,
+              url: site.url,
+            },
             areaServed: { "@type": "Country", name: "日本" },
             offers: {
               "@type": "Offer",
@@ -266,6 +313,9 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           <div>
             <div>
               <h1 className="font-black leading-[1.45] tracking-[0.03em] text-ink">
+                <Reveal as="span" variant="up" className="mb-5 block text-[clamp(1.05rem,1.8vw,1.4rem)] text-brand-500 [word-break:auto-phrase]">
+                  AI事業者・セキュリティ企業向け リード獲得
+                </Reveal>
                 <Reveal as="span" variant="up" delay={50} className="mb-4 block text-[clamp(1.75rem,3.4vw,2.75rem)]">
                   <span className="bg-brand-500 px-3 py-1 text-white [box-decoration-break:clone]">ウェビナー施策</span>
                   <span className="ml-1">で、</span>
@@ -376,6 +426,11 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <br />
             {overview.lead[1]}
           </Heading>
+          <Reveal variant="up" delay={100}>
+            <p className="mx-auto mt-7 max-w-[46rem] text-base font-medium leading-[2] text-ink/80 md:text-center md:text-[17px]">
+              セールスボンド株式会社が提供する、AI事業者・セキュリティ企業のためのリード獲得サービスです。ウェビナー（オンラインセミナー）の集客から配信、有効リードのリストの納品までを、成果報酬で行います。
+            </p>
+          </Reveal>
           <Reveal variant="fade" delay={200} className="mt-8 overflow-hidden md:mt-14">
             <OverviewScene className="mx-auto h-auto w-full max-w-[1000px]" />
           </Reveal>
@@ -553,7 +608,15 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 text-sm leading-[1.8] text-ink/60">※単価は開催内容や対象の条件により異なり、開催前に確定します。</p>
+                <h3 className="mt-8 text-lg font-black tracking-[0.04em] text-ink">請求の対象外</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {excluded.map((t) => (
+                    <li key={t} className="border border-ink/20 bg-white px-3 py-1.5 text-[15px] font-bold text-ink">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-sm leading-[1.8] text-ink/60">※単価は開催内容や対象の条件により異なり、開催前に確定します。</p>
               </div>
             </div>
           </Reveal>
@@ -601,6 +664,23 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 </li>
               ))}
             </ol>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* サービス概要の表 */}
+      <section id="summary" className="scroll-mt-24 bg-white pt-20 md:pt-28">
+        <Container>
+          <Heading en="Outline">サービス概要</Heading>
+          <Reveal variant="up" className="mx-auto mt-10 max-w-[1000px] md:mt-12">
+            <dl className="border-t-2 border-brand-500">
+              {summary.map((r) => (
+                <div key={r.label} className="grid gap-1 border-b border-ink/15 py-5 md:grid-cols-[13rem_1fr] md:gap-6 md:py-6">
+                  <dt className="text-base font-black text-brand-500">{r.label}</dt>
+                  <dd className="text-base font-medium leading-[1.85] text-ink">{r.text}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </Container>
       </section>
