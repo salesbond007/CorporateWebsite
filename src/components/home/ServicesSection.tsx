@@ -5,13 +5,13 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
-import { communityCategory, serviceCategories, vendorCategory } from "@/lib/site";
+import { serviceCategories, vendorCategory } from "@/lib/site";
 
 type Props = { locale: Locale };
 
-/** トップページのサービス。3つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
+/** トップページのサービス。2つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
 export function ServicesSection({ locale }: Props) {
-  const categories = [communityCategory, serviceCategories[0].services[0], vendorCategory];
+  const categories = [serviceCategories[0].services[0], vendorCategory];
   const servicesHref = localePath("/services", locale);
 
   return (
@@ -25,7 +25,7 @@ export function ServicesSection({ locale }: Props) {
           />
         </Reveal>
 
-        <ul className="mt-12 grid gap-px border border-ink/10 bg-ink/10 md:mt-16 md:grid-cols-3">
+        <ul className="mt-12 grid gap-px border border-ink/10 bg-ink/10 md:mt-16 md:grid-cols-2">
           {categories.map((cat, i) => {
             const Icon = categoryIcons[cat.slug];
             return (

@@ -6,9 +6,8 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { communityCategory, serviceCategories, site, vendorCategory, type Service } from "@/lib/site";
+import { serviceCategories, site, vendorCategory, type Service } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
-import { SecurityLayersDiagram } from "@/components/services/SecurityLayers";
 import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
@@ -81,7 +80,7 @@ export default function ServicesPage({
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   const security = serviceCategories[0].services[0];
-  const categories = [communityCategory, security, vendorCategory];
+  const categories = [security, vendorCategory];
   const allChildren = categories.flatMap((c) => c.children ?? []);
 
   return (
@@ -135,7 +134,7 @@ export default function ServicesPage({
       {/* ===== 事業の目次 ===== */}
       <nav aria-label="事業の一覧" className="bg-white pb-16 md:pb-24">
         <Container>
-          <ul className="grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-3">
+          <ul className="grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-2">
             {categories.map((cat) => {
               const Icon = categoryIcons[cat.slug];
               return (
@@ -161,7 +160,6 @@ export default function ServicesPage({
 
       {categories.map((cat, ci) => {
         const items = cat.children ?? [];
-        const isSecurity = cat === security;
         const Icon = categoryIcons[cat.slug];
         return (
           <section
@@ -185,11 +183,6 @@ export default function ServicesPage({
                     </h2>
                     <p className="mt-6 text-base font-bold leading-[2] tracking-[0.03em] text-ink/70">{cat.summary}</p>
                   </Reveal>
-                  {isSecurity ? (
-                    <div className="mx-auto mt-10 hidden max-w-[300px] lg:block">
-                      <SecurityLayersDiagram layers={items.map((s) => s.layer ?? "")} />
-                    </div>
-                  ) : null}
                 </div>
 
                 {/* 各サービス: カードで見せる */}
