@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { SiteMenu } from "./SiteMenu";
 import { localePath } from "@/i18n/path";
-import { communityCategory, vendorCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
+import { vendorCategory, navigation, navHref, serviceCategories } from "@/lib/site";
 import { ExternalIcon } from "@/components/services/LpFooter";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
@@ -30,7 +30,7 @@ export function Header({ locale, dict }: Props) {
 
   // 各サービスのLPでは独自の目次ナビゲーションを使うため、サイトのヘッダーは出さない
   if (
-    /\/services\/(web-security|ciso|security-talent|securitown)\/?$/.test(
+    /\/services\/(web-security|ciso|securitown)\/?$/.test(
       pathname ?? "",
     )
   )
@@ -61,7 +61,6 @@ export function Header({ locale, dict }: Props) {
                   label={dict.nav.services}
                   href={navHref(item, locale)}
                   items={[
-                    { ...communityCategory, anchor: "community" },
                     { ...serviceCategories[0].services[0], anchor: "security" },
                     { ...vendorCategory, anchor: "for-vendors" },
                   ].map((sv) => ({
@@ -88,16 +87,6 @@ export function Header({ locale, dict }: Props) {
         </nav>
 
         <div className="flex items-center gap-3 md:gap-5 lg:gap-8">
-          <a
-            href={localePath(talentLpPath, locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden h-11 items-center gap-1.5 whitespace-nowrap border border-ink/25 px-4 text-[13px] font-bold tracking-[0.04em] text-ink transition-colors hover:border-brand-500 hover:text-brand-500 md:inline-flex"
-          >
-（削除済み）<span className="hidden xl:inline">（セキュリティ人材）</span>はこちら
-            <ExternalIcon className="h-3 w-3" />
-            <span className="sr-only">(新しいタブで開く)</span>
-          </a>
           <Button
             href={localePath("/contact", locale)}
             size="md"

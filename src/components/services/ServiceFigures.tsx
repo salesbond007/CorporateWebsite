@@ -39,23 +39,23 @@ export function CommunityFigure({ className }: { className?: string }) {
 
 const SHIELD = "M0 -200 L170 -140 V10 C170 110 95 175 0 215 C-95 175 -170 110 -170 10 V-140 Z";
 
-/** セキュリティ対策: 会社を、人材と仕組みの2枚の盾が包む */
+/** セキュリティ対策:（削除済み）(（削除済み）)とコミュニティ(SecuriTown)の2枚の盾が包む */
 export function ShieldFigure({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 560 500"
       className={className}
       role="img"
-      aria-label="企業を、内側の人材と外側の仕組みの2枚の盾が包んで守る図"
+      aria-label="（削除済み）"
     >
       <path d={SHIELD} transform="translate(280 238) scale(1.13)" fill="#A83B57" />
       <path d={SHIELD} transform="translate(280 246) scale(.77)" fill="#F2B45F" />
       <path d={SHIELD} transform="translate(280 258) scale(.42)" fill="#fff" />
       <text x="280" y="58" fill="#fff" fontSize="25" {...text}>
-        仕組み
+        コミュニティ
       </text>
       <text x="280" y="140" fill={INK} fontSize="25" {...text}>
-        人材
+（削除済み）
       </text>
       {/* 会社の建物 */}
       <g fill={WINE}>
