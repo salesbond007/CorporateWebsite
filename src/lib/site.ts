@@ -147,18 +147,27 @@ export const serviceCategories: ServiceCategory[] = [
     services: [
       {
         slug: "ai-security",
-        number: "02",
+        number: "01",
         title: "セキュリティ対策事業",
         subtitle: "Security",
         summary:
-          "人材と仕組みの2つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
+          "セキュリティ人材・セキュリティ企業・課題を持つ企業が集まるコミュニティと、セキュリティのプロ人材の活用で、企業の守りを支えます。",
         features: [],
         image: "/services/cards/ai-solutions.jpg",
         children: [
           {
-            slug: "ciso",
-            layer: "人材",
+            slug: "securitown",
             number: "01",
+            title: "SecuriTown｜コミュニティ",
+            href: "/services/securitown",
+            subtitle: "Community",
+            summary:
+              "学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まるコミュニティです。交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
+            features: [],
+          },
+          {
+            slug: "ciso",
+            number: "02",
             title: "セキュプロ",
             href: "/services/ciso",
             subtitle: "Security Professionals",
@@ -166,16 +175,6 @@ export const serviceCategories: ServiceCategory[] = [
               "専任者を雇わずに、セキュリティのプロ人材を活用できるサービスです。相談役ひとりから専門家チームまで、課題やフェーズに合わせて必要なプロが対応します。",
             features: [],
             image: "/services/cards/ai-solutions.jpg",
-          },
-          {
-            slug: "scs",
-            layer: "仕組み",
-            number: "02",
-            title: "SCS評価制度取得支援",
-            subtitle: "SCS Evaluation",
-            summary:
-              "取引先から求められるセキュリティ対策の水準を示す「SCS評価制度」の取得に向けて、現状の確認から規程・体制の整備、審査への対応までを支援します。",
-            features: [],
           },
         ],
       },
@@ -186,7 +185,7 @@ export const serviceCategories: ServiceCategory[] = [
 /** AI/セキュリティ企業向けの事業。サービス一覧・ナビ・フッターに掲載する */
 export const vendorCategory: Service = {
   slug: "for-vendors",
-  number: "03",
+  number: "02",
   title: "AI/セキュリティ企業向け事業",
   subtitle: "For AI & Security Companies",
   summary:
@@ -205,41 +204,6 @@ export const vendorCategory: Service = {
     },
   ],
 };
-
-/** コミュニティ事業(SecuriTown)。サービス一覧・ナビ・フッターに掲載する */
-export const communityCategory: Service = {
-  slug: "community",
-  number: "01",
-  title: "コミュニティ事業",
-  subtitle: "Community",
-  summary:
-    "セキュリティ人材やセキュリティ企業だけでなく、セキュリティの課題を持つ企業も集まるコミュニティを運営し、日本のセキュリティレベルを上げることに取り組みます。",
-  features: [],
-  children: [
-    {
-      slug: "securitown",
-      number: "01",
-      title: "SecuriTown｜コミュニティ",
-      href: "/services/securitown",
-      subtitle: "Community",
-      summary:
-        "セキュリティコミュニティ「SecuriTown」の運営。学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まり、交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
-      features: [],
-    },
-    {
-      slug: "media",
-      number: "02",
-      title: "YOJIN｜セキュリティ専門メディア",
-      subtitle: "Media",
-      summary: "セキュリティの最新動向や、企業がとるべき対策をわかりやすく発信する専門メディアです。現在、公開に向けて準備中です。",
-      comingSoon: true,
-      features: [],
-    },
-  ],
-};
-
-/** 個人(セキュリティ人材)向けの登録ページ。コーポレートサイトからは別タブで開く */
-export const talentLpPath = "/services/security-talent";
 
 /** カテゴリを問わず全サービスを横断的に扱いたい場合用のフラット配列(子サービスも含む) */
 export const services: Service[] = serviceCategories.flatMap((c) =>

@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
 /** 画面最上部に表示する、スクロール量に応じて伸びるプログレスバー */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
-  /* セキュリティ人材LPはグラデーションを使わず単色にする */
-  const solid = /\/services\/security-talent\/?$/.test(usePathname() ?? "");
+  /* ウェビナーLPはグラデーションを使わず単色にする */
+  const solid = /\/services\/webinar\/?$/.test(usePathname() ?? "");
 
   useEffect(() => {
     let frame = 0;

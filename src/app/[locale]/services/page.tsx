@@ -6,11 +6,11 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { communityCategory, serviceCategories, site, vendorCategory, type Service } from "@/lib/site";
+import { serviceCategories, site, vendorCategory, type Service } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import { CategoryTitle } from "@/components/services/CategoryIcons";
 import { HazePhoto } from "@/components/services/HazePhoto";
-import { CommunityFigure, ShieldFigure, WebinarFigure } from "@/components/services/ServiceFigures";
+import { ShieldFigure, WebinarFigure } from "@/components/services/ServiceFigures";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -38,16 +38,14 @@ const looks: Record<
   string,
   { ground: string; dark?: boolean; Figure: (p: { className?: string }) => JSX.Element; figureFirst?: boolean }
 > = {
-  community: { ground: "bg-[#F6EBDC]", Figure: CommunityFigure },
   "ai-security": { ground: "bg-brand-700", dark: true, Figure: ShieldFigure, figureFirst: true },
   "for-vendors": { ground: "bg-[#DCE8EC]", Figure: WebinarFigure },
 };
 
-/** サービスごとの写真。無いもの(準備中のYOJIN)は文字だけの面にする */
+/** サービスごとの写真。無いものは文字だけの面にする */
 const photos: Record<string, string> = {
   securitown: "/photos/securitown/hero-1.webp",
-  ciso: "/services/security-talent/ideal-01.webp",
-  scs: "/photos/ciso/governance.webp",
+  ciso: "/photos/ciso/secupro.webp",
   webinar: "/photos/webinar/hero-1.webp",
 };
 
@@ -119,7 +117,7 @@ export default function ServicesPage({
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   const security = serviceCategories[0].services[0];
-  const categories = [communityCategory, security, vendorCategory];
+  const categories = [security, vendorCategory];
   const allChildren = categories.flatMap((c) => c.children ?? []);
 
   return (
@@ -166,7 +164,7 @@ export default function ServicesPage({
 
       {/* ===== 事業の目次: 各事業の面と同じ色で並べる ===== */}
       <nav aria-label="事業の一覧" className="bg-white">
-        <ul className="grid md:grid-cols-3">
+        <ul className="grid md:grid-cols-2">
           {categories.map((cat) => {
             const look = looks[cat.slug];
             return (

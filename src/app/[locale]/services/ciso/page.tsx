@@ -239,15 +239,6 @@ export default function CisoPage({ params }: { params: { locale: string } }) {
           <LpNav items={nav} variant="desktop" align="left" />
           <div className="ml-auto flex items-center gap-2 md:gap-3">
             <a
-              href={localePath("/services/security-talent", locale)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center whitespace-nowrap border border-ink/25 px-3 text-[13px] font-bold text-ink transition-colors hover:border-brand-500 hover:text-brand-500 md:px-4 md:text-sm"
-            >
-              個人の方<span className="hidden sm:inline">はこちら</span>
-              <span className="sr-only">(新しいタブで開く)</span>
-            </a>
-            <a
               href={`#${FORM_ID}`}
               className="inline-flex h-10 items-center whitespace-nowrap bg-brand-500 px-3 text-[13px] font-bold text-white transition-colors hover:bg-brand-600 md:px-5 md:text-sm"
             >
@@ -547,7 +538,6 @@ export default function CisoPage({ params }: { params: { locale: string } }) {
       <LpFooter
         audience="法人向け"
         links={nav.filter((n) => n.href !== "#top")}
-        cross={{ href: localePath("/services/security-talent", locale), label: "個人の方はこちら" }}
         operatorHref={localePath("/", locale)}
       />
     </div>
