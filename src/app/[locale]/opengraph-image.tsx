@@ -8,15 +8,16 @@ import {
 import { site } from "@/lib/site";
 
 export const runtime = "edge";
-export const alt = `${site.name}｜ビジネスチャンスを創造する。人と人、企業と人をつなぎ、事業が広がるきっかけを生み出します。`;
+export const alt = `${site.name}｜AI時代のセキュリティを担い、日本企業の挑戦を支える基盤となる。`;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 const content = {
-  eyebrow: "CREATING BUSINESS CHANCES",
-  title: "ビジネスチャンスを",
-  highlight: "創造する。",
-  subtitle: "人と人、企業と人をつなぎ、事業が広がるきっかけを生み出します。",
+  eyebrow: "SECURITY FOR THE AI ERA",
+  title: "AI時代のセキュリティを担い、",
+  titleLine2: "日本企業の挑戦を支える",
+  highlight: "基盤となる。",
+  subtitle: "（削除済み）",
 };
 
 export default async function OgImage() {

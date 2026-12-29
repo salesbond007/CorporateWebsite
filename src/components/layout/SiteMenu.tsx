@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { localePath } from "@/i18n/path";
-import { site } from "@/lib/site";
+import { site, talentLpPath } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -70,6 +70,13 @@ export function SiteMenu({ locale, dict }: Props) {
       en: "Company",
       href: localePath("/company", locale),
       image: "/services/cards/ai-media.jpg",
+    },
+    {
+      ja: "（削除済み）",
+      en: "For Security Professionals",
+      href: localePath(talentLpPath, locale),
+      image: "/services/cards/talent.jpg",
+      external: true,
     },
   ] as { ja: string; en: string; href: string; image: string; external?: boolean }[];
 

@@ -8,6 +8,8 @@ import {
   generalContactSchema,
   professionalContactSchema,
   webSecurityDiagnosisSchema,
+  talentRegisterSchema,
+  talentAreaOptions,
   type ContactFormType,
 } from "@/lib/contact";
 
@@ -195,6 +197,7 @@ const enumLabels: Record<string, Record<string, string>> = {
   employees: Object.fromEntries(
     aiCheckEmployeeOptions.map((o) => [o.value, o.label]),
   ),
+  area: Object.fromEntries(talentAreaOptions.map((o) => [o.value, o.label])),
   partnerTypes: {
     "security-partner": "セキュリティ対策事業のパートナー",
   },
@@ -257,7 +260,9 @@ function renderHtml(type: ContactFormType, data: Record<string, unknown>) {
             ? `【${aiBrand(data)}】${aiCheckLabel(data)}`
             : type === "web_security_diagnosis"
               ? "（削除済み）"
-              : "お問い合わせ(企業)";
+              : type === "talent_register"
+                ? "（削除済み）"
+                : "お問い合わせ(企業)";
 
   return `<!doctype html>
   <html><body style="font-family:-apple-system,'Segoe UI',sans-serif;color:#1A1A1A;">
@@ -287,7 +292,8 @@ export async function POST(req: Request) {
     type !== "general" &&
     type !== "service_lead" &&
     type !== "ai_check" &&
-    type !== "web_security_diagnosis"
+    type !== "web_security_diagnosis" &&
+    type !== "talent_register"
   ) {
     return NextResponse.json({ error: "Invalid form type" }, { status: 400 });
   }
@@ -301,7 +307,9 @@ export async function POST(req: Request) {
             ? aiCheckSchema
             : type === "web_security_diagnosis"
               ? webSecurityDiagnosisSchema
-              : generalContactSchema;
+              : type === "talent_register"
+                ? talentRegisterSchema
+                : generalContactSchema;
   const parsed = schema.safeParse(body);
 
   if (!parsed.success) {
@@ -320,7 +328,7 @@ export async function POST(req: Request) {
   }
 
   const to =
-    type === "professional"
+    type === "professional" || type === "talent_register"
       ? toProfessional
       : toBusiness;
   const subject =
@@ -330,7 +338,9 @@ export async function POST(req: Request) {
           ? `【${aiBrand(parsed.data as Record<string, unknown>)}】${aiCheckLabel(parsed.data as Record<string, unknown>)}`
           : type === "web_security_diagnosis"
             ? "（削除済み）"
-            : "ホームページからの問い合わせ";
+            : type === "talent_register"
+              ? "（削除済み）"
+              : "ホームページからの問い合わせ";
 
   if (!transporter) {
     console.warn(
@@ -360,7 +370,8 @@ export async function POST(req: Request) {
       type === "general" ||
       type === "service_lead" ||
       type === "ai_check" ||
-      type === "web_security_diagnosis"
+      type === "web_security_diagnosis" ||
+      type === "talent_register"
     ) {
       const senderEmail = (parsed.data as { email?: string }).email;
       const lastName = String(
@@ -371,7 +382,24 @@ export async function POST(req: Request) {
 
       if (senderEmail) {
         const autoReplyText =
-          type === "web_security_diagnosis"
+          type === "talent_register"
+            ? `${addressee ? `${addressee} 様\n\n` : ""}はじめまして。
+（削除済み）
+
+（削除済み）
+
+いただいた内容を確認のうえ、担当者より2営業日以内にご連絡いたします。今しばらくお待ちくださいますようお願いいたします。
+
+何卒よろしくお願い申し上げます。
+
+────────────────────────────
+（削除済み）
+〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F
+Email：info@salesbond.jp
+HP：https://www.salesbond1962.com/ja/services/security-talent
+────────────────────────────
+※このメールは自動送信です。ご返信いただいてもお答えできません。`
+            : type === "web_security_diagnosis"
             ? `${String((parsed.data as { company?: string }).company ?? "").trim()}
 ${addressee} 様
 
@@ -452,7 +480,9 @@ HP：https://www.salesbond1962.com
 ※このメールは自動送信です。ご返信いただいてもお答えできません。`;
 
         const autoReplySubject =
-          type === "web_security_diagnosis"
+          type === "talent_register"
+            ? "ご登録ありがとうございます(（削除済み）)"
+            : type === "web_security_diagnosis"
             ? "無料簡易診断のお申し込みありがとうございます(セールスボンド株式会社)"
             : type === "ai_check"
               ? `${(parsed.data as { request?: string }).request === "check" ? "無料相談のお申し込み" : "資料のご請求"}ありがとうございます(${aiBrand(parsed.data as Record<string, unknown>)})`

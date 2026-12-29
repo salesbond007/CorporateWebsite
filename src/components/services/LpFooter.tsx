@@ -17,7 +17,7 @@ export function LpFooter({
   /** LP内のセクションへのリンク */
   links: Link[];
   /** もう一方のLPへのリンク(別タブ) */
-  cross?: Link;
+  cross: Link;
   /** 運営会社のページ(別タブ) */
   operatorHref: string;
 }) {
@@ -40,7 +40,6 @@ export function LpFooter({
                   </a>
                 </li>
               ))}
-              {cross ? (
               <li>
                 <a href={cross.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-500">
                   {cross.label}
@@ -48,7 +47,6 @@ export function LpFooter({
                   <span className="sr-only">(新しいタブで開く)</span>
                 </a>
               </li>
-              ) : null}
               <li>
                 <a href={operatorHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-500">
                   運営会社
