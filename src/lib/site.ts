@@ -50,6 +50,12 @@ export const site = {
     "共催ウェビナー",
     "セミナー",
     "AI事業者向けリード獲得",
+    "アポコミ",
+    "新規開拓",
+    "新規開拓支援",
+    "営業代行",
+    "インサイドセールス",
+    "アポイント獲得",
     "飯住",
     "イイズミ",
   ],
@@ -190,7 +196,7 @@ export const vendorCategory: Service = {
   title: "AI/セキュリティ企業向け事業",
   subtitle: "For AI & Security Companies",
   summary:
-    "AIやセキュリティのソリューションを提供する企業に向けて、ウェビナーを通じたリード獲得など、販路を広げるための支援を行います。",
+    "AIやセキュリティのソリューションを提供する企業に向けて、ウェビナーを通じたリード獲得や、新規アポイントの創出など、販路を広げるための支援を行います。",
   features: [],
   children: [
     {
@@ -201,6 +207,16 @@ export const vendorCategory: Service = {
       subtitle: "Lead Generation",
       summary:
         "AI事業者・セキュリティ企業向けの、成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓します。",
+      features: [],
+    },
+    {
+      slug: "apokomi",
+      number: "02",
+      title: "アポコミ（新規開拓支援）",
+      href: "/services/apokomi",
+      subtitle: "Inside Sales",
+      summary:
+        "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
       features: [],
     },
   ],

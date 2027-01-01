@@ -6,6 +6,7 @@
   --color-brand: #7a1e35;
   --color-brand-soft: #fbeaee;
   --color-ink: #1a1a1a;
+  --font-noto-sans-jp: "Noto Sans JP Variable";
 }
 
 @layer base {
