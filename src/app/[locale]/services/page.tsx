@@ -49,6 +49,7 @@ const photos: Record<string, string> = {
   ciso: "/services/security-talent/ideal-01.webp",
   scs: "/photos/ciso/governance.webp",
   webinar: "/photos/webinar/hero-1.webp",
+  apokomi: "/services/apokomi/hero.webp",
 };
 
 /** サービスのカード。専用ページがあればリンク、なければリンクなし。wide は写真を横に置く */
