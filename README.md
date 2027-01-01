@@ -14,7 +14,6 @@ BtoB向けコーポレートサイトのスケルトン。Next.js 14 (App Router
 | `/blog` | 記事一覧（microCMS） |
 | `/blog/[slug]` | 記事詳細（microCMS） |
 | `/contact/business` | お問い合わせ（企業様） |
-| `/contact/professional` | お問い合わせ（プロ人材） |
 | `/api/contact` | 問い合わせフォームの送信API（Resend） |
 
 ## デザインシステム
@@ -51,7 +50,6 @@ npm run dev
 | `RESEND_API_KEY` | 問い合わせフォームのメール送信 |
 | `CONTACT_MAIL_FROM` | 送信元アドレス |
 | `CONTACT_MAIL_TO_BUSINESS` | 企業様問い合わせの宛先 |
-| `CONTACT_MAIL_TO_PROFESSIONAL` | プロ人材問い合わせの宛先 |
 
 `MICROCMS_*` が未設定でもビルド・起動は可能。記事一覧は空表示になる。
 `RESEND_API_KEY` が未設定の場合、問い合わせ送信はサーバログに出力されるドライランになる。

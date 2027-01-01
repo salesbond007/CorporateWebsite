@@ -1,6 +1,6 @@
 /*
- * セキュプロの各LP(個人向け・法人向け)で使う、簡素なフッター。
- * コーポレートサイトのフッターの代わりに置き、LP内の目次・もう一方のLP・運営会社だけを並べる。
+ * セキュプロのLPで使う、簡素なフッター。
+ * コーポレートサイトのフッターの代わりに置き、LP内の目次・運営会社だけを並べる。
  * LPの外へ出るリンクは、すべて別タブで開く。
  */
 
@@ -9,15 +9,12 @@ type Link = { href: string; label: string };
 export function LpFooter({
   audience,
   links,
-  cross,
   operatorHref,
 }: {
-  /** 「個人向け」「法人向け」 */
+  /** 「法人向け」など */
   audience: string;
   /** LP内のセクションへのリンク */
   links: Link[];
-  /** もう一方のLPへのリンク(別タブ) */
-  cross: Link;
   /** 運営会社のページ(別タブ) */
   operatorHref: string;
 }) {
@@ -40,13 +37,6 @@ export function LpFooter({
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={cross.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-500">
-                  {cross.label}
-                  <ExternalIcon />
-                  <span className="sr-only">(新しいタブで開く)</span>
-                </a>
-              </li>
               <li>
                 <a href={operatorHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-500">
                   運営会社

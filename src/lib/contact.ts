@@ -41,32 +41,6 @@ const honeypotAndAgreement = {
   agreement: z.union([z.literal("on"), z.literal(true)]).transform(() => true),
 };
 
-const baseSchema = {
-  ...honeypotAndAgreement,
-  name: z.string().trim().min(1, "お名前を入力してください").max(100),
-  email: z.string().trim().email("正しいメールアドレスを入力してください"),
-  message: z
-    .string()
-    .trim()
-    .min(10, "本文は10文字以上でご入力ください")
-    .max(5000),
-};
-
-export const professionalContactSchema = z.object({
-  ...baseSchema,
-  furigana: z.string().trim().max(100).optional().or(z.literal("")),
-  phone: z.string().trim().max(40).optional().or(z.literal("")),
-  expertise: z.string().trim().min(1, "専門分野を入力してください").max(200),
-  experienceYears: z.enum(["0-3", "4-7", "8-15", "16-plus"]),
-  workStyle: z.enum(["full-time", "part-time", "contract", "any"]),
-  portfolio: z
-    .string()
-    .trim()
-    .url("URL形式で入力してください")
-    .optional()
-    .or(z.literal("")),
-});
-
 /**
  * /contact ページの企業向け問い合わせ（SimpleContactForm）。
  * 9項目: 会社名 / 氏名 / メール / 電話 / 部署(任意) / 役職 / 従業員数 /
@@ -264,44 +238,6 @@ export const aiCheckSchema = z.object({
   product: z.enum(["ciso"]).default("ciso"),
 });
 
-/** セキュリティ人材の案件紹介LP: 得意な領域の選択肢(フォーム・通知メールで共用) */
-export const talentAreaOptions = [
-  { value: "engineering", label: "セキュリティエンジニア（インフラ・クラウド）" },
-  { value: "assessment", label: "脆弱性診断・ペネトレーションテスト" },
-  { value: "soc", label: "SOC・CSIRT・インシデント対応" },
-  { value: "consulting", label: "セキュリティコンサルタント" },
-  { value: "certification", label: "ISMS・Pマークなどの認証取得支援" },
-  { value: "governance", label: "ガバナンス・CISO支援" },
-  { value: "other", label: "その他" },
-] as const;
-
-/**
- * セキュリティ人材の案件紹介LP の登録フォーム。
- * 現在はメールアドレスのみ。お名前・得意な領域は任意(以前のフォームとの互換用)
- */
-export const talentRegisterSchema = z.object({
-  website: z.string().max(0).optional().or(z.literal("")),
-  name: z.string().trim().max(100).optional().or(z.literal("")),
-  email: z.string().trim().email("正しいメールアドレスを入力してください"),
-  area: z
-    .enum(
-    [
-      "engineering",
-      "assessment",
-      "soc",
-      "consulting",
-      "certification",
-      "governance",
-      "other",
-    ],
-      { errorMap: () => ({ message: "得意な領域を選択してください" }) },
-    )
-    .optional(),
-});
-
-export type ProfessionalContactInput = z.infer<
-  typeof professionalContactSchema
->;
 export type GeneralContactInput = z.infer<typeof generalContactSchema>;
 export type ApokomiLeadInput = z.infer<typeof apokomiLeadSchema>;
 
@@ -310,10 +246,8 @@ export type WebSecurityDiagnosisInput = z.infer<
 >;
 
 export type ContactFormType =
-  | "professional"
   | "general"
   | "apokomi_lead"
   | "service_lead"
   | "ai_check"
-  | "web_security_diagnosis"
-  | "talent_register";
+  | "web_security_diagnosis";

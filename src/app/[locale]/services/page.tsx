@@ -46,7 +46,7 @@ const looks: Record<
 /** サービスごとの写真。無いもの(準備中のYOJIN)は文字だけの面にする */
 const photos: Record<string, string> = {
   securitown: "/photos/securitown/hero-1.webp",
-  ciso: "/services/security-talent/ideal-01.webp",
+  ciso: "/photos/ciso/secupro.webp",
   scs: "/photos/ciso/governance.webp",
   webinar: "/photos/webinar/hero-1.webp",
   apokomi: "/services/apokomi/hero.webp",

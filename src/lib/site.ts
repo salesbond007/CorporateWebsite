@@ -254,9 +254,6 @@ export const communityCategory: Service = {
   ],
 };
 
-/** 個人(セキュリティ人材)向けの登録ページ。コーポレートサイトからは別タブで開く */
-export const talentLpPath = "/services/security-talent";
-
 /** カテゴリを問わず全サービスを横断的に扱いたい場合用のフラット配列(子サービスも含む) */
 export const services: Service[] = serviceCategories.flatMap((c) =>
   c.services.flatMap((s) => [s, ...(s.children ?? [])]),
