@@ -36,6 +36,8 @@ export function organizationJsonLd() {
       "ウェビナー",
       "セミナー集客",
       "AI事業者向けのリード獲得支援",
+      "新規開拓支援",
+      "インサイドセールス",
     ],
     foundingDate: site.founded,
     founder: {
