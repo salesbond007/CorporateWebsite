@@ -245,8 +245,8 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
               <br />
               <span className="whitespace-nowrap">オンラインカンファレンス</span>
             </Reveal>
-            <Reveal as="span" variant="up" delay={160} className="mt-6 block text-[clamp(1.1rem,2.6vw,2.1rem)] md:mt-7">
-              <span className="inline-block whitespace-nowrap bg-brand-500 px-4 py-1.5 text-white">{NAME}</span>
+            <Reveal as="span" variant="up" delay={160} className="mt-6 block text-[clamp(0.95rem,4.6vw,1.1rem)] md:text-[clamp(1.1rem,2.6vw,2.1rem)] md:mt-7">
+              <span className="inline-block whitespace-nowrap bg-brand-500 px-3 py-1.5 text-white sm:px-4">{NAME}</span>
             </Reveal>
           </h1>
 
