@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { ExternalIcon } from "@/components/services/LpFooter";
+import { ExternalIcon } from "@/components/ui/ExternalIcon";
 import { localePath } from "@/i18n/path";
-import { communityCategory, vendorCategory, serviceCategories, site, talentLpPath } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -16,7 +16,7 @@ type FooterLink = { label: string; href: string };
 
 /**
  * サイト共通のフッター。ワインレッドを地に、白の文字で
- * CORPORATE /（削除済み）(セキュリティ人材)向けの入口を並べる。
+ * CORPORATE / SERVICE の2列を並べる。
  */
 export function Footer({ locale, dict }: Props) {
   const year = new Date().getFullYear();
@@ -31,12 +31,10 @@ export function Footer({ locale, dict }: Props) {
     { label: dict.nav.contact, href: localePath("/contact", locale) },
   ];
 
-  const service: FooterLink[] = [communityCategory, ...serviceCategories.flatMap((c) => c.services), vendorCategory]
-    .flatMap((s) => s.children ?? [s])
-    .map((s) => ({
-      label: s.comingSoon ? `${s.title}（準備中）` : s.title,
-      href: s.href ? localePath(s.href, locale) : `${localePath("/services", locale)}#${s.slug}`,
-    }));
+  const service: FooterLink[] = services.map((s) => ({
+    label: s.title,
+    href: localePath(s.href, locale),
+  }));
 
   const legal: FooterLink[] = [
     { href: localePath("/privacy", locale), label: locale === "ja" ? "プライバシーポリシー" : "Privacy Policy" },
@@ -80,7 +78,7 @@ export function Footer({ locale, dict }: Props) {
           </div>
 
           {/* リンク */}
-          <nav aria-label="フッター" className="grid gap-12 sm:grid-cols-2 lg:col-span-5">
+          <nav aria-label="フッター" className="grid gap-12 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             <div>
               <p className={head}>CORPORATE</p>
               <ul className="mt-6 space-y-4">
@@ -107,23 +105,6 @@ export function Footer({ locale, dict }: Props) {
             </div>
           </nav>
 
-          {/*（削除済み）*/}
-          <div className="lg:col-span-3">
-            <p className={head}>FOR PROFESSIONALS</p>
-            <p className="mt-6 text-[14px] leading-[1.9] tracking-[0.04em] text-white/80">
-              セキュリティ人材の方へ、案件のご紹介を行っています。
-            </p>
-            <a
-              href={localePath(talentLpPath, locale)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-6 flex h-16 items-center justify-between gap-3 bg-white px-6 text-[15px] font-bold tracking-[0.04em] text-ink transition-colors hover:bg-ink hover:text-white"
-            >
-（削除済み）
-              <ExternalIcon className="h-3.5 w-3.5 shrink-0" />
-              <span className="sr-only">(新しいタブで開く)</span>
-            </a>
-          </div>
         </div>
 
         <div className="mt-16 flex flex-col-reverse gap-4 border-t border-white/25 pt-7 text-sm tracking-[0.04em] text-white/65 sm:flex-row sm:items-center sm:justify-between">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -6,11 +7,9 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { communityCategory, serviceCategories, site, vendorCategory, type Service } from "@/lib/site";
-import type { Locale } from "@/i18n/config";
-import { CategoryTitle } from "@/components/services/CategoryIcons";
-import { HazePhoto } from "@/components/services/HazePhoto";
-import { CommunityFigure, ShieldFigure, WebinarFigure } from "@/components/services/ServiceFigures";
+import { services, site } from "@/lib/site";
+import { ServiceTitle } from "@/components/services/ServiceIcons";
+import { CommunityFigure, WebinarFigure } from "@/components/services/ServiceFigures";
 import { localePath } from "@/i18n/path";
 import { isLocale } from "@/i18n/config";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -28,89 +27,12 @@ export function generateMetadata({
   });
 }
 
-/** ページ内リンクの名前(セキュリティ対策事業は以前から #security) */
-function anchorOf(cat: Service) {
-  return cat.slug === "ai-security" ? "security" : cat.slug;
-}
-
-/** 事業ごとの色と図。色はページ上部の目次と、各事業の面でそろえる */
-const looks: Record<
-  string,
-  { ground: string; dark?: boolean; Figure: (p: { className?: string }) => JSX.Element; figureFirst?: boolean }
-> = {
-  community: { ground: "bg-[#F6EBDC]", Figure: CommunityFigure },
-  "ai-security": { ground: "bg-brand-700", dark: true, Figure: ShieldFigure, figureFirst: true },
-  "for-vendors": { ground: "bg-[#DCE8EC]", Figure: WebinarFigure },
+/** サービスごとの色と図。色はページ上部の目次と、各サービスの面でそろえる。図が無いものは写真を出す */
+const looks: Record<string, { ground: string; dark?: boolean; Figure?: (p: { className?: string }) => JSX.Element }> = {
+  webinar: { ground: "bg-[#DCE8EC]", Figure: WebinarFigure },
+  apokomi: { ground: "bg-brand-700", dark: true },
+  securitown: { ground: "bg-[#F6EBDC]", Figure: CommunityFigure },
 };
-
-/** サービスごとの写真。無いもの(（削除済み）)は文字だけの面にする */
-const photos: Record<string, string> = {
-  securitown: "/photos/securitown/hero-1.webp",
-  ciso: "/services/security-talent/ideal-01.webp",
-  scs: "/photos/ciso/governance.webp",
-  webinar: "/photos/webinar/hero-1.webp",
-  apokomi: "/services/apokomi/hero.webp",
-};
-
-/** サービスのカード。専用ページがあればリンク、なければリンクなし。wide は写真を横に置く */
-function ServiceCard({ service: s, locale, wide }: { service: Service; locale: Locale; wide?: boolean }) {
-  const linked = Boolean(s.href && !s.comingSoon);
-  const media = wide ? "aspect-[16/9] md:aspect-auto md:w-1/2" : "aspect-[16/9]";
-  const inner = (
-    <>
-      {photos[s.slug] ? (
-        <HazePhoto src={photos[s.slug]} sizes="(min-width: 768px) 600px, 100vw" className={media} />
-      ) : (
-        <span aria-hidden="true" className={`flex shrink-0 items-end bg-[#F2B45F] px-7 pb-5 md:px-9 ${media}`}>
-          <span className="text-[clamp(3.5rem,8vw,6.5rem)] font-black leading-[0.8] tracking-[-0.04em] text-ink">
-            {s.title.split("｜")[0]}
-          </span>
-        </span>
-      )}
-      <span className={`flex flex-1 flex-col px-7 py-8 md:px-9 md:py-9 ${wide ? "md:justify-center md:py-14" : ""}`}>
-        {s.layer || s.comingSoon ? (
-          <span className="mb-3 flex">
-            <span
-              className={`px-2.5 py-1 text-[13px] font-bold ${
-                s.comingSoon ? "bg-ink/70 text-white" : s.layer === "人材" ? "bg-[#F2B45F] text-ink" : "bg-brand-400 text-white"
-              }`}
-            >
-              {s.comingSoon ? "準備中" : s.layer}
-            </span>
-          </span>
-        ) : null}
-        <h3 className="text-[1.4rem] font-black leading-snug tracking-[0.02em] text-ink [word-break:auto-phrase] md:text-[1.7rem]">
-          {s.title}
-        </h3>
-        <span className="mt-4 block text-base leading-[1.9] text-ink/75">{s.summary}</span>
-        {linked ? (
-          <span className="mt-auto flex items-center justify-between pt-8 text-[15px] font-bold text-ink">
-            詳しく見る
-            <span
-              aria-hidden="true"
-              className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white transition-transform duration-300 group-hover/card:translate-x-1"
-            >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M6 3l5 5-5 5" />
-              </svg>
-            </span>
-          </span>
-        ) : null}
-      </span>
-    </>
-  );
-  const cls = `flex h-full flex-col overflow-hidden bg-white ${wide ? "md:flex-row" : ""}`;
-  return linked ? (
-    <Link
-      href={localePath(s.href!, locale)}
-      className={`group/card ${cls} transition duration-500 ease-expo hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(29,5,11,0.22)] active:translate-y-0`}
-    >
-      {inner}
-    </Link>
-  ) : (
-    <div className={cls}>{inner}</div>
-  );
-}
 
 export default function ServicesPage({
   params,
@@ -119,9 +41,6 @@ export default function ServicesPage({
 }) {
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
-  const security = serviceCategories[0].services[0];
-  const categories = [communityCategory, security, vendorCategory];
-  const allChildren = categories.flatMap((c) => c.children ?? []);
 
   return (
     <>
@@ -135,14 +54,14 @@ export default function ServicesPage({
             "@context": "https://schema.org",
             "@type": "ItemList",
             name: "セールスボンド株式会社のサービス一覧",
-            itemListElement: allChildren.map((c, i) => ({
+            itemListElement: services.map((c, i) => ({
               "@type": "ListItem",
               position: i + 1,
               item: {
                 "@type": "Service",
                 name: c.title,
                 description: c.summary,
-                url: `${site.url.replace(/\/$/, "")}${localePath(c.href ?? `/services#${c.slug}`, locale)}`,
+                url: `${site.url.replace(/\/$/, "")}${localePath(c.href, locale)}`,
                 provider: { "@type": "Organization", name: site.legalName },
                 areaServed: { "@type": "Country", name: "日本" },
               },
@@ -165,20 +84,22 @@ export default function ServicesPage({
         </Container>
       </section>
 
-      {/* ===== 事業の目次: 各事業の面と同じ色で並べる ===== */}
-      <nav aria-label="事業の一覧" className="bg-white">
+      {/* ===== サービスの目次: 各サービスの面と同じ色で並べる ===== */}
+      <nav aria-label="サービスの目次" className="bg-white">
         <ul className="grid md:grid-cols-3">
-          {categories.map((cat) => {
-            const look = looks[cat.slug];
+          {services.map((s) => {
+            const look = looks[s.slug];
             return (
-              <li key={cat.slug} className={`${look.ground} ${look.dark ? "text-white" : "text-ink"}`}>
+              <li key={s.slug} className={`${look.ground} ${look.dark ? "text-white" : "text-ink"}`}>
                 <a
-                  href={`#${anchorOf(cat)}`}
+                  href={`#${s.slug}`}
                   className="group/idx flex h-full items-center gap-4 px-5 py-6 sm:px-6 md:min-h-[11rem] md:items-end md:px-8 md:py-8"
                 >
-                  <span className="min-w-0 flex-1 text-lg font-black leading-snug tracking-[0.02em] lg:text-[1.45rem]">
-                    <span className="mr-3 tabular-nums md:mb-2 md:block">{cat.number}.</span>
-                    <CategoryTitle text={cat.title} />
+                  <span className="flex min-w-0 flex-1 items-baseline gap-3 text-lg font-black leading-snug tracking-[0.02em] md:block lg:text-[1.45rem]">
+                    <span className="tabular-nums md:mb-2 md:block">{s.number}.</span>
+                    <span className="min-w-0">
+                      <ServiceTitle text={s.title} />
+                    </span>
                   </span>
                   <svg
                     viewBox="0 0 24 24"
@@ -197,46 +118,60 @@ export default function ServicesPage({
         </ul>
       </nav>
 
-      {categories.map((cat) => {
-        const items = cat.children ?? [];
-        const look = looks[cat.slug];
+      {services.map((s, i) => {
+        const look = looks[s.slug];
         return (
           <section
-            key={cat.slug}
-            id={anchorOf(cat)}
+            key={s.slug}
+            id={s.slug}
             className={`scroll-mt-16 py-20 md:scroll-mt-20 md:py-28 ${look.ground} ${look.dark ? "text-white" : "text-ink"}`}
           >
             <Container>
-              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
                 <Reveal variant="up">
                   <h2 className="flex items-baseline gap-3 font-black leading-[1.35] md:gap-5">
                     <span
                       className={`shrink-0 text-[clamp(2.5rem,6vw,4.5rem)] leading-none tabular-nums ${look.dark ? "text-[#F2B45F]" : "text-brand-500"}`}
                     >
-                      {cat.number}.
+                      {s.number}.
                     </span>
                     <span className="min-w-0 text-[clamp(1.35rem,3vw,2.35rem)] tracking-[0.02em]">
-                      <CategoryTitle text={cat.title} />
+                      <ServiceTitle text={s.title} />
                     </span>
                   </h2>
                   <p className={`mt-7 max-w-[34em] text-base font-medium leading-[2.05] md:text-[17px] ${look.dark ? "text-white/85" : "text-ink/80"}`}>
-                    {cat.summary}
+                    {s.summary}
                   </p>
+                  <Link
+                    href={localePath(s.href, locale)}
+                    className={`group mt-10 inline-flex h-14 w-full items-center justify-between gap-8 px-8 text-[15px] font-bold tracking-[0.08em] transition-colors sm:w-auto ${
+                      look.dark ? "bg-white text-ink hover:bg-[#F2B45F]" : "bg-brand-500 text-white hover:bg-brand-600"
+                    }`}
+                  >
+                    詳しく見る
+                    <span className="sr-only">（{s.title}）</span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                    >
+                      <path d="M6 3l5 5-5 5" />
+                    </svg>
+                  </Link>
                 </Reveal>
-                <Reveal variant="fade" delay={150} className={look.figureFirst ? "lg:order-first" : undefined}>
-                  <look.Figure className="mx-auto h-auto w-full max-w-[520px]" />
+                <Reveal variant="fade" delay={150} className={i % 2 === 1 ? "lg:order-first" : undefined}>
+                  {look.Figure ? (
+                    <look.Figure className="mx-auto h-auto w-full max-w-[520px]" />
+                  ) : (
+                    <span className="relative block aspect-[3/2] w-full overflow-hidden">
+                      <Image src={s.photo} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+                    </span>
+                  )}
                 </Reveal>
               </div>
-
-              <ul className={`mt-14 grid gap-6 md:mt-20 md:gap-8 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>
-                {items.map((s, i) => (
-                  <li key={s.slug} id={s.slug} className="scroll-mt-28">
-                    <Reveal variant="up" delay={i * 120} className="h-full">
-                      <ServiceCard service={s} locale={locale} wide={items.length === 1} />
-                    </Reveal>
-                  </li>
-                ))}
-              </ul>
             </Container>
           </section>
         );

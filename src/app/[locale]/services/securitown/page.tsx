@@ -12,7 +12,7 @@ import Image from "next/image";
 import { MemberSlider } from "@/components/securitown/MemberSlider";
 import { HeroSlides } from "@/components/securitown/HeroSlides";
 import { EventRows, ParticipantsChart, WhoIcon } from "@/components/securitown/Graphics";
-import { ExternalIcon } from "@/components/services/LpFooter";
+import { ExternalIcon } from "@/components/ui/ExternalIcon";
 import { securitown as t } from "@/lib/securitown";
 import { pageMetadata } from "@/lib/seo";
 import { localePath } from "@/i18n/path";

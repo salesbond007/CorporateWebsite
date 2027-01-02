@@ -91,7 +91,7 @@ function Label({
   );
 }
 
-/** 簡易LP(（削除済み）/ ウェビナー事業)のフォーム(送信先: info@salesbond.jp) */
+/** サービスLP(BOND EXPO)のフォーム(送信先: info@salesbond.jp) */
 export function ServiceLeadForm({
   service,
   accent,

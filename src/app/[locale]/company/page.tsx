@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { companyRows } from "@/components/company/CompanySection";
+import { companyRows } from "@/components/company/companyRows";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -47,7 +47,7 @@ const members = [
     name: "岡崎 弘明",
     kana: "オカザキ ヒロアキ",
     role: "顧問",
-    photo: "/photos/ciso/okazaki.webp",
+    photo: "/photos/members/okazaki.webp",
     formerTitle: "株式会社帝国データバンクネットコミュニケーション 元代表取締役 社長",
     career: [
       "帝国データバンクグループで情報セキュリティ関連の事業を手がける会社の代表取締役 社長を25年間にわたり務める",

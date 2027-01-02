@@ -288,10 +288,6 @@ export default function ApokomiPage({
           breadcrumbJsonLd([
             { name: "ホーム", url: localePath("/", locale) },
             { name: "サービス一覧", url: localePath("/services", locale) },
-            {
-              name: "経営顧問事業",
-              url: localePath("/services/sales", locale),
-            },
             { name: "アポコミ", url: localePath(PATH, locale) },
           ]),
           {

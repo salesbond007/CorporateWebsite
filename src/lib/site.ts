@@ -1,5 +1,3 @@
-import type { Dictionary } from "@/i18n/dictionary";
-
 export const site = {
   // 公開先は www ありに統一する(環境変数が www なしでも、正式URL・サイトマップを www にそろえる)
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.salesbond1962.com").replace(
@@ -18,32 +16,12 @@ export const site = {
     "セールスボンド株式会社",
     "Sales Bond",
     "セキュリティ",
-    "セキュリティ対策",
     "情報セキュリティ",
-    "情報セキュリティ対策",
-    "（削除済み）",
-    "（削除済み）",
-    "（削除済み）",
-    "個人情報漏洩",
-    "個人情報漏洩対策",
-    "ランサムウェア対策",
-    "サイバー攻撃対策",
-    "中小企業の情報セキュリティ",
-    "顧問",
     "AI",
     "AIセキュリティ",
-    "CISO",
-    "（削除済み）",
-    "（削除済み）",
-    "（削除済み）",
-    "（削除済み）",
-    "生成AIガイドライン",
-    "AI利用ガイドライン",
-    "セキュリティチェックシート",
-    "ホームページセキュリティ",
-    "情報漏洩対策",
-    "WordPress保守",
-    "脆弱性診断",
+    "セキュリティコミュニティ",
+    "SecuriTown",
+    "BOND EXPO",
     "リード獲得",
     "成果報酬型リード獲得",
     "ウェビナー",
@@ -84,22 +62,16 @@ export const site = {
   founderNameKana: "イイズミ",
 } as const;
 
-export type NavKey =
+type NavKey =
   | "top"
   | "services"
-  | "blog"
   | "news"
   | "company"
   | "contact";
 
-/**
- * トップページ内のセクションへのナビゲーション。
- * サービス一覧・お知らせ・会社概要はトップページ内に集約し、LPのみ別ページとする。
- */
-export type NavItem = {
+/** ヘッダーのナビゲーション */
+type NavItem = {
   key: NavKey;
-  /** トップページ内のセクションへ移動する場合のアンカー */
-  hash?: string;
   /** 別ページへ移動する場合のパス(ロケール接頭辞なし) */
   href?: string;
 };
@@ -115,158 +87,53 @@ export const navigation: NavItem[] = [
 /** ナビゲーション項目のリンク先を組み立てる */
 export function navHref(item: NavItem, locale: string): string {
   const home = `/${locale}`;
-  if (item.href) return `${home}${item.href}`;
-  return item.hash ? `${home}#${item.hash}` : home;
+  return item.href ? `${home}${item.href}` : home;
 }
 
-export type Service = {
+type Service = {
   slug: string;
   number: string;
   title: string;
-  subtitle?: string;
+  subtitle: string;
   summary: string;
-  /** summary の中で、ワインレッドの下線で強調する言葉 */
-  marks?: string[];
-  features: string[];
-  /** 設定時は専用LPへ、未設定時は/servicesの該当カードへのアンカーリンクになる */
-  href?: string;
-  /** ServicesSectionでhover時に浮かび上がる背景写真 */
-  image?: string;
-  /** サービス図で示す「守りの層」の名前(例: 人材) */
-  layer?: string;
-  /** 準備中(リンクなし、「準備中」と表示する) */
-  comingSoon?: boolean;
-  /** このサービスに含まれる個別サービス(例: 情報セキュリティ対策 >（削除済み）) */
-  children?: Service[];
+  href: string;
+  /** サービスのカードで見せる写真 */
+  photo: string;
 };
 
-export type ServiceCategory = {
-  key: string;
-  title: string;
-  services: Service[];
-};
-
-export const serviceCategories: ServiceCategory[] = [
+/**
+ * 提供しているサービス。カテゴリ分けはせず、この順番のまま
+ * トップ・サービス一覧・ヘッダー・フッターに掲載する。
+ */
+export const services: Service[] = [
   {
-    key: "services",
-    title: "サービス",
-    services: [
-      {
-        slug: "ai-security",
-        number: "02",
-        title: "セキュリティ対策事業",
-        subtitle: "Security",
-        summary:
-          "人材と仕組みの2つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
-        features: [],
-        image: "/services/cards/ai-solutions.jpg",
-        children: [
-          {
-            slug: "ciso",
-            layer: "人材",
-            number: "01",
-            title: "（削除済み）",
-            href: "/services/ciso",
-            subtitle: "Security Professionals",
-            summary:
-              "（削除済み）",
-            features: [],
-            image: "/services/cards/ai-solutions.jpg",
-          },
-          {
-            slug: "scs",
-            layer: "仕組み",
-            number: "02",
-            title: "（削除済み）",
-            subtitle: "SCS Evaluation",
-            summary:
-              "（削除済み）",
-            features: [],
-          },
-        ],
-      },
-    ],
+    slug: "webinar",
+    number: "01",
+    title: "BOND EXPO｜ウェビナー",
+    subtitle: "Webinar",
+    summary:
+      "AI事業者・セキュリティ企業向けの、成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓します。",
+    href: "/services/webinar",
+    photo: "/photos/webinar/hero-1.webp",
   },
-];
-
-/** AI/セキュリティ企業向けの事業。サービス一覧・ナビ・フッターに掲載する */
-export const vendorCategory: Service = {
-  slug: "for-vendors",
-  number: "03",
-  title: "AI/セキュリティ企業向け事業",
-  subtitle: "For AI & Security Companies",
-  summary:
-    "AIやセキュリティのソリューションを提供する企業に向けて、ウェビナーを通じたリード獲得や、新規アポイントの創出など、販路を広げるための支援を行います。",
-  features: [],
-  children: [
-    {
-      slug: "webinar",
-      number: "01",
-      title: "成果報酬型リード獲得（ウェビナー事業）",
-      href: "/services/webinar",
-      subtitle: "Lead Generation",
-      summary:
-        "AI事業者・セキュリティ企業向けの、成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓します。",
-      features: [],
-    },
-    {
-      slug: "apokomi",
-      number: "02",
-      title: "アポコミ（新規開拓支援）",
-      href: "/services/apokomi",
-      subtitle: "Inside Sales",
-      summary:
-        "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
-      features: [],
-    },
-  ],
-};
-
-/** コミュニティ事業(SecuriTown)。サービス一覧・ナビ・フッターに掲載する */
-export const communityCategory: Service = {
-  slug: "community",
-  number: "01",
-  title: "コミュニティ事業",
-  subtitle: "Community",
-  summary:
-    "セキュリティ人材やセキュリティ企業だけでなく、セキュリティの課題を持つ企業も集まるコミュニティを運営し、日本のセキュリティレベルを上げることに取り組みます。",
-  features: [],
-  children: [
-    {
-      slug: "securitown",
-      number: "01",
-      title: "SecuriTown｜コミュニティ",
-      href: "/services/securitown",
-      subtitle: "Community",
-      summary:
-        "セキュリティコミュニティ「SecuriTown」の運営。学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まり、交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
-      features: [],
-    },
-    {
-      slug: "media",
-      number: "02",
-      title: "（削除済み）",
-      subtitle: "Media",
-      summary: "セキュリティの最新動向や、企業がとるべき対策をわかりやすく発信する専門メディアです。現在、公開に向けて準備中です。",
-      comingSoon: true,
-      features: [],
-    },
-  ],
-};
-
-/** 個人(セキュリティ人材)向けの登録ページ。コーポレートサイトからは別タブで開く */
-export const talentLpPath = "/services/security-talent";
-
-/** カテゴリを問わず全サービスを横断的に扱いたい場合用のフラット配列(子サービスも含む) */
-export const services: Service[] = serviceCategories.flatMap((c) =>
-  c.services.flatMap((s) => [s, ...(s.children ?? [])]),
-);
-
-export function navLabel(dict: Dictionary, key: NavKey): string {
-  return dict.nav[key];
-}
-
-export const legalLinks = [
-  { href: "/privacy", labelKey: "privacy" as const },
-  { href: "/terms", labelKey: "terms" as const },
+  {
+    slug: "apokomi",
+    number: "02",
+    title: "アポコミ｜新規開拓支援",
+    subtitle: "Inside Sales",
+    summary:
+      "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
+    href: "/services/apokomi",
+    photo: "/services/apokomi/hero.webp",
+  },
+  {
+    slug: "securitown",
+    number: "03",
+    title: "SecuriTown｜コミュニティ",
+    subtitle: "Community",
+    summary:
+      "学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まるコミュニティです。交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
+    href: "/services/securitown",
+    photo: "/photos/securitown/hero-1.webp",
+  },
 ];

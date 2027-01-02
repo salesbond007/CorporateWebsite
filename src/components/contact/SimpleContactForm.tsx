@@ -13,11 +13,6 @@ import type { Locale } from "@/i18n/config";
 
 type Props = {
   locale: Locale;
-  /**
-   * "consult":（削除済み）
-   * お問い合わせ種別を出さず、種別「サービスについて /（削除済み）
-   */
-  variant?: "default" | "consult";
 };
 
 type InquiryType = "service" | "partnership" | "proposal" | "other";
@@ -30,19 +25,13 @@ const inquiryTypeLabels: Record<InquiryType, string> = {
 };
 
 const serviceOptions = [
-  { id: "ai-security", label: "セキュリティ対策事業" },
-  { id: "lead-generation", label: "成果報酬型リード獲得（ウェビナー事業）" },
-  { id: "web-security", label: "（削除済み）" },
+  { id: "webinar", label: "BOND EXPO（ウェビナー）" },
+  { id: "apokomi", label: "アポコミ（新規開拓支援）" },
+  { id: "securitown", label: "SecuriTown（コミュニティ）" },
   { id: "other-service", label: "その他" },
 ] as const;
 
 type ServiceId = (typeof serviceOptions)[number]["id"];
-
-const partnerOptions = [
-  { id: "security-partner", label: "セキュリティ対策事業のパートナー" },
-] as const;
-
-type PartnerId = (typeof partnerOptions)[number]["id"];
 
 const positionOptions = [
   { value: "executive", label: "経営者・役員" },
@@ -77,7 +66,6 @@ type FormState = {
   phone: string;
   inquiryType: InquiryType | "";
   serviceTypes: ServiceId[];
-  partnerTypes: PartnerId[];
   message: string;
   agreement: boolean;
 };
@@ -95,19 +83,14 @@ const initial: FormState = {
   phone: "",
   inquiryType: "",
   serviceTypes: [],
-  partnerTypes: [],
   message: "",
   agreement: false,
 };
 
 type FieldErrors = Partial<Record<keyof FormState | "form", string>>;
 
-export function SimpleContactForm({ locale, variant = "default" }: Props) {
-  const consult = variant === "consult";
-  const startState: FormState = consult
-    ? { ...initial, inquiryType: "service", serviceTypes: ["web-security"] }
-    : initial;
-  const [state, setState] = useState<FormState>(startState);
+export function SimpleContactForm({ locale }: Props) {
+  const [state, setState] = useState<FormState>(initial);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sending, setSending] = useState(false);
@@ -129,14 +112,6 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
       serviceTypes: s.serviceTypes.includes(id)
         ? s.serviceTypes.filter((v) => v !== id)
         : [...s.serviceTypes, id],
-    }));
-  }
-  function togglePartner(id: PartnerId) {
-    setState((s) => ({
-      ...s,
-      partnerTypes: s.partnerTypes.includes(id)
-        ? s.partnerTypes.filter((v) => v !== id)
-        : [...s.partnerTypes, id],
     }));
   }
 
@@ -204,8 +179,6 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
           inquiryType: state.inquiryType,
           serviceTypes:
             state.inquiryType === "service" ? state.serviceTypes : [],
-          partnerTypes:
-            state.inquiryType === "partnership" ? state.partnerTypes : [],
           message: state.message,
           agreement: state.agreement ? "on" : "",
           website: "",
@@ -262,9 +235,7 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
         </div>
         <h2 className="mt-6 text-h2">送信が完了しました</h2>
         <p className="mt-4 text-ink-soft leading-relaxed">
-          {consult
-            ? "無料相談のお申し込みありがとうございます。"
-            : "お問い合わせありがとうございます。"}
+          お問い合わせありがとうございます。
           <br />
           内容を確認のうえ、担当者よりご連絡いたします。
         </p>
@@ -274,7 +245,7 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
           </Button>
           <Button
             onClick={() => {
-              setState(startState);
+              setState(initial);
               setSubmitted(false);
             }}
           >
@@ -289,11 +260,7 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className={cn(
-        "space-y-6",
-        // 無料相談フォームは外側のカードに入れるため、枠と余白を持たない
-        !consult && "rounded-xl2 border border-ink-line bg-white p-8 md:p-10",
-      )}
+      className="space-y-6 rounded-xl2 border border-ink-line bg-white p-8 md:p-10"
     >
       {/* 1. 会社名（法人番号DB連携 オートコンプリート） */}
       <CompanyAutocomplete
@@ -420,108 +387,77 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
         error={errors.employeeCount}
       />
 
-      {/* 8. お問い合わせ種別(無料相談フォームでは非表示) */}
-      {consult ? null : (
-        <fieldset>
-          <legend className="flex items-center gap-2 text-sm font-semibold text-ink">
-            お問い合わせ種別
-            <span className="rounded bg-brand-500/10 px-1.5 py-0.5 text-[10px] font-bold text-brand-600">
-              必須
-            </span>
-          </legend>
+      {/* 8. お問い合わせ種別 */}
+      <fieldset>
+        <legend className="flex items-center gap-2 text-sm font-semibold text-ink">
+          お問い合わせ種別
+          <span className="rounded bg-brand-500/10 px-1.5 py-0.5 text-[10px] font-bold text-brand-600">
+            必須
+          </span>
+        </legend>
 
-          <div className="mt-3 space-y-2">
-            {(Object.keys(inquiryTypeLabels) as InquiryType[]).map((type) => {
-              const checked = state.inquiryType === type;
-              return (
-                <div key={type}>
-                  <label
-                    className={cn(
-                      "flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition",
-                      checked
-                        ? "border-brand-500 bg-brand-50/60"
-                        : "border-ink-line bg-white hover:border-ink",
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name="inquiryType"
-                      value={type}
-                      checked={checked}
-                      onChange={() => {
-                        update("inquiryType", type);
-                        if (type !== "service") update("serviceTypes", []);
-                        if (type !== "partnership") update("partnerTypes", []);
-                      }}
-                      className="h-4 w-4 text-brand-500 focus:ring-brand-500"
-                    />
-                    <span className="font-medium">
-                      {inquiryTypeLabels[type]}
-                    </span>
-                  </label>
+        <div className="mt-3 space-y-2">
+          {(Object.keys(inquiryTypeLabels) as InquiryType[]).map((type) => {
+            const checked = state.inquiryType === type;
+            return (
+              <div key={type}>
+                <label
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition",
+                    checked
+                      ? "border-brand-500 bg-brand-50/60"
+                      : "border-ink-line bg-white hover:border-ink",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="inquiryType"
+                    value={type}
+                    checked={checked}
+                    onChange={() => {
+                      update("inquiryType", type);
+                      if (type !== "service") update("serviceTypes", []);
+                    }}
+                    className="h-4 w-4 text-brand-500 focus:ring-brand-500"
+                  />
+                  <span className="font-medium">{inquiryTypeLabels[type]}</span>
+                </label>
 
-                  {type === "service" && checked ? (
-                    <div className="ml-7 mt-3 space-y-2 rounded-lg border border-dashed border-ink-line bg-ink-line/20 p-4">
-                      <p className="text-xs font-semibold text-ink-muted">
-                        該当するサービスをお選びください（複数選択可）
-                      </p>
-                      {serviceOptions.map((opt) => (
-                        <label
-                          key={opt.id}
-                          className="flex cursor-pointer items-start gap-3 text-sm"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={state.serviceTypes.includes(opt.id)}
-                            onChange={() => toggleService(opt.id)}
-                            className="mt-0.5 h-4 w-4 rounded text-brand-500 focus:ring-brand-500"
-                          />
-                          <span className="leading-relaxed">{opt.label}</span>
-                        </label>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {type === "partnership" && checked ? (
-                    <div className="ml-7 mt-3 space-y-2 rounded-lg border border-dashed border-ink-line bg-ink-line/20 p-4">
-                      <p className="text-xs font-semibold text-ink-muted">
-                        該当するパートナーの種類をお選びください（複数選択可）
-                      </p>
-                      {partnerOptions.map((opt) => (
-                        <label
-                          key={opt.id}
-                          className="flex cursor-pointer items-start gap-3 text-sm"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={state.partnerTypes.includes(opt.id)}
-                            onChange={() => togglePartner(opt.id)}
-                            className="mt-0.5 h-4 w-4 rounded text-brand-500 focus:ring-brand-500"
-                          />
-                          <span className="leading-relaxed">{opt.label}</span>
-                        </label>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
-          {errors.inquiryType ? (
-            <p className="mt-2 text-xs text-red-600">{errors.inquiryType}</p>
-          ) : null}
-        </fieldset>
-      )}
+                {type === "service" && checked ? (
+                  <div className="ml-7 mt-3 space-y-2 rounded-lg border border-dashed border-ink-line bg-ink-line/20 p-4">
+                    <p className="text-xs font-semibold text-ink-muted">
+                      該当するサービスをお選びください（複数選択可）
+                    </p>
+                    {serviceOptions.map((opt) => (
+                      <label
+                        key={opt.id}
+                        className="flex cursor-pointer items-start gap-3 text-sm"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={state.serviceTypes.includes(opt.id)}
+                          onChange={() => toggleService(opt.id)}
+                          className="mt-0.5 h-4 w-4 rounded text-brand-500 focus:ring-brand-500"
+                        />
+                        <span className="leading-relaxed">{opt.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+        {errors.inquiryType ? (
+          <p className="mt-2 text-xs text-red-600">{errors.inquiryType}</p>
+        ) : null}
+      </fieldset>
 
       {/* 9. 問い合わせ内容 */}
       <TextareaField
-        label={consult ? "ご相談内容" : "問い合わせ内容"}
+        label="問い合わせ内容"
         name="message"
-        hint={
-          consult
-            ? "気になっていることや、ホームページの状況などをお気軽にご記入ください。"
-            : "ご相談内容や検討中のサービスなど、お気軽にご記入ください。"
-        }
+        hint="ご相談内容や検討中のサービスなど、お気軽にご記入ください。"
         value={state.message}
         onChange={(e) => update("message", e.target.value)}
       />
@@ -558,13 +494,8 @@ export function SimpleContactForm({ locale, variant = "default" }: Props) {
       ) : null}
 
       <div className="flex justify-center">
-        <Button
-          type="submit"
-          size="lg"
-          disabled={sending}
-          className={consult ? "w-full !h-16 !rounded-xl text-base" : undefined}
-        >
-          {sending ? "送信中..." : consult ? "無料相談を申し込む" : "送信する"}
+        <Button type="submit" size="lg" disabled={sending}>
+          {sending ? "送信中..." : "送信する"}
         </Button>
       </div>
     </form>

@@ -57,12 +57,9 @@ const config: Config = {
         ],
       },
       fontSize: {
-        "display-1": ["clamp(3rem, 7vw, 5.5rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
         "display-2": ["clamp(2.25rem, 5vw, 4rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
         "display-3": ["clamp(1.75rem, 3.5vw, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.015em" }],
-        "h1": ["clamp(1.875rem, 3.5vw, 2.75rem)", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
         "h2": ["clamp(1.625rem, 2.75vw, 2.25rem)", { lineHeight: "1.25", letterSpacing: "-0.005em" }],
-        "huge": ["clamp(3.5rem, 9vw, 7rem)", { lineHeight: "1", letterSpacing: "-0.04em" }],
       },
       maxWidth: {
         prose: "70ch",
@@ -80,10 +77,6 @@ const config: Config = {
         xl4: "2.5rem",
       },
       keyframes: {
-        kenburns: {
-          "0%": { transform: "scale(1.08) translate3d(0,0,0)" },
-          "100%": { transform: "scale(1.16) translate3d(-1.5%,-1%,0)" },
-        },
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
@@ -92,17 +85,9 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        wiggle: {
-          "0%, 100%": { transform: "rotate(-3deg)" },
-          "50%": { transform: "rotate(3deg)" },
-        },
         floatY: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-8px)" },
-        },
-        heroPan: {
-          "0%": { transform: "translateX(-3%) scale(1.12)" },
-          "100%": { transform: "translateX(3%) scale(1.12)" },
         },
         lineUp: {
           "0%": { transform: "translateY(110%)" },
@@ -117,44 +102,6 @@ const config: Config = {
           "30%": { opacity: "1" },
           "100%": { transform: "translateY(300%)", opacity: "0" },
         },
-        blob: {
-          "0%, 100%": { transform: "translate(0,0) scale(1)" },
-          "33%": { transform: "translate(6%,-8%) scale(1.08)" },
-          "66%": { transform: "translate(-5%,6%) scale(0.95)" },
-        },
-        dashFlow: {
-          "0%": { strokeDashoffset: "24" },
-          "100%": { strokeDashoffset: "0" },
-        },
-        pulseRing: {
-          "0%": { transform: "scale(1)", opacity: "0.55" },
-          "100%": { transform: "scale(1.6)", opacity: "0" },
-        },
-        growX: {
-          "0%": { transform: "scaleX(0)" },
-          "100%": { transform: "scaleX(1)" },
-        },
-        gradientPan: {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-        },
-        draw: {
-          "0%": { strokeDashoffset: "1" },
-          "100%": { strokeDashoffset: "0" },
-        },
-        popIn: {
-          "0%": { opacity: "0", transform: "scale(0.6) translateY(8px)" },
-          "70%": { opacity: "1", transform: "scale(1.06) translateY(0)" },
-          "100%": { opacity: "1", transform: "scale(1) translateY(0)" },
-        },
-        sheen: {
-          "0%": { transform: "translateX(-150%) skewX(-12deg)" },
-          "55%, 100%": { transform: "translateX(350%) skewX(-12deg)" },
-        },
-        sticker: {
-          "0%, 100%": { transform: "rotate(10deg) scale(1)" },
-          "50%": { transform: "rotate(4deg) scale(1.06)" },
-        },
         heroCrossfade: {
           "0%": { opacity: "1" },
           "17%": { opacity: "1" },
@@ -164,29 +111,13 @@ const config: Config = {
         },
       },
       animation: {
-        kenburns: "kenburns 24s ease-in-out infinite alternate",
         "fade-up": "fadeUp 0.7s ease-out both",
         marquee: "marquee 34.6s linear infinite",
-        wiggle: "wiggle 1.6s ease-in-out infinite",
         "float-y": "floatY 3s ease-in-out infinite",
-        "hero-pan": "heroPan 16s ease-in-out infinite alternate",
-        "hero-pan-fast": "heroPan 7s ease-in-out infinite alternate",
         "hero-crossfade": "heroCrossfade 12s ease-in-out infinite",
         "line-up": "lineUp 1.1s cubic-bezier(0.22,1,0.36,1) both",
         "ken-burns": "kenBurns 22s ease-in-out infinite alternate",
         "scroll-dot": "scrollDot 2.2s cubic-bezier(0.65,0,0.35,1) infinite",
-        blob: "blob 18s ease-in-out infinite",
-        "dash-flow": "dashFlow 1.2s linear infinite",
-        "spin-slow": "spin 60s linear infinite",
-        "pulse-ring": "pulseRing 2.6s cubic-bezier(0.22,1,0.36,1) infinite",
-        "grow-x": "growX 1.2s cubic-bezier(0.22,1,0.36,1) both",
-        "marquee-slow": "marquee 60s linear infinite",
-        "marquee-reverse": "marquee 70s linear infinite reverse",
-        "gradient-pan": "gradientPan 6s ease-in-out infinite",
-        draw: "draw 1.2s cubic-bezier(0.65,0,0.35,1) both",
-        "pop-in": "popIn 0.7s cubic-bezier(0.22,1,0.36,1) both",
-        sheen: "sheen 3.6s ease-in-out infinite",
-        sticker: "sticker 3s ease-in-out infinite",
       },
     },
   },

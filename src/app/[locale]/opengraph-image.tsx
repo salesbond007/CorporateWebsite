@@ -17,7 +17,7 @@ const content = {
   title: "AI時代のセキュリティを担い、",
   titleLine2: "日本企業の挑戦を支える",
   highlight: "基盤となる。",
-  subtitle: "（削除済み）",
+  subtitle: "BOND EXPO（ウェビナー）・アポコミ・SecuriTown",
 };
 
 export default async function OgImage() {

@@ -13,8 +13,8 @@ test.describe("Home page", () => {
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.getByRole("link", { name: "サービスを見る" })).toBeVisible();
 
-    // 攻め(新規開拓支援)・守り(セキュリティ対策)の2枚のサービスカード
-    await expect(page.locator("#services article")).toHaveCount(2);
+    // BOND EXPO → アポコミ → SecuriTown の順に3枚
+    await expect(page.locator("#services h3")).toContainText([/BOND EXPO/, /アポコミ/, /SecuriTown/]);
   });
 
   test("en home renders translated CTA labels", async ({ page }) => {

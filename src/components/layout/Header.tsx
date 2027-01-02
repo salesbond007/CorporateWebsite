@@ -8,8 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import { SiteMenu } from "./SiteMenu";
 import { localePath } from "@/i18n/path";
-import { communityCategory, vendorCategory, navigation, navHref, serviceCategories, talentLpPath } from "@/lib/site";
-import { ExternalIcon } from "@/components/services/LpFooter";
+import { navigation, navHref, services } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -30,7 +29,7 @@ export function Header({ locale, dict }: Props) {
 
   // 各サービスのLPでは独自の目次ナビゲーションを使うため、サイトのヘッダーは出さない
   if (
-    /\/services\/(apokomi|web-security|ciso|security-talent|securitown)\/?$/.test(
+    /\/services\/(apokomi|securitown)\/?$/.test(
       pathname ?? "",
     )
   )
@@ -60,19 +59,9 @@ export function Header({ locale, dict }: Props) {
                   key={item.key}
                   label={dict.nav.services}
                   href={navHref(item, locale)}
-                  items={[
-                    { ...communityCategory, anchor: "community" },
-                    { ...serviceCategories[0].services[0], anchor: "security" },
-                    { ...vendorCategory, anchor: "for-vendors" },
-                  ].map((sv) => ({
-                    label: sv.title,
-                    href: `${localePath("/services", locale)}#${sv.anchor}`,
-                    children: (sv.children ?? []).map((ch) => ({
-                      label: ch.comingSoon ? `${ch.title}（準備中）` : ch.title,
-                      href: ch.href
-                        ? localePath(ch.href, locale)
-                        : `${localePath("/services", locale)}#${ch.slug}`,
-                    })),
+                  items={services.map((s) => ({
+                    label: s.title,
+                    href: localePath(s.href, locale),
                   }))}
                 />
               ) : (
@@ -88,16 +77,6 @@ export function Header({ locale, dict }: Props) {
         </nav>
 
         <div className="flex items-center gap-3 md:gap-5 lg:gap-8">
-          <a
-            href={localePath(talentLpPath, locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden h-11 items-center gap-1.5 whitespace-nowrap border border-ink/25 px-4 text-[13px] font-bold tracking-[0.04em] text-ink transition-colors hover:border-brand-500 hover:text-brand-500 md:inline-flex"
-          >
-（削除済み）<span className="hidden xl:inline">（セキュリティ人材）</span>はこちら
-            <ExternalIcon className="h-3 w-3" />
-            <span className="sr-only">(新しいタブで開く)</span>
-          </a>
           <Button
             href={localePath("/contact", locale)}
             size="md"
@@ -123,11 +102,7 @@ function ServicesDropdown({
 }: {
   label: string;
   href: string;
-  items: {
-    label: string;
-    href: string;
-    children?: { label: string; href: string }[];
-  }[];
+  items: { label: string; href: string }[];
 }) {
   const [open, setOpen] = useState(false);
 
@@ -168,11 +143,8 @@ function ServicesDropdown({
         )}
       >
         <ul className="min-w-[19rem] border border-ink-line bg-white py-3 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.25)]">
-          {items.map((it, gi) => (
-            <li
-              key={it.href}
-              className={cn(gi > 0 && "mt-2 border-t border-ink-line pt-2")}
-            >
+          {items.map((it) => (
+            <li key={it.href}>
               <Link
                 href={it.href}
                 onClick={() => setOpen(false)}
@@ -181,24 +153,6 @@ function ServicesDropdown({
                 <CircleChevron direction="right" />
                 {it.label}
               </Link>
-              {it.children?.length ? (
-                <ul className="pb-1">
-                  {it.children.map((ch) => (
-                    <li key={ch.href}>
-                      <Link
-                        href={ch.href}
-                        onClick={() => setOpen(false)}
-                        className="ml-8 flex items-center gap-2 whitespace-nowrap border-l border-brand-500/30 py-2 pl-4 pr-5 text-sm font-medium text-ink-soft transition-colors hover:text-brand-600"
-                      >
-                        <span aria-hidden="true" className="text-brand-500">
-                          └
-                        </span>
-                        {ch.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
             </li>
           ))}
         </ul>

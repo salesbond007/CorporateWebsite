@@ -1,29 +1,23 @@
 # Corporate Website
 
-BtoB向けコーポレートサイトのスケルトン。Next.js 14 (App Router) + TypeScript + Tailwind CSS + microCMS。
+BtoB向けコーポレートサイト。Next.js 14 (App Router) + TypeScript + Tailwind CSS + microCMS。
 
 ## 構成
 
 | パス | 役割 |
 | --- | --- |
 | `/` | トップページ |
-| `/about` | 私たちについて |
-| `/services` | サービス概要（3サービス一覧） |
-| `/services/[slug]` | サービスごとのLP |
-| `/company` | 会社概要 |
-| `/blog` | 記事一覧（microCMS） |
+| `/services` | サービス一覧 |
+| `/services/webinar` | BOND EXPO（ウェビナー）のLP |
+| `/services/apokomi` | アポコミのLP |
+| `/services/securitown` | SecuriTown のLP |
+| `/news` | ニュース一覧（microCMS のカテゴリ `news`） |
 | `/blog/[slug]` | 記事詳細（microCMS） |
-| `/contact/business` | お問い合わせ（企業様） |
-| `/contact/professional` |（削除済み）|
-| `/api/contact` | 問い合わせフォームの送信API（Resend） |
+| `/company` | 会社概要 |
+| `/contact` | お問い合わせ |
+| `/api/contact` | フォームの送信API（Gmail SMTP） |
 
-## デザインシステム
-
-- メインカラー: `#F58220` (Tailwind: `brand-500`)
-- フォント: Noto Sans JP (Google Fonts)
-- レイアウト: コンテナ最大幅 1200px / レスポンシブ（モバイル, md, lg）
-- コンポーネント: `src/components/ui` 配下
-- グローバルスタイル: `src/app/globals.css`
+掲載するサービスと順番は `src/lib/site.ts` の `services` で変える。
 
 ## セットアップ
 
@@ -48,13 +42,12 @@ npm run dev
 | `NEXT_PUBLIC_SITE_URL` | OGP / sitemap で使うサイトURL |
 | `MICROCMS_SERVICE_DOMAIN` | microCMSのサブドメイン |
 | `MICROCMS_API_KEY` | microCMSのAPIキー |
-| `RESEND_API_KEY` | 問い合わせフォームのメール送信 |
+| `GMAIL_USER` / `GMAIL_APP_PASSWORD` | 問い合わせフォームのメール送信 |
 | `CONTACT_MAIL_FROM` | 送信元アドレス |
 | `CONTACT_MAIL_TO_BUSINESS` | 企業様問い合わせの宛先 |
-| `CONTACT_MAIL_TO_PROFESSIONAL` |（削除済み）|
 
 `MICROCMS_*` が未設定でもビルド・起動は可能。記事一覧は空表示になる。
-`RESEND_API_KEY` が未設定の場合、問い合わせ送信はサーバログに出力されるドライランになる。
+`GMAIL_USER` / `GMAIL_APP_PASSWORD` が未設定の場合、問い合わせ送信はサーバログに出力されるドライランになる。
 
 ## CRM 連携
 
@@ -86,12 +79,3 @@ npm run dev
 - `src/app/sitemap.ts` で `/sitemap.xml` を自動生成
 - `src/app/robots.ts` で `/robots.txt` を自動生成
 - 記事ページは `revalidate = 60` でISR
-
-## TODO
-
-テキストや画像など、`TODO:` コメントの箇所をクライアント情報に差し替える。
-
-- `src/lib/site.ts` のサイト名 / ナビ / サービス一覧
-- 各ページの見出し・本文プレースホルダ
-- ロゴ画像 (現状は文字ロゴ)
-- favicon / OG画像

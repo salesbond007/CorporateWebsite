@@ -20,18 +20,7 @@ export function organizationJsonLd() {
     keywords: site.keywords.join(", "),
     knowsAbout: [
       "情報セキュリティ",
-      "情報セキュリティ対策",
-      "（削除済み）",
-      "AI情報セキュリティ",
-      "個人情報漏洩対策",
-      "ランサムウェア対策",
-      "サイバー攻撃対策",
-      "（削除済み）",
-      "生成AIの利用ルール・AIガバナンス",
-      "セキュリティチェックシート対応",
-      "（削除済み）",
-      "上場準備（IPO）の情報セキュリティ体制整備",
-      "（削除済み）",
+      "セキュリティコミュニティの運営",
       "成果報酬型リード獲得",
       "ウェビナー",
       "セミナー集客",
@@ -110,14 +99,6 @@ export function websiteJsonLd() {
       url: base,
       logo: `${base}/logo-square.png`,
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${base}/ja/blog/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -135,33 +116,6 @@ export function siteNavigationJsonLd(items: { name: string; url: string }[]) {
       name: item.name,
       url: item.url.startsWith("http") ? item.url : `${base}${item.url}`,
     })),
-  };
-}
-
-/**
- * 各サービスを Service スキーマで出力 — Googleが「サービス内容」を理解し
- * リッチリザルトの候補に上げやすくなる。
- */
-export function serviceJsonLd(service: {
-  name: string;
-  description: string;
-  url: string;
-  keywords?: string[];
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: service.name,
-    name: service.name,
-    description: service.description,
-    url: service.url.startsWith("http") ? service.url : `${base}${service.url}`,
-    provider: {
-      "@type": "Organization",
-      name: site.legalName,
-      url: base,
-    },
-    areaServed: "JP",
-    keywords: service.keywords?.join(", "),
   };
 }
 
@@ -190,7 +144,7 @@ export function articleJsonLd(article: Article) {
     inLanguage: "ja",
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${base}/blog/${article.slug}`,
+      "@id": `${base}/ja/blog/${article.slug}`,
     },
     publisher: {
       "@type": "Organization",
