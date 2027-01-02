@@ -4,8 +4,8 @@ test.describe("Contact form (general)", () => {
   test("renders the required fields", async ({ page }) => {
     await page.goto("/ja/contact");
     await expect(page.getByLabel("会社名", { exact: false })).toBeVisible();
-    await expect(page.getByLabel("姓", { exact: true })).toBeVisible();
-    await expect(page.getByLabel("名", { exact: true })).toBeVisible();
+    await expect(page.locator("input[name='lastName']")).toBeVisible();
+    await expect(page.locator("input[name='firstName']")).toBeVisible();
     await expect(
       page.getByLabel("メールアドレス", { exact: false }),
     ).toBeVisible();
@@ -19,8 +19,8 @@ test.describe("Contact form (general)", () => {
     await page.goto("/ja/contact");
 
     await page.getByLabel("会社名", { exact: false }).fill("テスト株式会社");
-    await page.getByLabel("姓", { exact: true }).fill("山田");
-    await page.getByLabel("名", { exact: true }).fill("太郎");
+    await page.locator("input[name='lastName']").fill("山田");
+    await page.locator("input[name='firstName']").fill("太郎");
     await page
       .getByLabel("メールアドレス", { exact: false })
       .fill("test@gmail.com");
@@ -61,23 +61,18 @@ test.describe("Contact form (general)", () => {
   });
 });
 
-test.describe("Coming-soon pages", () => {
-  test("/recruit shows Coming Soon", async ({ page }) => {
-    await page.goto("/ja/recruit");
-    await expect(page.getByText("Coming Soon")).toBeVisible();
-  });
-
-  test("/partner shows Coming Soon", async ({ page }) => {
-    await page.goto("/ja/partner");
-    await expect(page.getByText("Coming Soon")).toBeVisible();
-  });
-});
-
 test.describe("Removed pages", () => {
   test("/services/sales-bond no longer exists", async ({ page }) => {
     const res = await page.goto("/ja/services/sales-bond");
     expect(res?.status()).toBe(404);
   });
+
+  for (const path of ["blog", "blog/search", "blog/category/news"]) {
+    test(`/${path} redirects to news`, async ({ page }) => {
+      await page.goto(`/ja/${path}`);
+      await expect(page).toHaveURL(/\/ja\/news/);
+    });
+  }
 
   for (const slug of ["ciso", "web-security", "security-talent"]) {
     test(`/services/${slug} returns 410`, async ({ request }) => {

@@ -2,14 +2,14 @@ export type NewsItem = {
   title: string;
   date?: string;
   href?: string;
-  /** サムネイル画像。microCMS連携後は記事のサムネイルを設定する想定 */
+  /** サムネイル画像(microCMSの記事のサムネイル) */
   thumbnail?: string;
 };
 
 import { getArticles, getCategoryBySlug } from "@/lib/microcms";
 
 /** ニュースとして表示する microCMS のカテゴリ(スラッグ) */
-export const NEWS_CATEGORY_SLUG = "news";
+const NEWS_CATEGORY_SLUG = "news";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);

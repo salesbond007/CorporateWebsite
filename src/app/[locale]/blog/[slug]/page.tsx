@@ -73,7 +73,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
           articleJsonLd(article),
           breadcrumbJsonLd([
             { name: "ホーム", url: localePath("/", locale) },
-            { name: "メディア", url: localePath("/blog", locale) },
+            { name: "ニュース", url: localePath("/news", locale) },
             {
               name: article.title,
               url: localePath(`/blog/${article.slug}`, locale),
@@ -86,10 +86,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
           <Container className="py-16 md:py-24">
             <p className="text-xs text-ink-muted">
               <Link
-                href={localePath("/blog", locale)}
+                href={localePath("/news", locale)}
                 className="hover:text-ink"
               >
-                メディア
+                ニュース
               </Link>
               <span className="mx-2">/</span>
               <time dateTime={article.publishedAt}>{date}</time>

@@ -1,5 +1,3 @@
-import type { Dictionary } from "@/i18n/dictionary";
-
 export const site = {
   // 公開先は www ありに統一する(環境変数が www なしでも、正式URL・サイトマップを www にそろえる)
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.salesbond1962.com").replace(
@@ -64,22 +62,16 @@ export const site = {
   founderNameKana: "イイズミ",
 } as const;
 
-export type NavKey =
+type NavKey =
   | "top"
   | "services"
-  | "blog"
   | "news"
   | "company"
   | "contact";
 
-/**
- * トップページ内のセクションへのナビゲーション。
- * サービス一覧・お知らせ・会社概要はトップページ内に集約し、LPのみ別ページとする。
- */
-export type NavItem = {
+/** ヘッダーのナビゲーション */
+type NavItem = {
   key: NavKey;
-  /** トップページ内のセクションへ移動する場合のアンカー */
-  hash?: string;
   /** 別ページへ移動する場合のパス(ロケール接頭辞なし) */
   href?: string;
 };
@@ -95,11 +87,10 @@ export const navigation: NavItem[] = [
 /** ナビゲーション項目のリンク先を組み立てる */
 export function navHref(item: NavItem, locale: string): string {
   const home = `/${locale}`;
-  if (item.href) return `${home}${item.href}`;
-  return item.hash ? `${home}#${item.hash}` : home;
+  return item.href ? `${home}${item.href}` : home;
 }
 
-export type Service = {
+type Service = {
   slug: string;
   number: string;
   title: string;
@@ -145,13 +136,4 @@ export const services: Service[] = [
     href: "/services/securitown",
     photo: "/photos/securitown/hero-1.webp",
   },
-];
-
-export function navLabel(dict: Dictionary, key: NavKey): string {
-  return dict.nav[key];
-}
-
-export const legalLinks = [
-  { href: "/privacy", labelKey: "privacy" as const },
-  { href: "/terms", labelKey: "terms" as const },
 ];

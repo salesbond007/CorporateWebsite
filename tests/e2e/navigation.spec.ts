@@ -4,7 +4,7 @@ const PAGES = [
   { path: "/ja/services", title: /サービス一覧/ },
   { path: "/ja/company", title: /会社概要/ },
   { path: "/ja/contact", title: /お問い合わせ/ },
-  { path: "/ja/blog", title: /記事|お知らせ/ },
+  { path: "/ja/news", title: /お知らせ/ },
   { path: "/ja/privacy", title: /プライバシーポリシー/ },
   { path: "/ja/terms", title: /利用規約/ },
 ];

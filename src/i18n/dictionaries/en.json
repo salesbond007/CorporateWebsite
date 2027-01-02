@@ -1,17 +1,13 @@
 {
   "site": {
-    "name": "Sales Bond Co., Ltd.",
-    "tagline": "Driving certain outcomes for ambitious companies."
+    "name": "Sales Bond Co., Ltd."
   },
   "nav": {
     "top": "Home",
     "services": "Services",
-    "blog": "Media",
     "news": "News",
     "company": "Company",
-    "recruit": "Careers",
     "about": "About us",
-    "partner": "Partners",
     "contact": "Contact",
     "menu": "Menu",
     "openMenu": "Open menu",
@@ -19,48 +15,15 @@
     "skipToContent": "Skip to main content"
   },
   "footer": {
-    "sitemap": "Sitemap",
-    "services": "Services",
-    "contact": "Contact",
     "rights": "All rights reserved."
   },
   "buttons": {
     "viewServices": "Explore services",
-    "contact": "Contact",
-    "back": "Back",
-    "submit": "Submit",
-    "submitting": "Submitting…",
-    "tryAgain": "Try again",
-    "backToTop": "Back to home"
+    "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "B to B Sales Support",
-    "lead": "Powered by professionals.",
     "titleLine1": "Taking on security in the AI era, ",
     "titleHighlight": "the challenges of Japanese companies.",
     "titleLine2": "we become the foundation that supports "
-  },
-  "blog": {
-    "search": "Search articles",
-    "searchAction": "Search",
-    "all": "All",
-    "contents": "Contents",
-    "relatedTitle": "Related articles",
-    "noArticles": "No articles yet",
-    "cmsNotConnected": "CMS not connected"
-  },
-  "errors": {
-    "title": "Something went wrong",
-    "description": "Please try again in a moment.",
-    "notFoundTitle": "Page not found",
-    "notFoundDescription": "The page may have moved or been removed."
-  },
-  "contact": {
-    "businessTitle": "Contact (Business)",
-    "successTitle": "Thank you — your message has been sent",
-    "successBody": "We received your inquiry and will be in touch shortly.",
-    "required": "required",
-    "optional": "optional",
-    "agreement": "I agree to the Privacy Policy and submit my inquiry."
   }
 }

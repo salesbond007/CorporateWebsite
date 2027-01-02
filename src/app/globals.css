@@ -51,25 +51,6 @@
 }
 
 @layer components {
-  /* eyebrow: Pollock風の英語ALL CAPS小見出し */
-  .eyebrow {
-    @apply inline-block text-xs md:text-sm font-extrabold uppercase tracking-[0.18em] text-brand-500;
-  }
-
-  /* セクションの大きな英語ラベル（Pollockの "Data" など） */
-  .section-label {
-    @apply font-display font-black text-brand-500 leading-none;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    letter-spacing: -0.02em;
-  }
-
-  /* 数字の大表示（Pollockのスタッツ用） */
-  .stat-number {
-    @apply font-display font-black text-brand-500 leading-none;
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    letter-spacing: -0.03em;
-  }
-
   /* マスクからせり上がる1行。親の .line-mask が overflow を隠す */
   .line-mask {
     @apply block overflow-hidden pb-[0.08em];
@@ -101,34 +82,6 @@
 
   .link-arrow:hover::after {
     transform: translateX(4px);
-  }
-
-  /* やわらかいドット背景 */
-  .dot-bg {
-    background-image: radial-gradient(
-      rgba(122, 30, 53, 0.18) 1.5px,
-      transparent 1.5px
-    );
-    background-size: 24px 24px;
-  }
-
-  .dot-bg-soft {
-    background-image: radial-gradient(
-      rgba(0, 0, 0, 0.06) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
-  }
-
-  /* オレンジの太いアンダーライン（数字の下など） */
-  .stat-underline {
-    @apply border-b-4 border-brand-500 pb-2;
-  }
-
-  /* マーカー風ハイライト */
-  .marker {
-    background: linear-gradient(transparent 65%, rgba(122, 30, 53, 0.35) 65%);
-    padding: 0 4px;
   }
 
   .prose-article {

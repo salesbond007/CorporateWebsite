@@ -24,7 +24,7 @@ export type Article = {
   createdAt: string;
 };
 
-export type ArticleListResponse = {
+type ArticleListResponse = {
   contents: Article[];
   totalCount: number;
   offset: number;
@@ -38,8 +38,6 @@ const client =
   serviceDomain && apiKey
     ? createClient({ serviceDomain, apiKey })
     : null;
-
-const isConfigured = () => client !== null;
 
 const emptyList: ArticleListResponse = {
   contents: [],
@@ -76,21 +74,12 @@ export async function getArticleSlugs(): Promise<string[]> {
   return res.contents.map((c) => c.slug);
 }
 
-export type CategoryListResponse = {
+type CategoryListResponse = {
   contents: ArticleCategory[];
   totalCount: number;
   offset: number;
   limit: number;
 };
-
-export async function getCategories(): Promise<ArticleCategory[]> {
-  if (!client) return [];
-  const res = await client.get<CategoryListResponse>({
-    endpoint: "categories",
-    queries: { limit: 100 },
-  });
-  return res.contents;
-}
 
 export async function getCategoryBySlug(
   slug: string,
@@ -102,16 +91,3 @@ export async function getCategoryBySlug(
   });
   return res.contents[0] ?? null;
 }
-
-export async function searchArticles(
-  q: string,
-  queries: MicroCMSQueries = {},
-): Promise<ArticleListResponse> {
-  if (!client || !q.trim()) return emptyList;
-  return client.get<ArticleListResponse>({
-    endpoint: "articles",
-    queries: { q, orders: "-publishedAt", ...queries },
-  });
-}
-
-export { isConfigured as isMicroCmsConfigured };

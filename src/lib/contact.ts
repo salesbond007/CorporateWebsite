@@ -174,9 +174,4 @@ export const serviceLeadSchema = z.object({
   }),
 });
 
-export type ServiceLeadInput = z.infer<typeof serviceLeadSchema>;
-
-export type GeneralContactInput = z.infer<typeof generalContactSchema>;
-export type ApokomiLeadInput = z.infer<typeof apokomiLeadSchema>;
-
 export type ContactFormType = "general" | "apokomi_lead" | "service_lead";

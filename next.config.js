@@ -16,6 +16,22 @@ const nextConfig = {
         destination: "/:locale/company",
         permanent: true,
       },
+      // 記事の一覧・検索・カテゴリ別ページは廃止し、ニュースに一本化
+      {
+        source: "/:locale(ja|en)/blog",
+        destination: "/:locale/news",
+        permanent: true,
+      },
+      {
+        source: "/:locale(ja|en)/blog/search",
+        destination: "/:locale/news",
+        permanent: true,
+      },
+      {
+        source: "/:locale(ja|en)/blog/category/:slug",
+        destination: "/:locale/news",
+        permanent: true,
+      },
       {
         source: "/:locale(ja|en)/ai-tsushin",
         destination: "/:locale/news",
