@@ -13,7 +13,8 @@ import { LeadButtons } from "@/components/webinar/LeadButtons";
 import { ProblemIllust, type ProblemKind } from "@/components/webinar/ProblemIllust";
 import { LogoMarquee } from "@/components/webinar/LogoMarquee";
 import { ServiceLeadForm } from "@/components/contact/ServiceLeadForm";
-import { ReasonIconFocus, ReasonIconQr, ReasonIconStage, ReasonIconYen } from "@/components/webinar/Graphics";
+import { CompareFigure, PayFigure, StageFigure } from "@/components/webinar/ReasonFigures";
+import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMeta, pageMetadata } from "@/lib/seo";
@@ -76,16 +77,11 @@ function Emphasis({ text }: { text: string }) {
   );
 }
 
-/** 選ばれる理由 */
+/** 選ばれる理由。図とセットで見せる。[ ] で囲んだ部分を強調する */
 const reasons = [
-  { Icon: ReasonIconFocus, title: "比較検討されない", body: "1ジャンル1商材まで。同じ回に、競合するサービスは並びません。" },
-  { Icon: ReasonIconStage, title: "ブランディングになる", body: "業界の第一人者や大手企業と同じ舞台に登壇し、御社の信頼を高めます。" },
-  { Icon: ReasonIconYen, title: "完全成果報酬", body: "固定費は0円。お支払いは、有効リードの分だけです。" },
-  {
-    Icon: ReasonIconQr,
-    title: "開催後も使える",
-    body: "開催後1か月間、自社のセミナーとして配信できます。専用QRコードからの申込情報が、他社に渡ることはありません。",
-  },
+  { Figure: CompareFigure, title: "競合と[比較検討されない]仕組み", body: "1ジャンル1商材まで。同じ回に、競合するサービスは並びません。" },
+  { Figure: StageFigure, title: "[ブランディング]に直結する仕組み", body: "業界の第一人者や大手企業と同じ舞台に登壇し、御社の信頼を高めます。" },
+  { Figure: PayFigure, title: "有効リードベースの[完全成果報酬型]", body: "固定費は0円。お支払いは、有効リードの分だけです。" },
 ];
 
 const WINE = "#7A1E35";
@@ -94,8 +90,7 @@ const WINE = "#7A1E35";
 const overview = {
   lead: [
     "業界の第一人者や大手企業と共催する、オンラインカンファレンスです。",
-    "参加者に役立つ講演で、課題を持つ企業を集めます。",
-    "講演を通じて御社の信頼を高めながら、見込み客の情報をお届けします。",
+    "見込み客の獲得と長期的なブランディングを実現するオンラインのカンファレンスです。",
   ],
   /** 図の番号に対応する説明(スマホ用) */
   rows: [
@@ -107,8 +102,37 @@ const overview = {
 };
 
 /** 役割分担 */
-const bondTasks = ["テーマ設計", "タイトル設計", "講演の構成づくり", "集客", "当日の配信", "リードの納品"];
-const clientTasks = ["企画の打ち合わせ", "Zoomで録画した講演動画の納品"];
+const bondTasks: { title: string; icon: string }[] = [
+  { title: "テーマ設計", icon: "M24 6 a13 13 0 0 1 8 23 v5 H16 v-5 a13 13 0 0 1 8 -23 Z M18 40 H30" },
+  { title: "タイトル設計", icon: "M8 10 H40 M24 10 V40 M17 40 H31 M8 10 V16 M40 10 V16" },
+  { title: "講演の構成づくり", icon: "M10 6 H38 V42 H10 Z M17 16 H31 M17 24 H31 M17 32 H26" },
+  { title: "集客", icon: "M8 19 V29 H15 L34 38 V10 L15 19 Z M15 29 L18 41 H24 L21 32 M39 20 V28" },
+  { title: "当日の配信", icon: "M6 8 H42 V34 H6 Z M20 15 L30 21 L20 27 Z M16 41 H32" },
+  { title: "リードの納品", icon: "M12 10 H36 V42 H12 Z M19 6 H29 V14 H19 Z M18 24 L21 27 L26 21 M18 34 H30" },
+];
+const clientTasks: { title: string; icon: string }[] = [
+  { title: "企画の打ち合わせ", icon: "M6 8 H32 V26 H18 L11 33 V26 H6 Z M37 17 H42 V34 H38 V40 L31 34 H21 V31" },
+  { title: "Zoomで録画した講演動画の納品", icon: "M6 13 H30 V35 H6 Z M30 21 L42 14 V34 L30 27 Z" },
+];
+
+/** 開催事例(画像は告知バナー。16:9にそろえて表示する) */
+const cases = [
+  {
+    image: "/photos/webinar/case-1.webp",
+    partner: "iYell株式会社（いえーる）との共催",
+    title: "AI活用×情報セキュリティ 全社で使いこなす組織のつくり方",
+  },
+  {
+    image: "/photos/webinar/case-2.webp",
+    partner: "株式会社FCEとの共催",
+    title: "AI組織活用でつまずく企業の共通点",
+  },
+  {
+    image: "/photos/webinar/case-3.webp",
+    partner: "東海ビジネスサービス株式会社との共催",
+    title: "中小企業が今取り組むべき『AI活用』と『SCS評価制度』ウェビナー",
+  },
+];
 
 const flow: { title: string; body?: string }[] = [
   { title: "お問い合わせ" },
@@ -159,21 +183,12 @@ function Heading({ en, children }: { en: string; children: ReactNode }) {
   );
 }
 
-/** 「BONDが行うこと」「御社にお願いすること」の一覧 */
-function TaskList({ items }: { items: string[] }) {
+/** 役割分担の線画アイコン */
+function TaskIcon({ d, className }: { d: string; className?: string }) {
   return (
-    <ul className="mt-6 space-y-3">
-      {items.map((t) => (
-        <li key={t} className="flex items-center gap-3 border-b border-ink/10 pb-3 text-base font-bold leading-[1.7] text-ink md:text-lg">
-          <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center bg-brand-500 text-white">
-            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.6}>
-              <path d="M3 8.5l3.2 3L13 4.5" />
-            </svg>
-          </span>
-          {t}
-        </li>
-      ))}
-    </ul>
+    <svg viewBox="0 0 48 48" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinejoin="round">
+      <path d={d} />
+    </svg>
   );
 }
 
@@ -251,21 +266,22 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           </h1>
 
           <Reveal variant="up" delay={300}>
-            <ul className="mt-8 flex flex-col gap-2 font-black text-brand-500 sm:flex-row sm:flex-wrap sm:gap-3">
-              <li className="flex items-center justify-center gap-2 whitespace-nowrap border-[3px] border-brand-500 bg-white px-4 py-3 leading-none sm:px-6">
-                <span className="text-base md:text-lg">有効リード</span>
-                <span className="tabular-nums tracking-tight">
-                  <span className="text-[2.5rem] md:text-[3rem]">5,000</span>
-                  <span className="text-xl tracking-normal md:text-2xl">円〜</span>
+            {/* 特徴。ボタンと見分けがつくよう、枠で囲まず文字と線だけで見せる */}
+            <ul className="mt-7 flex flex-col gap-3 font-black text-ink sm:flex-row sm:items-center sm:gap-0">
+              <li className="flex items-baseline gap-2 whitespace-nowrap border-l-4 border-brand-500 pl-4 leading-none sm:pr-7">
+                <span className="text-base md:text-xl">有効リード</span>
+                <span className="tabular-nums tracking-tight text-brand-500">
+                  <span className="text-[2.75rem] md:text-[3.5rem]">5,000</span>
+                  <span className="text-xl tracking-normal md:text-[1.75rem]">円〜</span>
                 </span>
               </li>
-              <li className="flex items-center justify-center whitespace-nowrap border-[3px] border-brand-500 bg-white px-4 py-4 text-xl leading-none sm:px-6 md:text-2xl">
+              <li className="flex items-center whitespace-nowrap border-l-4 border-brand-500 py-1.5 pl-4 text-[1.35rem] leading-none sm:py-3.5 sm:pl-6 md:text-[1.75rem]">
                 比較検討されない構造
               </li>
             </ul>
-            <p className="mt-4 inline-block bg-white/80 px-3 py-1.5 text-[15px] font-bold leading-[1.7] tracking-[0.02em] text-ink sm:text-lg md:text-xl">
-              AI企業/SaaS企業/<wbr />
-              <span className="whitespace-nowrap">セキュリティ関連企業</span>
+            <p className="mt-5 text-base font-black leading-[1.7] tracking-[0.02em] text-ink md:text-xl">
+              <span className="inline-block text-brand-500">AI/業務効率化/セキュリティ</span>
+              <span className="inline-block">に興味のあるリードを獲得</span>
             </p>
           </Reveal>
 
@@ -359,32 +375,31 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
-      {/* 4. 選ばれる4つの理由 */}
+      {/* 4. 選ばれる3つの理由。図と文を左右交互に並べる */}
       <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
-          <Heading en="Reasons">選ばれる4つの理由</Heading>
-          <ol className="mt-20 grid mx-auto max-w-[1080px] gap-x-8 gap-y-20 md:mt-24 md:grid-cols-2">
+          <Heading en="Reasons">選ばれる3つの理由</Heading>
+          <ol className="mx-auto mt-12 max-w-[1120px] space-y-6 md:mt-16 md:space-y-10">
             {reasons.map((r, i) => (
-                <li key={r.title} className="relative">
-                  <Reveal variant="up" delay={i * 140} className="relative flex h-full flex-col border-t-[6px] border-brand-500 bg-white px-8 pb-10 pt-14 md:px-10">
-                    {/* 大きな白抜き数字。カードの上辺にかかる */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute -top-[3.75rem] left-6 text-[6.5rem] font-black leading-none tracking-[-0.04em] text-white [-webkit-text-stroke:4px_#7A1E35] [paint-order:stroke_fill] md:left-8"
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="absolute right-8 top-0 flex h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full bg-brand-500 md:right-10">
-                      <span className="flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-full bg-white">
-                        <r.Icon className="h-9 w-9" />
+              <li key={r.title}>
+                <Reveal variant="up" className="grid items-center bg-white md:grid-cols-2">
+                  <div className={`px-6 pb-2 pt-8 md:px-10 md:py-10 lg:px-14 ${i % 2 ? "md:order-2" : ""}`}>
+                    <p className="flex items-center gap-4 text-brand-500">
+                      <span className="text-[3rem] font-black leading-none tabular-nums md:text-[4rem]">{String(i + 1).padStart(2, "0")}</span>
+                      <span aria-hidden="true" className="h-[3px] w-14 origin-left scale-x-0 bg-brand-500 transition-transform delay-200 duration-700 ease-expo group-data-[visible=true]/reveal:scale-x-100" />
+                    </p>
+                    <h3 className="mt-5 text-[clamp(1.4rem,2.5vw,1.9rem)] font-black leading-[1.55] tracking-[0.02em] text-ink [word-break:auto-phrase]">
+                      <span className="[&>span]:inline-block">
+                        <Emphasis text={r.title} />
                       </span>
-                    </span>
-                    <h3 className="mt-6 text-[clamp(1.6rem,2.8vw,2.1rem)] font-black leading-[1.45] text-brand-500">
-                      <span className="box-decoration-clone shadow-[inset_0_-0.32em_0_#FBEAEE]">{r.title}</span>
                     </h3>
-                    <p className="mt-6 border-t border-dashed border-ink/15 pt-6 text-base leading-[1.95] text-ink/75">{r.body}</p>
-                  </Reveal>
-                </li>
+                    <p className="mt-4 text-base leading-[1.95] text-ink/75 [word-break:auto-phrase] md:text-[17px]">{r.body}</p>
+                  </div>
+                  <div className="p-5 md:p-8">
+                    <r.Figure className="h-auto w-full" />
+                  </div>
+                </Reveal>
+              </li>
             ))}
           </ol>
         </Container>
@@ -397,27 +412,61 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <span className="inline-block">企画は一緒に。</span>
             <span className="inline-block">御社の作業は動画の納品だけ</span>
           </Heading>
-          <Reveal variant="up" className="mx-auto mt-12 grid max-w-[1000px] border-2 border-brand-500 bg-white md:mt-16 md:grid-cols-2">
-            <div className="flex flex-col">
-              <h3 className="bg-brand-500 px-6 py-4 text-xl font-black tracking-[0.06em] text-white md:px-10 md:text-2xl">BONDが行うこと</h3>
-              <div className="px-6 pb-9 pt-2 md:px-10 md:pb-12">
-                <TaskList items={bondTasks} />
-              </div>
+          <Reveal variant="up" className="mx-auto mt-12 max-w-[1120px] md:mt-16 lg:grid lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:items-center">
+            {/* BOND: 6つの作業をアイコンで並べる */}
+            <div className="bg-brand-500 px-5 pb-16 pt-9 text-white md:px-10 md:pt-12 lg:py-14 lg:pr-20">
+              <h3 className="text-xl font-black tracking-[0.06em] md:text-2xl">BONDが行うこと</h3>
+              <ul className="mt-7 grid grid-cols-2 gap-px bg-white/25 sm:grid-cols-3">
+                {bondTasks.map((t) => (
+                  <li key={t.title} className="flex flex-col items-center gap-4 bg-brand-500 px-1 py-7 text-center md:py-9">
+                    <TaskIcon d={t.icon} className="h-11 w-11 md:h-12 md:w-12" />
+                    <span className="text-[15px] font-black leading-snug tracking-[0.02em] md:text-lg">{t.title}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-col bg-[#F7F7F7]">
-              <h3 className="border-y-2 border-brand-500 bg-white px-6 py-[0.875rem] text-xl font-black tracking-[0.06em] text-brand-500 md:border-l-2 md:border-t-0 md:px-10 md:pb-[0.875rem] md:pt-4 md:text-2xl">
-                御社にお願いすること
-              </h3>
-              <div className="flex-1 px-6 pb-9 pt-2 md:border-l md:border-ink/10 md:px-10 md:pb-12">
-                <TaskList items={clientTasks} />
-              </div>
+            {/* 御社: 白いカードを手前に重ねる */}
+            <div className="relative mx-4 -mt-8 bg-white px-6 py-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.4)] md:mx-10 md:px-9 md:py-10 lg:mx-0 lg:-ml-12 lg:mt-0">
+              <h3 className="text-xl font-black tracking-[0.04em] text-brand-500 md:text-2xl">御社にお願いすること</h3>
+              <ul className="mt-6 space-y-5">
+                {clientTasks.map((t) => (
+                  <li key={t.title} className="flex items-center gap-5 border-t border-ink/15 pt-5">
+                    <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500">
+                      <TaskIcon d={t.icon} className="h-8 w-8" />
+                    </span>
+                    <span className="text-lg font-black leading-[1.6] text-ink [word-break:auto-phrase]">{t.title}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
         </Container>
       </section>
 
+      {/* 開催事例 */}
+      <section id="cases" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
+        <Container>
+          <Heading en="Cases">開催事例</Heading>
+          <ul className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
+            {cases.map((c, i) => (
+              <li key={c.image}>
+                <Reveal variant="up" delay={i * 140} className="flex h-full flex-col border border-ink/10 bg-white">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EDEDED]">
+                    <Image src={c.image} alt={`開催事例：${c.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="flex flex-1 flex-col px-5 py-5 md:px-6">
+                    <p className="text-sm font-bold tracking-[0.06em] text-brand-500">{c.partner}</p>
+                    <p className="mt-2 text-base font-bold leading-[1.7] text-ink [word-break:auto-phrase]">{c.title}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* 6. ご利用の流れ */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <Container>
           <Heading en="Flow">ご利用の流れ</Heading>
           <Reveal variant="none" className="relative mt-10 md:mt-14">
@@ -451,7 +500,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 7. よくある質問 */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="FAQ">よくある質問</Heading>
           <div className="mt-10 space-y-3 md:mt-12">
