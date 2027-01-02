@@ -115,7 +115,7 @@ const clientTasks: { title: string; icon: string }[] = [
   { title: "Zoomで録画した講演動画の納品", icon: "M6 13 H30 V35 H6 Z M30 21 L42 14 V34 L30 27 Z" },
 ];
 
-/** 開催事例(画像は告知バナー。16:9にそろえて表示する) */
+/** 過去の開催例(画像は告知バナー。16:9にそろえて表示する) */
 const cases = [
   {
     image: "/photos/webinar/case-1.webp",
@@ -296,8 +296,8 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </svg>
       </section>
 
-      {/* 共催企業のロゴ */}
-      <section aria-label="共催企業" className="bg-white pb-14 pt-4 md:pb-20 md:pt-6">
+      {/* 共催企業のロゴと過去の開催例 */}
+      <section aria-label="共催企業と過去の開催例" className="bg-white pb-14 pt-4 md:pb-20 md:pt-6">
         <Container>
           <Reveal variant="up">
             <p className="text-center text-xl font-black leading-[1.6] tracking-[0.04em] text-ink [word-break:auto-phrase] md:text-[1.75rem]">
@@ -308,6 +308,31 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         <div className="mt-6 md:mt-8">
           <LogoMarquee />
         </div>
+        {/* 過去の開催例。スマホは縦に長くならないよう横にスワイプして見せる */}
+        <Container className="mt-10 md:mt-14">
+          <Reveal variant="up">
+            <h2 className="flex items-center justify-center gap-4 text-lg font-black tracking-[0.06em] text-ink md:text-xl">
+              <span aria-hidden="true" className="h-px w-8 bg-brand-500" />
+              過去の開催例
+              <span aria-hidden="true" className="h-px w-8 bg-brand-500" />
+            </h2>
+          </Reveal>
+          <ul className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+            {cases.map((c, i) => (
+              <li key={c.image} className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
+                <Reveal variant="up" delay={i * 140} className="flex h-full flex-col border border-ink/10 bg-white">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EDEDED]">
+                    <Image src={c.image} alt={`過去の開催例：${c.title}`} fill sizes="(min-width: 768px) 33vw, 80vw" className="object-cover" />
+                  </div>
+                  <div className="flex flex-1 flex-col px-5 py-5 md:px-6">
+                    <p className="text-sm font-bold tracking-[0.06em] text-brand-500">{c.partner}</p>
+                    <h3 className="mt-2 text-base font-bold leading-[1.7] text-ink [word-break:auto-phrase]">{c.title}</h3>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </section>
 
       {/* 2. こんなお悩みはありませんか? */}
@@ -443,30 +468,8 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         </Container>
       </section>
 
-      {/* 開催事例 */}
-      <section id="cases" className="scroll-mt-24 bg-[#F7F7F7] py-20 md:py-28">
-        <Container>
-          <Heading en="Cases">開催事例</Heading>
-          <ul className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
-            {cases.map((c, i) => (
-              <li key={c.image}>
-                <Reveal variant="up" delay={i * 140} className="flex h-full flex-col border border-ink/10 bg-white">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EDEDED]">
-                    <Image src={c.image} alt={`開催事例：${c.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="flex flex-1 flex-col px-5 py-5 md:px-6">
-                    <p className="text-sm font-bold tracking-[0.06em] text-brand-500">{c.partner}</p>
-                    <p className="mt-2 text-base font-bold leading-[1.7] text-ink [word-break:auto-phrase]">{c.title}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
       {/* 6. ご利用の流れ */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Flow">ご利用の流れ</Heading>
           <Reveal variant="none" className="relative mt-10 md:mt-14">
@@ -500,7 +503,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 7. よくある質問 */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <Container>
           <Heading en="FAQ">よくある質問</Heading>
           <div className="mt-10 space-y-3 md:mt-12">
