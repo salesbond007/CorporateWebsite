@@ -267,7 +267,10 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <Reveal as="span" variant="up" className="block text-[clamp(0.95rem,4.6vw,1.1rem)] md:text-[clamp(1.1rem,2.6vw,2.1rem)]">
               <span className="inline-block whitespace-nowrap bg-brand-500 px-3 py-1.5 text-white sm:px-4">{NAME}</span>
             </Reveal>
-            <Reveal as="span" variant="up" delay={80} className="mt-6 block text-[clamp(1.15rem,2.2vw,1.75rem)] md:mt-7 [word-break:auto-phrase]">
+            <Reveal as="span" variant="up" delay={40} className="mt-6 block text-[clamp(1.05rem,2vw,1.6rem)] text-brand-500 md:mt-7">
+              AI/SaaS/セキュリティ企業の為の
+            </Reveal>
+            <Reveal as="span" variant="up" delay={80} className="mt-1 block text-[clamp(1.15rem,2.2vw,1.75rem)] [word-break:auto-phrase]">
               リード獲得とブランディングを両立する
             </Reveal>
             <Reveal as="span" variant="up" delay={160} className="mt-2 block text-[clamp(1.4rem,7.2vw,1.75rem)] leading-[1.35] md:text-[clamp(1.75rem,3.8vw,3.1rem)]">
@@ -291,10 +294,6 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 比較検討されない構造
               </li>
             </ul>
-            <p className="mt-5 text-base font-black leading-[1.7] tracking-[0.02em] text-ink md:text-xl">
-              <span className="inline-block text-brand-500">AI/業務効率化/セキュリティ</span>
-              <span className="inline-block">に興味のあるリードを獲得</span>
-            </p>
           </Reveal>
 
           <div className="mt-9">
