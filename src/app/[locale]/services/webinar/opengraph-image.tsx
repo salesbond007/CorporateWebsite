@@ -12,7 +12,7 @@ export const size = OG_SIZE;
 export const content = {
   brand: "BONDオンラインカンファレンス",
   headingSize: 58,
-  audience: "AI・SaaS・セキュリティ関連企業",
+  audience: "AI・SaaS・セキュリティ",
   lines: [
     [{ t: "リード獲得とブランディングを" }],
     [{ t: "両立する、" }, { t: "完全成果報酬型", wine: true }, { t: "の" }],
