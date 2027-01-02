@@ -104,7 +104,7 @@ export const securitown = {
     {
       name: "岡崎 弘明",
       title: "株式会社帝国データバンクネットコミュニケーション 元代表取締役 社長",
-      photo: "/photos/ciso/okazaki.webp",
+      photo: "/photos/members/okazaki.webp",
       zoom: 1.25,
       focus: "50% 45%",
       profile:

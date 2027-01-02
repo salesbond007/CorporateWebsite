@@ -43,8 +43,9 @@ test.describe("Contact form (general)", () => {
     const serviceRadio = page.locator("input[name='inquiryType'][value='service']");
     await serviceRadio.check();
 
-    await expect(page.getByText("セキュリティ対策事業", { exact: true })).toBeVisible();
-    await expect(page.getByText("新規開拓支援事業", { exact: true })).toBeVisible();
+    await expect(page.getByText("BOND EXPO（ウェビナー）", { exact: true })).toBeVisible();
+    await expect(page.getByText("アポコミ（新規開拓支援）", { exact: true })).toBeVisible();
+    await expect(page.getByText("SecuriTown（コミュニティ）", { exact: true })).toBeVisible();
   });
 
   test("hides service sub-options when パートナーについて is selected", async ({
@@ -53,11 +54,10 @@ test.describe("Contact form (general)", () => {
     await page.goto("/ja/contact");
 
     await page.locator("input[name='inquiryType'][value='service']").check();
-    await expect(page.getByText("セキュリティ対策事業", { exact: true })).toBeVisible();
+    await expect(page.getByText("BOND EXPO（ウェビナー）", { exact: true })).toBeVisible();
 
     await page.locator("input[name='inquiryType'][value='partnership']").check();
-    await expect(page.getByText("セキュリティ対策事業", { exact: true })).toHaveCount(0);
-    await expect(page.getByText("セキュリティ対策事業のパートナー")).toBeVisible();
+    await expect(page.getByText("BOND EXPO（ウェビナー）", { exact: true })).toHaveCount(0);
   });
 });
 
@@ -78,4 +78,11 @@ test.describe("Removed pages", () => {
     const res = await page.goto("/ja/services/sales-bond");
     expect(res?.status()).toBe(404);
   });
+
+  for (const slug of ["ciso", "web-security", "security-talent"]) {
+    test(`/services/${slug} returns 410`, async ({ request }) => {
+      const res = await request.get(`/ja/services/${slug}`);
+      expect(res.status()).toBe(410);
+    });
+  }
 });

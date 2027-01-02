@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-/** 独自のフッターを持つLP(セキュプロ・SecuriTown)では、サイト共通のフッターを出さない */
-export const OWN_FOOTER_LP = /\/services\/(ciso|securitown)\/?$/;
+/** 独自のフッターを持つLP(SecuriTown)では、サイト共通のフッターを出さない */
+export const OWN_FOOTER_LP = /\/services\/securitown\/?$/;
 
 export function HideOnLp({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

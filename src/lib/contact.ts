@@ -89,13 +89,7 @@ export const generalContactSchema = z.object({
   inquiryType: z.enum(["service", "partnership", "proposal", "other"]),
   // サービスについて選択時のみ届く可能性のあるサブ選択
   serviceTypes: z.array(z.string()).optional(),
-  // パートナーについて選択時のみ届く可能性のあるサブ選択
-  partnerTypes: z.array(z.string()).optional(),
   message: z.string().trim().max(5000).optional().or(z.literal("")),
-  /** document: 資料請求 / check: 無料のAI利用チェック */
-  request: z.enum(["document", "check"]).default("document"),
-  /** どのLPからの申し込みか(ciso: CISO・情報セキュリティ顧問) */
-  product: z.enum(["ciso"]).default("ciso"),
 });
 
 /** アポコミLPの選択肢(フォーム・通知メールで共用) */
@@ -147,45 +141,20 @@ export const apokomiLeadSchema = z.object({
   }),
 });
 
-/**
- * /services/web-security LP の無料簡易診断フォーム。
- * 診断対象のURL / 会社名 / お名前 / メールアドレス / ご相談内容(任意)
- */
-export const webSecurityDiagnosisSchema = z.object({
-  website: z.string().max(0).optional().or(z.literal("")),
-  siteUrl: z
-    .string()
-    .trim()
-    .min(1, "診断するホームページのURLを入力してください")
-    .max(500)
-    .refine((v) => /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v), {
-      message: "URLは https:// から始まる形式で入力してください",
-    }),
-  company: z.string().trim().min(1, "会社名を入力してください").max(200),
-  name: z.string().trim().min(1, "お名前を入力してください").max(100),
-  email: z.string().trim().email("正しいメールアドレスを入力してください"),
-  message: z.string().trim().max(5000).optional().or(z.literal("")),
-  /** document: 資料請求 / check: 無料のAI利用チェック */
-  request: z.enum(["document", "check"]).default("document"),
-  /** どのLPからの申し込みか(ciso: CISO・情報セキュリティ顧問) */
-  product: z.enum(["ciso"]).default("ciso"),
-});
-
-/** 簡易LP(CISO・情報セキュリティ顧問 / ウェビナー事業)のフォームで扱うサービス */
+/** サービスLP(BOND EXPO)のフォームで扱うサービス */
 export const serviceLeadServices = {
-  ciso: "情報セキュリティ顧問",
-  webinar: "成果報酬型リード獲得（ウェビナー事業）",
+  webinar: "BOND EXPO（ウェビナー）",
 } as const;
 
 export type ServiceLeadService = keyof typeof serviceLeadServices;
 
 /**
- * 簡易LPの「無料相談」フォーム。
+ * サービスLPの資料請求フォーム。
  * 会社名 / 部署・役職(任意) / お名前 / メール / 電話 / ご相談テーマ(任意・複数) / ご相談内容(任意) / 同意
  */
 export const serviceLeadSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")),
-  service: z.enum(["ciso", "webinar"]),
+  service: z.enum(["webinar"]),
   company: z.string().trim().min(1, "会社名を入力してください").max(200),
   department: z.string().trim().max(200).optional().or(z.literal("")),
   name: z.string().trim().min(1, "お名前を入力してください").max(100),
@@ -207,47 +176,7 @@ export const serviceLeadSchema = z.object({
 
 export type ServiceLeadInput = z.infer<typeof serviceLeadSchema>;
 
-/** セキュプロ 情報セキュリティ(CISO・情報セキュリティ顧問)LP の従業員数の選択肢 */
-export const aiCheckEmployeeOptions = [
-  { value: "under-30", label: "〜30名" },
-  { value: "31-100", label: "31〜100名" },
-  { value: "101-300", label: "101〜300名" },
-  { value: "301-1000", label: "301〜1,000名" },
-  { value: "over-1000", label: "1,001名以上" },
-] as const;
-
-/**
- * セキュプロ 情報セキュリティ LP の「無料のAI利用チェック」申し込みフォーム。
- * 会社名 / お名前 / メールアドレス / 従業員数 / ご相談内容(任意)
- */
-export const aiCheckSchema = z.object({
-  website: z.string().max(0).optional().or(z.literal("")),
-  company: z.string().trim().min(1, "会社名を入力してください").max(200),
-  name: z.string().trim().min(1, "お名前を入力してください").max(100),
-  email: z.string().trim().email("正しいメールアドレスを入力してください"),
-  employees: z.enum(
-    ["under-30", "31-100", "101-300", "301-1000", "over-1000"],
-    {
-      errorMap: () => ({ message: "従業員数を選択してください" }),
-    },
-  ),
-  message: z.string().trim().max(5000).optional().or(z.literal("")),
-  /** document: 資料請求 / check: 無料のAI利用チェック */
-  request: z.enum(["document", "check"]).default("document"),
-  /** どのLPからの申し込みか(ciso: CISO・情報セキュリティ顧問) */
-  product: z.enum(["ciso"]).default("ciso"),
-});
-
 export type GeneralContactInput = z.infer<typeof generalContactSchema>;
 export type ApokomiLeadInput = z.infer<typeof apokomiLeadSchema>;
 
-export type WebSecurityDiagnosisInput = z.infer<
-  typeof webSecurityDiagnosisSchema
->;
-
-export type ContactFormType =
-  | "general"
-  | "apokomi_lead"
-  | "service_lead"
-  | "ai_check"
-  | "web_security_diagnosis";
+export type ContactFormType = "general" | "apokomi_lead" | "service_lead";

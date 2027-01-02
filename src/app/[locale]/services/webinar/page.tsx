@@ -153,7 +153,7 @@ const flow = [
 const faq = [
   {
     q: "どのようなサービスですか？",
-    a: "セールスボンド株式会社が提供する、AI事業者・セキュリティ企業向けの成果報酬型リード獲得サービスです。ウェビナー（オンラインセミナー）の集客と配信をSecuriTown（運営）が担当し、集まった有効リードのリストを1リード5,000円〜（税別）で納品します。",
+    a: "BOND EXPOは、セールスボンド株式会社が提供する、AI事業者・セキュリティ企業向けの成果報酬型リード獲得サービスです。ウェビナー（オンラインセミナー）の集客と配信をSecuriTown（運営）が担当し、集まった有効リードのリストを1リード5,000円〜（税別）で納品します。",
   },
   {
     q: "有効リードの条件は何ですか？",
@@ -195,7 +195,7 @@ const faq = [
 
 /** サービス概要の表。検索やAIの回答で引用されやすいよう、要点を1か所にまとめる */
 const summary = [
-  { label: "サービス名", text: "成果報酬型リード獲得（ウェビナー事業）" },
+  { label: "サービス名", text: "BOND EXPO（成果報酬型リード獲得ウェビナー）" },
   { label: "提供会社", text: "セールスボンド株式会社（SecuriTownを運営）" },
   { label: "対象", text: "AI事業者、セキュリティ企業、SaaS・ITツール、受託開発、DX支援・SIer、IT人材サービスなど" },
   { label: "内容", text: "ウェビナー（オンラインセミナー）の企画のすり合わせ、集客、当日の配信、有効リードのリストの納品" },
@@ -263,12 +263,12 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
           breadcrumbJsonLd([
             { name: "ホーム", url: localePath("/", locale) },
             { name: "サービス一覧", url: localePath("/services", locale) },
-            { name: "成果報酬型リード獲得（ウェビナー事業）", url: localePath(PATH, locale) },
+            { name: "BOND EXPO（成果報酬型リード獲得ウェビナー）", url: localePath(PATH, locale) },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "成果報酬型リード獲得（ウェビナー事業）",
+            name: "BOND EXPO（成果報酬型リード獲得ウェビナー）",
             alternateName: ["AI事業者向けリード獲得ウェビナー", "成果報酬型セミナー集客"],
             serviceType: "ウェビナー（オンラインセミナー）による成果報酬型リード獲得支援",
             url: `${site.url.replace(/\/$/, "")}/ja${PATH}`,
@@ -731,7 +731,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
                 accent="wine"
                 square
                 topics={[]}
-                fixedService="成果報酬型リード獲得（ウェビナー事業）"
+                fixedService="BOND EXPO（成果報酬型リード獲得ウェビナー）"
                 submitLabel="資料を請求する"
                 privacyHref={localePath("/privacy", locale)}
               />

@@ -3,23 +3,15 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { HazePhoto } from "@/components/services/HazePhoto";
-import { CategoryTitle, categoryIcons } from "@/components/services/CategoryIcons";
+import { ServiceTitle, serviceIcons } from "@/components/services/ServiceIcons";
 import { localePath } from "@/i18n/path";
 import type { Locale } from "@/i18n/config";
-import { communityCategory, serviceCategories, vendorCategory } from "@/lib/site";
+import { services } from "@/lib/site";
 
 type Props = { locale: Locale };
 
-/** カード上部に常に見せる、事業ごとの写真 */
-const CATEGORY_PHOTOS: Record<string, string> = {
-  community: "/photos/securitown/hero-1.webp",
-  "ai-security": "/photos/ciso/governance.webp",
-  "for-vendors": "/photos/webinar/hero-1.webp",
-};
-
-/** トップページのサービス。3つの事業(ジャンル)だけを並べ、詳しくはサービス一覧ページへ。 */
+/** トップページのサービス。3つのサービスを並べ、それぞれの専用ページへつなぐ。 */
 export function ServicesSection({ locale }: Props) {
-  const categories = [communityCategory, serviceCategories[0].services[0], vendorCategory];
   const servicesHref = localePath("/services", locale);
 
   return (
@@ -34,53 +26,37 @@ export function ServicesSection({ locale }: Props) {
         </Reveal>
 
         <ul className="mt-12 grid gap-7 md:mt-16 lg:grid-cols-3">
-          {categories.map((cat, i) => {
-            const Icon = categoryIcons[cat.slug];
+          {services.map((s, i) => {
+            const Icon = serviceIcons[s.slug];
             return (
-              <li key={cat.slug}>
+              <li key={s.slug}>
                 <Reveal variant="up" delay={i * 120} className="h-full">
                   <Link
-                    href={`${servicesHref}#${cat.slug === "ai-security" ? "security" : cat.slug}`}
+                    href={localePath(s.href, locale)}
                     className="group/card relative flex h-full flex-col overflow-hidden bg-white shadow-card ring-1 ring-ink/10 transition duration-500 ease-expo hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(74,16,32,0.18)] active:translate-y-0"
                   >
                     {/* 写真の帯: 通常は白いモヤ、触れると赤いモヤに変わる */}
                     <span className="relative block shrink-0">
-                      <HazePhoto src={CATEGORY_PHOTOS[cat.slug]} sizes="(min-width: 1024px) 400px, 100vw" className="aspect-[16/9]" />
+                      <HazePhoto src={s.photo} sizes="(min-width: 1024px) 400px, 100vw" className="aspect-[16/9]" />
                       {Icon ? (
                         <Icon className="absolute bottom-5 right-7 h-12 w-12 text-brand-500 transition-colors duration-500 group-hover/card:text-white group-focus-visible/card:text-white group-active/card:text-white md:right-8" />
                       ) : null}
                     </span>
 
                     <span className="relative flex flex-1 flex-col px-7 pb-7 pt-7 md:px-8 md:pb-8">
-                      <span className="block text-xs font-bold uppercase tracking-[0.2em] text-brand-500">{cat.subtitle}</span>
+                      <span className="block text-xs font-bold uppercase tracking-[0.2em] text-brand-500">{s.subtitle}</span>
                       <h3 className="mt-3 flex items-baseline gap-3 font-black leading-snug text-ink">
-                        <span className="shrink-0 text-[2.25rem] leading-none lg:text-[1.875rem] xl:text-[2.25rem] tabular-nums text-brand-500">{cat.number}.</span>
+                        <span className="shrink-0 text-[2.25rem] leading-none lg:text-[1.875rem] xl:text-[2.25rem] tabular-nums text-brand-500">{s.number}.</span>
                         <span className="min-w-0 text-[clamp(1rem,5.2vw,1.375rem)] tracking-[0.02em] lg:text-[1.05rem] xl:text-[1.375rem]">
-                          <CategoryTitle text={cat.title} />
+                          <ServiceTitle text={s.title} />
                         </span>
                       </h3>
                       <span className="mt-4 block text-[15px] leading-[1.9] text-ink/75">
-                        {cat.summary}
-                      </span>
-
-                      {/* この事業に含まれるサービス */}
-                      <span className="mt-6 block border-t border-ink/15">
-                        {(cat.children ?? []).map((c) => (
-                          <span
-                            key={c.slug}
-                            className="flex items-center gap-3 border-b border-ink/15 py-3 text-sm font-bold leading-snug text-ink"
-                          >
-                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-brand-500" />
-                            <span className="min-w-0 flex-1 [word-break:auto-phrase]">{c.title}</span>
-                            {c.comingSoon ? (
-                              <span className="shrink-0 bg-ink/70 px-2 py-0.5 text-[11px] tracking-[0.1em] text-white">準備中</span>
-                            ) : null}
-                          </span>
-                        ))}
+                        {s.summary}
                       </span>
 
                       <span className="mt-auto flex items-center justify-between pt-7 text-sm font-bold tracking-[0.12em] text-ink">
-                        サービスを見る
+                        詳しく見る
                         <span
                           aria-hidden="true"
                           className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white transition-transform duration-300 group-hover/card:translate-x-1"

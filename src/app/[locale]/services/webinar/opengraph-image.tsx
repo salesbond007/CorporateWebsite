@@ -7,12 +7,12 @@ import {
 } from "@/components/seo/OgImageTemplate";
 
 export const runtime = "edge";
-export const alt = "AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜成果報酬型リード獲得（ウェビナー事業）";
+export const alt = "AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜BOND EXPO";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 const content = {
-  brand: "SecuriTown",
+  brand: "BOND EXPO",
   headingSize: 54,
   audience: "AI事業者・セキュリティ企業向け",
   lines: [

@@ -96,10 +96,10 @@ export function OgImageTemplate({ eyebrow, title, titleLine2, highlight, subtitl
 type Segment = { t: string; wine?: boolean };
 
 /**
- * セキュプロLP用のSNS共有画像。セールスボンドの社名・ロゴ・URLは入れず、セキュプロ単独で見せる。
+ * LP用のSNS共有画像。会社のロゴ・URLは入れず、サービス単独で見せる。
  */
 export function LpOgImageTemplate({
-  brand = "セキュプロ",
+  brand,
   headingSize = 64,
   audience,
   lines,
@@ -108,7 +108,7 @@ export function LpOgImageTemplate({
   cta,
 }: {
   /** 左上のサービス名 */
-  brand?: string;
+  brand: string;
   /** 見出しの文字サイズ */
   headingSize?: number;
   /** 「個人向け」「法人向け」 */

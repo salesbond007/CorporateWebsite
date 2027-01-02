@@ -18,32 +18,12 @@ export const site = {
     "セールスボンド株式会社",
     "Sales Bond",
     "セキュリティ",
-    "セキュリティ対策",
     "情報セキュリティ",
-    "情報セキュリティ対策",
-    "情報セキュリティ顧問",
-    "セキュプロ",
-    "AI情報セキュリティ顧問",
-    "個人情報漏洩",
-    "個人情報漏洩対策",
-    "ランサムウェア対策",
-    "サイバー攻撃対策",
-    "中小企業の情報セキュリティ",
-    "顧問",
     "AI",
     "AIセキュリティ",
-    "CISO",
-    "社外CISO",
-    "vCISO",
-    "セキュリティ顧問",
-    "AIセキュリティ顧問",
-    "生成AIガイドライン",
-    "AI利用ガイドライン",
-    "セキュリティチェックシート",
-    "ホームページセキュリティ",
-    "情報漏洩対策",
-    "WordPress保守",
-    "脆弱性診断",
+    "セキュリティコミュニティ",
+    "SecuriTown",
+    "BOND EXPO",
     "リード獲得",
     "成果報酬型リード獲得",
     "ウェビナー",
@@ -123,141 +103,49 @@ export type Service = {
   slug: string;
   number: string;
   title: string;
-  subtitle?: string;
+  subtitle: string;
   summary: string;
-  /** summary の中で、ワインレッドの下線で強調する言葉 */
-  marks?: string[];
-  features: string[];
-  /** 設定時は専用LPへ、未設定時は/servicesの該当カードへのアンカーリンクになる */
-  href?: string;
-  /** ServicesSectionでhover時に浮かび上がる背景写真 */
-  image?: string;
-  /** サービス図で示す「守りの層」の名前(例: 人材) */
-  layer?: string;
-  /** 準備中(リンクなし、「準備中」と表示する) */
-  comingSoon?: boolean;
-  /** このサービスに含まれる個別サービス(例: 情報セキュリティ対策 > ホームページの情報セキュリティ対策) */
-  children?: Service[];
+  href: string;
+  /** サービスのカードで見せる写真 */
+  photo: string;
 };
 
-export type ServiceCategory = {
-  key: string;
-  title: string;
-  services: Service[];
-};
-
-export const serviceCategories: ServiceCategory[] = [
+/**
+ * 提供しているサービス。カテゴリ分けはせず、この順番のまま
+ * トップ・サービス一覧・ヘッダー・フッターに掲載する。
+ */
+export const services: Service[] = [
   {
-    key: "services",
-    title: "サービス",
-    services: [
-      {
-        slug: "ai-security",
-        number: "02",
-        title: "セキュリティ対策事業",
-        subtitle: "Security",
-        summary:
-          "人材と仕組みの2つの層で企業の守りを固め、必要な支援を一つの窓口で提供します。",
-        features: [],
-        image: "/services/cards/ai-solutions.jpg",
-        children: [
-          {
-            slug: "ciso",
-            layer: "人材",
-            number: "01",
-            title: "セキュプロ",
-            href: "/services/ciso",
-            subtitle: "Security Professionals",
-            summary:
-              "専任者を雇わずに、セキュリティのプロ人材を活用できるサービスです。相談役ひとりから専門家チームまで、課題やフェーズに合わせて必要なプロが対応します。",
-            features: [],
-            image: "/services/cards/ai-solutions.jpg",
-          },
-          {
-            slug: "scs",
-            layer: "仕組み",
-            number: "02",
-            title: "SCS評価制度取得支援",
-            subtitle: "SCS Evaluation",
-            summary:
-              "取引先から求められるセキュリティ対策の水準を示す「SCS評価制度」の取得に向けて、現状の確認から規程・体制の整備、審査への対応までを支援します。",
-            features: [],
-          },
-        ],
-      },
-    ],
+    slug: "webinar",
+    number: "01",
+    title: "BOND EXPO｜ウェビナー",
+    subtitle: "Webinar",
+    summary:
+      "AI事業者・セキュリティ企業向けの、成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓します。",
+    href: "/services/webinar",
+    photo: "/photos/webinar/hero-1.webp",
+  },
+  {
+    slug: "apokomi",
+    number: "02",
+    title: "アポコミ｜新規開拓支援",
+    subtitle: "Inside Sales",
+    summary:
+      "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
+    href: "/services/apokomi",
+    photo: "/services/apokomi/hero.webp",
+  },
+  {
+    slug: "securitown",
+    number: "03",
+    title: "SecuriTown｜コミュニティ",
+    subtitle: "Community",
+    summary:
+      "学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まるコミュニティです。交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
+    href: "/services/securitown",
+    photo: "/photos/securitown/hero-1.webp",
   },
 ];
-
-/** AI/セキュリティ企業向けの事業。サービス一覧・ナビ・フッターに掲載する */
-export const vendorCategory: Service = {
-  slug: "for-vendors",
-  number: "03",
-  title: "AI/セキュリティ企業向け事業",
-  subtitle: "For AI & Security Companies",
-  summary:
-    "AIやセキュリティのソリューションを提供する企業に向けて、ウェビナーを通じたリード獲得や、新規アポイントの創出など、販路を広げるための支援を行います。",
-  features: [],
-  children: [
-    {
-      slug: "webinar",
-      number: "01",
-      title: "成果報酬型リード獲得（ウェビナー事業）",
-      href: "/services/webinar",
-      subtitle: "Lead Generation",
-      summary:
-        "AI事業者・セキュリティ企業向けの、成果報酬型リード獲得サービス。ウェビナー（オンラインセミナー）の企画は一緒に、集客と配信はお任せ。AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓します。",
-      features: [],
-    },
-    {
-      slug: "apokomi",
-      number: "02",
-      title: "アポコミ（新規開拓支援）",
-      href: "/services/apokomi",
-      subtitle: "Inside Sales",
-      summary:
-        "テレアポ・フォーム・メール・手紙・SNSを総動員して、新規アポイントを獲りにいくインサイドセールス代行サービスです。",
-      features: [],
-    },
-  ],
-};
-
-/** コミュニティ事業(SecuriTown)。サービス一覧・ナビ・フッターに掲載する */
-export const communityCategory: Service = {
-  slug: "community",
-  number: "01",
-  title: "コミュニティ事業",
-  subtitle: "Community",
-  summary:
-    "セキュリティ人材やセキュリティ企業だけでなく、セキュリティの課題を持つ企業も集まるコミュニティを運営し、日本のセキュリティレベルを上げることに取り組みます。",
-  features: [],
-  children: [
-    {
-      slug: "securitown",
-      number: "01",
-      title: "SecuriTown｜コミュニティ",
-      href: "/services/securitown",
-      subtitle: "Community",
-      summary:
-        "セキュリティコミュニティ「SecuriTown」の運営。学生から第一人者までのセキュリティ人材、セキュリティ企業、そしてセキュリティの課題を持つ企業が集まり、交流会やカンファレンス、最新情報の共有を通じて、課題を持つ企業と、解決できる人・企業をつなぎます。",
-      features: [],
-    },
-    {
-      slug: "media",
-      number: "02",
-      title: "YOJIN｜セキュリティ専門メディア",
-      subtitle: "Media",
-      summary: "セキュリティの最新動向や、企業がとるべき対策をわかりやすく発信する専門メディアです。現在、公開に向けて準備中です。",
-      comingSoon: true,
-      features: [],
-    },
-  ],
-};
-
-/** カテゴリを問わず全サービスを横断的に扱いたい場合用のフラット配列(子サービスも含む) */
-export const services: Service[] = serviceCategories.flatMap((c) =>
-  c.services.flatMap((s) => [s, ...(s.children ?? [])]),
-);
 
 export function navLabel(dict: Dictionary, key: NavKey): string {
   return dict.nav[key];

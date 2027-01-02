@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { ExternalIcon } from "@/components/services/LpFooter";
+import { ExternalIcon } from "@/components/ui/ExternalIcon";
 import { localePath } from "@/i18n/path";
-import { communityCategory, vendorCategory, serviceCategories, site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -31,12 +31,10 @@ export function Footer({ locale, dict }: Props) {
     { label: dict.nav.contact, href: localePath("/contact", locale) },
   ];
 
-  const service: FooterLink[] = [communityCategory, ...serviceCategories.flatMap((c) => c.services), vendorCategory]
-    .flatMap((s) => s.children ?? [s])
-    .map((s) => ({
-      label: s.comingSoon ? `${s.title}（準備中）` : s.title,
-      href: s.href ? localePath(s.href, locale) : `${localePath("/services", locale)}#${s.slug}`,
-    }));
+  const service: FooterLink[] = services.map((s) => ({
+    label: s.title,
+    href: localePath(s.href, locale),
+  }));
 
   const legal: FooterLink[] = [
     { href: localePath("/privacy", locale), label: locale === "ja" ? "プライバシーポリシー" : "Privacy Policy" },
