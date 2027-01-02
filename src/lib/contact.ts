@@ -149,12 +149,14 @@ export const serviceLeadServices = {
 export type ServiceLeadService = keyof typeof serviceLeadServices;
 
 /**
- * サービスLPの資料請求フォーム。
- * 会社名 / 部署・役職(任意) / お名前 / メール / 電話 / ご相談テーマ(任意・複数) / ご相談内容(任意) / 同意
+ * サービスLPの出展相談・資料請求フォーム。
+ * 用件 / 会社名 / 部署・役職(任意) / お名前 / メール / 電話 / ご相談テーマ(任意・複数) / ご相談内容(任意) / 同意
  */
 export const serviceLeadSchema = z.object({
   website: z.string().max(0).optional().or(z.literal("")),
   service: z.enum(["webinar"]),
+  /** 用件。未指定(変更前のページからの送信)は資料請求として扱う */
+  purpose: z.enum(["consult", "document"]).default("document"),
   company: z.string().trim().min(1, "会社名を入力してください").max(200),
   department: z.string().trim().max(200).optional().or(z.literal("")),
   name: z.string().trim().min(1, "お名前を入力してください").max(100),

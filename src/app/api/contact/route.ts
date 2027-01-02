@@ -7,6 +7,7 @@ import {
   generalContactSchema,
   type ContactFormType,
 } from "@/lib/contact";
+import { leadPurposes } from "@/lib/leadPurpose";
 
 export const runtime = "nodejs";
 
@@ -141,6 +142,7 @@ const fieldLabels: Record<string, string> = {
   message: "お問い合わせ内容",
   budget: "予算",
   service: "サービス",
+  purpose: "ご用件",
   topics: "ご相談テーマ",
 };
 
@@ -191,6 +193,7 @@ const enumLabels: Record<string, Record<string, string>> = {
     undecided: "未定",
   },
   service: serviceLeadServices,
+  purpose: leadPurposes,
 };
 
 /** サービスLPのフォームで選ばれたサービス名(件名・自動返信用) */
@@ -200,7 +203,13 @@ function serviceLabel(data: Record<string, unknown>): string {
 }
 
 /** サービスLPのフォームは、資料請求 */
-const SERVICE_ACTION = "資料請求";
+/** サービスLPのフォームの用件(件名・自動返信用) */
+function isConsult(data: Record<string, unknown>): boolean {
+  return data.purpose === "consult";
+}
+function serviceAction(data: Record<string, unknown>): string {
+  return isConsult(data) ? "出展のご相談" : "資料請求";
+}
 
 function humanize(key: string, value: unknown): string {
   if (Array.isArray(value)) {
@@ -233,7 +242,7 @@ function renderHtml(type: ContactFormType, data: Record<string, unknown>) {
     type === "apokomi_lead"
       ? "【アポコミ】無料相談・見積もり依頼"
       : type === "service_lead"
-        ? `【${serviceLabel(data)}】${SERVICE_ACTION}`
+        ? `【${serviceLabel(data)}】${serviceAction(data)}`
         : "お問い合わせ(企業)";
 
   return `<!doctype html>
@@ -295,7 +304,7 @@ export async function POST(req: Request) {
     type === "apokomi_lead"
       ? "【アポコミ】無料相談・見積もり依頼"
       : type === "service_lead"
-        ? `【${serviceLabel(parsed.data as Record<string, unknown>)}】${SERVICE_ACTION}`
+        ? `【${serviceLabel(parsed.data as Record<string, unknown>)}】${serviceAction(parsed.data as Record<string, unknown>)}`
         : "ホームページからの問い合わせ";
 
   if (!transporter) {
@@ -343,7 +352,11 @@ ${addressee} 様
 お世話になっております。
 セールスボンド株式会社でございます。
 
-この度は「${serviceLabel(parsed.data as Record<string, unknown>)}」の資料をご請求いただき、誠にありがとうございます。
+この度は「${serviceLabel(parsed.data as Record<string, unknown>)}」${
+                isConsult(parsed.data as Record<string, unknown>)
+                  ? "への出展についてご相談いただき"
+                  : "の資料をご請求いただき"
+              }、誠にありがとうございます。
 
 いただいた内容を確認のうえ、担当者より2営業日以内にご連絡いたします。今しばらくお待ちくださいますようお願いいたします。
 
@@ -398,7 +411,7 @@ HP：https://www.salesbond1962.com
 
         const autoReplySubject =
           type === "service_lead"
-            ? `資料のご請求ありがとうございます(${serviceLabel(parsed.data as Record<string, unknown>)})`
+            ? `${isConsult(parsed.data as Record<string, unknown>) ? "出展のご相談" : "資料のご請求"}ありがとうございます(${serviceLabel(parsed.data as Record<string, unknown>)})`
             : type === "apokomi_lead"
               ? "無料相談・見積もりのご依頼ありがとうございます(アポコミ)"
               : "お問い合わせありがとうございます(セールスボンド株式会社)";

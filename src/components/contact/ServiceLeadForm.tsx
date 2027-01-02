@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { ServiceLeadService } from "@/lib/contact";
+import {
+  LEAD_PURPOSE_EVENT,
+  leadPurposes,
+  type LeadPurpose,
+} from "@/lib/leadPurpose";
 import { isValidPhone, normalizePhone } from "@/lib/phone";
 import { cn } from "@/lib/cn";
 
@@ -19,10 +24,6 @@ type Props = {
   privacyHref: string;
   /** 角を丸めず、ボタンに動きを付けない見た目にする(リード獲得LP) */
   square?: boolean;
-  /** 選ばなくても決まっているお問い合わせ項目。入力欄の代わりに表示する */
-  fixedService?: string;
-  /** 送信ボタンの文言 */
-  submitLabel?: string;
 };
 
 /** アクセントカラーごとのクラス(Tailwindが検出できるよう、文字列をそのまま書く) */
@@ -98,8 +99,6 @@ export function ServiceLeadForm({
   topics,
   privacyHref,
   square = false,
-  fixedService,
-  submitLabel = "無料相談を申し込む",
 }: Props) {
   const t = tone[accent];
   const inputClass = cn(
@@ -108,6 +107,7 @@ export function ServiceLeadForm({
     t.focus,
   );
 
+  const [purpose, setPurpose] = useState<LeadPurpose>("consult");
   const [company, setCompany] = useState("");
   const [department, setDepartment] = useState("");
   const [name, setName] = useState("");
@@ -120,6 +120,13 @@ export function ServiceLeadForm({
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // ページ内のボタンで選んだ用件を反映する
+  useEffect(() => {
+    const onSelect = (e: Event) => setPurpose((e as CustomEvent<LeadPurpose>).detail);
+    window.addEventListener(LEAD_PURPOSE_EVENT, onSelect);
+    return () => window.removeEventListener(LEAD_PURPOSE_EVENT, onSelect);
+  }, []);
 
   function toggle(topic: string) {
     setSelected((c) =>
@@ -150,6 +157,7 @@ export function ServiceLeadForm({
         body: JSON.stringify({
           type: "service_lead",
           service,
+          purpose,
           company,
           department,
           name,
@@ -227,21 +235,37 @@ export function ServiceLeadForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
-      {fixedService ? (
-        <div>
-          <span className="mb-2 block text-sm font-bold text-ink">
-            お問い合わせ項目
-          </span>
-          <p
-            className={cn(
-              "border-l-4 border-brand-500 px-4 py-3 text-base font-bold text-ink",
-              t.soft,
-            )}
-          >
-            {fixedService}
-          </p>
+      <fieldset>
+        <legend className="sr-only">ご用件</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {(Object.keys(leadPurposes) as LeadPurpose[]).map((key) => (
+            <label
+              key={key}
+              className={cn(
+                "flex cursor-pointer items-center justify-center gap-3 border-2 px-4 py-5 text-base font-black has-[:focus-visible]:ring-4 md:text-lg",
+                square ? "rounded-none" : "rounded-lg",
+                purpose === key ? t.pillOn : cn("border-ink/20 bg-white text-ink", t.pillHover),
+              )}
+            >
+              <input
+                type="radio"
+                name="purpose"
+                value={key}
+                checked={purpose === key}
+                onChange={() => setPurpose(key)}
+                className="sr-only"
+              />
+              <span
+                aria-hidden="true"
+                className="grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-current"
+              >
+                {purpose === key ? <span className="h-2.5 w-2.5 rounded-full bg-current" /> : null}
+              </span>
+              {leadPurposes[key]}
+            </label>
+          ))}
         </div>
-      ) : null}
+      </fieldset>
       <div className="grid gap-6 md:grid-cols-2">
         <label className="block">
           <Label square={square} text="会社名" required accent={accent} />
@@ -426,7 +450,11 @@ export function ServiceLeadForm({
           t.hover,
         )}
       >
-        {sending ? "送信中..." : submitLabel}
+        {sending
+          ? "送信中..."
+          : purpose === "consult"
+            ? "相談内容を送信する"
+            : "資料を請求する"}
         {sending || square ? null : (
           <span
             aria-hidden="true"
