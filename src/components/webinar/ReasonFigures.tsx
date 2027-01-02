@@ -1,6 +1,6 @@
 /*
  * 「選ばれる3つの理由」の図。
- * 数値は「有効リード1件5,000円」の計算例だけを使い、根拠のない数字やグラフは載せない。
+ * 展示会の費用(50万円〜・100万円〜)は目安として載せている。変更時は PayFigure を直す。
  */
 
 const WINE = "#7A1E35";
@@ -94,43 +94,45 @@ export function StageFigure({ className }: P) {
   );
 }
 
-/** 有効リードの件数とお支払いの関係(1件5,000円の計算例) */
+/** 人が集まらなかったときの費用。固定費のかかる展示会と、0円のBONDを比べる */
 export function PayFigure({ className }: P) {
-  const bars = [
-    { label: "0件", pay: "0円", h: 0 },
-    { label: "10件", pay: "5万円", h: 56 },
-    { label: "20件", pay: "10万円", h: 112 },
-    { label: "30件", pay: "15万円", h: 168 },
-  ];
   const base = 262;
+  const bar =
+    "origin-bottom scale-y-0 transition-transform duration-700 ease-expo [transform-box:fill-box] group-data-[visible=true]/reveal:scale-y-100";
+  const fairs = [
+    { x: 42, h: 66, pay: "50万円〜" },
+    { x: 174, h: 128, pay: "100万円〜" },
+  ];
   return (
-    <svg viewBox="0 0 480 340" role="img" aria-label="有効リード1件5,000円の場合の支払い例の棒グラフ。0件は0円、10件は5万円、20件は10万円、30件は15万円" className={className}>
-      <rect x={0} y={0} width={480} height={340} fill={WINE_TINT} />
-      <text x={24} y={38} fontSize={20} fontWeight={900} fill={INK}>お支払い</text>
-      <rect x={24} y={54} width={142} height={42} fill={WINE} />
-      <text x={95} y={82} textAnchor="middle" fontSize={21} fontWeight={900} fill="#FFFFFF">固定費 0円</text>
-      {bars.map((b, i) => {
-        const x = 46 + i * 108;
-        return (
-          <g key={b.label}>
-            {b.h ? (
-              <rect
-                x={x}
-                y={base - b.h}
-                width={64}
-                height={b.h}
-                fill={i === bars.length - 1 ? WINE : WINE_SOFT}
-                className="origin-bottom scale-y-0 transition-transform duration-700 ease-expo [transform-box:fill-box] group-data-[visible=true]/reveal:scale-y-100"
-                style={{ transitionDelay: `${200 + i * 140}ms` }}
-              />
-            ) : null}
-            <text x={x + 32} y={base - b.h - 12} textAnchor="middle" fontSize={22} fontWeight={900} fill={WINE}>{b.pay}</text>
-            <text x={x + 32} y={base + 27} textAnchor="middle" fontSize={19} fontWeight={700} fill={INK}>{b.label}</text>
-          </g>
-        );
-      })}
-      <path d={`M24 ${base} H456`} stroke={INK} strokeWidth={3} />
-      <text x={240} y={323} textAnchor="middle" fontSize={17} fontWeight={700} fill="#555555">有効リードの件数（1件5,000円の場合の例）</text>
+    <svg viewBox="0 0 480 360" role="img" aria-label="人が集まらなかった場合の費用の比較。一般的な展示会は固定で50万円から、または100万円からの費用がかかる。BONDは0円" className={className}>
+      <text x={240} y={25} textAnchor="middle" fontSize={21} fontWeight={900} fill={INK}>もし、人が集まらなかったら？</text>
+
+      {/* 一般的な展示会 */}
+      <rect x={0} y={42} width={304} height={288} fill={LIGHT} />
+      <text x={152} y={72} textAnchor="middle" fontSize={19} fontWeight={900} fill="#555555">一般的な展示会</text>
+      {fairs.map((f, i) => (
+        <g key={f.pay}>
+          <rect x={f.x} y={base - f.h} width={88} height={f.h} fill="#9A9A9A" className={bar} style={{ transitionDelay: `${200 + i * 160}ms` }} />
+          <text x={f.x + 44} y={base - f.h - 32} textAnchor="middle" fontSize={15} fontWeight={700} fill="#555555">固定</text>
+          <text x={f.x + 44} y={base - f.h - 10} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK}>{f.pay}</text>
+        </g>
+      ))}
+      <path d={`M18 ${base} H286`} stroke={INK} strokeWidth={3} />
+      <text x={152} y={290} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK}>効果が分からなくても</text>
+      <text x={152} y={314} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK}>固定費がかかる</text>
+
+      {/* BOND */}
+      <rect x={317.5} y={43.5} width={161} height={285} fill={WINE_TINT} stroke={WINE} strokeWidth={3} />
+      <text x={398} y={72} textAnchor="middle" fontSize={19} fontWeight={900} fill={WINE}>BOND</text>
+      <text x={398} y={244} textAnchor="middle" fill={WINE} fontWeight={900}>
+        <tspan fontSize={92}>0</tspan>
+        <tspan fontSize={32}>円</tspan>
+      </text>
+      <path d={`M334 ${base} H462`} stroke={WINE} strokeWidth={3} />
+      <text x={398} y={290} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK}>集まった</text>
+      <text x={398} y={314} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK}>有効リード分だけ</text>
+
+      <text x={480} y={352} textAnchor="end" fontSize={14} fontWeight={500} fill="#666666">※展示会の費用は目安です。</text>
     </svg>
   );
 }

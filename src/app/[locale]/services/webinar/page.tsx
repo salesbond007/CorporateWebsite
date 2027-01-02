@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroBackground } from "@/components/webinar/HeroBackground";
+import { WebinarHeader } from "@/components/webinar/WebinarHeader";
 import { OverviewScene } from "@/components/webinar/OverviewScene";
 import { LeadButtons } from "@/components/webinar/LeadButtons";
 import { ProblemIllust, type ProblemKind } from "@/components/webinar/ProblemIllust";
@@ -53,6 +54,15 @@ const lpFontStyle = {
 /** ページで使うサービス名 */
 const NAME = "BONDオンラインカンファレンス";
 
+/** LP専用ナビゲーション(ページ内リンク) */
+const navItems = [
+  { label: "過去の開催例", href: "#cases" },
+  { label: "サービスとは", href: "#overview" },
+  { label: "選ばれる理由", href: "#reasons" },
+  { label: "ご利用の流れ", href: "#flow" },
+  { label: "よくある質問", href: "#faq" },
+];
+
 /** お悩み。[ ] で囲んだ部分を強調する */
 const problems: { kind: ProblemKind; text: string }[] = [
   { kind: "compare", text: "展示会に出ても、[競合と並べて比べられて]しまう" },
@@ -81,7 +91,7 @@ function Emphasis({ text }: { text: string }) {
 const reasons = [
   { Figure: CompareFigure, title: "競合と[比較検討されない]仕組み", body: "1ジャンル1商材まで。同じ回に、競合するサービスは並びません。" },
   { Figure: StageFigure, title: "[ブランディング]に直結する仕組み", body: "業界の第一人者や大手企業と同じ舞台に登壇し、御社の信頼を高めます。" },
-  { Figure: PayFigure, title: "有効リードベースの[完全成果報酬型]", body: "固定費は0円。お支払いは、有効リードの分だけです。" },
+  { Figure: PayFigure, title: "有効リードベースの[完全成果報酬型]", body: "固定費は0円。お支払いは、有効リードの分だけです。人が集まらなければ、費用は0円です。" },
 ];
 
 const WINE = "#7A1E35";
@@ -246,22 +256,24 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
         ]}
       />
 
+      <WebinarHeader name={NAME} items={navItems} />
+
       {/* 1. ファーストビュー */}
-      <section className="relative isolate overflow-x-clip bg-white">
+      <section id="top" className="relative isolate overflow-x-clip bg-white">
         <HeroBackground />
         <Container className="pb-32 pt-14 md:pb-44 md:pt-24">
 
           <h1 className="font-black leading-[1.45] tracking-[0.03em] text-ink">
-            <Reveal as="span" variant="up" className="block text-[clamp(1.15rem,2.2vw,1.75rem)] [word-break:auto-phrase]">
+            <Reveal as="span" variant="up" className="block text-[clamp(0.95rem,4.6vw,1.1rem)] md:text-[clamp(1.1rem,2.6vw,2.1rem)]">
+              <span className="inline-block whitespace-nowrap bg-brand-500 px-3 py-1.5 text-white sm:px-4">{NAME}</span>
+            </Reveal>
+            <Reveal as="span" variant="up" delay={80} className="mt-6 block text-[clamp(1.15rem,2.2vw,1.75rem)] md:mt-7 [word-break:auto-phrase]">
               リード獲得とブランディングを両立する
             </Reveal>
-            <Reveal as="span" variant="up" delay={80} className="mt-2 block text-[clamp(1.4rem,7.2vw,1.75rem)] leading-[1.35] md:text-[clamp(1.75rem,3.8vw,3.1rem)]">
+            <Reveal as="span" variant="up" delay={160} className="mt-2 block text-[clamp(1.4rem,7.2vw,1.75rem)] leading-[1.35] md:text-[clamp(1.75rem,3.8vw,3.1rem)]">
               <span className="text-brand-500">完全成果報酬型</span>の
               <br />
               <span className="whitespace-nowrap">オンラインカンファレンス</span>
-            </Reveal>
-            <Reveal as="span" variant="up" delay={160} className="mt-6 block text-[clamp(0.95rem,4.6vw,1.1rem)] md:text-[clamp(1.1rem,2.6vw,2.1rem)] md:mt-7">
-              <span className="inline-block whitespace-nowrap bg-brand-500 px-3 py-1.5 text-white sm:px-4">{NAME}</span>
             </Reveal>
           </h1>
 
@@ -297,7 +309,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 共催企業のロゴと過去の開催例 */}
-      <section aria-label="共催企業と過去の開催例" className="bg-white pb-14 pt-4 md:pb-20 md:pt-6">
+      <section id="cases" aria-label="共催企業と過去の開催例" className="scroll-mt-16 bg-white pb-14 pt-4 md:scroll-mt-20 md:pb-20 md:pt-6">
         <Container>
           <Reveal variant="up">
             <p className="text-center text-xl font-black leading-[1.6] tracking-[0.04em] text-ink [word-break:auto-phrase] md:text-[1.75rem]">
@@ -401,7 +413,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 4. 選ばれる3つの理由。図と文を左右交互に並べる */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section id="reasons" className="scroll-mt-16 md:scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Reasons">選ばれる3つの理由</Heading>
           <ol className="mx-auto mt-12 max-w-[1120px] space-y-6 md:mt-16 md:space-y-10">
@@ -469,7 +481,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 6. ご利用の流れ */}
-      <section className="bg-[#F7F7F7] py-20 md:py-28">
+      <section id="flow" className="scroll-mt-16 md:scroll-mt-20 bg-[#F7F7F7] py-20 md:py-28">
         <Container>
           <Heading en="Flow">ご利用の流れ</Heading>
           <Reveal variant="none" className="relative mt-10 md:mt-14">
@@ -503,7 +515,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
       </section>
 
       {/* 7. よくある質問 */}
-      <section className="bg-white py-20 md:py-28">
+      <section id="faq" className="scroll-mt-16 md:scroll-mt-20 bg-white py-20 md:py-28">
         <Container>
           <Heading en="FAQ">よくある質問</Heading>
           <div className="mt-10 space-y-3 md:mt-12">

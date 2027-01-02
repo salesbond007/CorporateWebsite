@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  LEAD_PURPOSE_EVENT,
-  leadPurposes,
-  type LeadPurpose,
-} from "@/lib/leadPurpose";
+import { leadPurposes, selectLeadPurpose, type LeadPurpose } from "@/lib/leadPurpose";
 import { cn } from "@/lib/cn";
 
 /**
@@ -13,9 +9,6 @@ import { cn } from "@/lib/cn";
  * LPのボタンは動きを付けない。
  */
 export function LeadButtons() {
-  const select = (purpose: LeadPurpose) =>
-    window.dispatchEvent(new CustomEvent(LEAD_PURPOSE_EVENT, { detail: purpose }));
-
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
       {(Object.keys(leadPurposes) as LeadPurpose[]).map((key) => {
@@ -24,7 +17,7 @@ export function LeadButtons() {
           <a
             key={key}
             href="#contact"
-            onClick={() => select(key)}
+            onClick={() => selectLeadPurpose(key)}
             className={cn(
               "inline-flex h-[4.5rem] w-full items-center justify-center gap-4 whitespace-nowrap border-[3px] border-brand-500 px-6 text-lg font-black tracking-[0.06em] sm:w-auto sm:px-9 md:h-[5.5rem] md:text-xl",
               main
