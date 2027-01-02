@@ -29,7 +29,7 @@ export function Header({ locale, dict }: Props) {
 
   // 各サービスのLPでは独自の目次ナビゲーションを使うため、サイトのヘッダーは出さない
   if (
-    /\/services\/(apokomi|securitown)\/?$/.test(
+    /\/services\/(apokomi|securitown|webinar)\/?$/.test(
       pathname ?? "",
     )
   )

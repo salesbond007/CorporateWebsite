@@ -85,12 +85,20 @@ test.describe("Removed pages", () => {
 test.describe("BOND EXPO LP form", () => {
   test("the button pressed decides the inquiry purpose", async ({ page }) => {
     await page.goto("/ja/services/webinar");
-    await page.getByRole("link", { name: "資料をもらう" }).click();
+    await page.getByRole("link", { name: "資料をもらう" }).last().click();
     await expect(page.getByRole("radio", { name: "資料をもらう" })).toBeChecked();
     await expect(page.getByRole("button", { name: "資料を請求する" })).toBeVisible();
 
-    await page.getByRole("link", { name: "出展について相談する" }).click();
+    await page.getByRole("link", { name: "出展について相談する" }).last().click();
     await expect(page.getByRole("radio", { name: "出展について相談する" })).toBeChecked();
     await expect(page.getByRole("button", { name: "相談内容を送信する" })).toBeVisible();
+  });
+
+  test("uses its own in-page navigation", async ({ page }) => {
+    await page.goto("/ja/services/webinar");
+    await expect(page.locator("header")).toHaveCount(1);
+    await page.getByRole("link", { name: "よくある質問" }).click();
+    await expect(page).toHaveURL(/#faq$/);
+    await expect(page.getByRole("heading", { name: "よくある質問" })).toBeInViewport();
   });
 });

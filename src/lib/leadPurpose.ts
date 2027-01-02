@@ -8,3 +8,8 @@ export type LeadPurpose = keyof typeof leadPurposes;
 
 /** LPのボタンで選んだ用件をフォームへ伝えるイベント名 */
 export const LEAD_PURPOSE_EVENT = "lead-purpose";
+
+/** フォームの用件を選ぶ(LPの各ボタンから呼ぶ) */
+export function selectLeadPurpose(purpose: LeadPurpose) {
+  window.dispatchEvent(new CustomEvent(LEAD_PURPOSE_EVENT, { detail: purpose }));
+}
