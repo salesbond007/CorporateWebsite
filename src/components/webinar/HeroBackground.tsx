@@ -36,8 +36,8 @@ export function HeroBackground({ haze = "light" }: { haze?: "light" | "strong" }
           )}
         />
       ))}
-      {/* 白いもや。スマホは文字が写真に重なるので濃くする */}
-      <div className={cn("absolute inset-0", haze === "light" ? "bg-white/[0.68] md:bg-white/[0.42]" : "bg-white/[0.78] md:bg-white/[0.66]")} />
+      {/* 白いもや。暗い写真でも読めるよう、文字の重なる左側(スマホは全体)を濃くする */}
+      <div className={cn("absolute inset-0", haze === "light" ? "bg-white/[0.78] md:bg-transparent md:bg-gradient-to-r md:from-white/[0.92] md:via-white/[0.8] md:via-50% md:to-white/[0.3]" : "bg-white/[0.78] md:bg-white/[0.66]")} />
     </div>
   );
 }
