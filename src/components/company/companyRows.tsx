@@ -15,7 +15,7 @@ export const companyRows: Row[] = [
     label: "事業内容",
     value: (
       <ul className="space-y-1">
-        <li>・成果報酬型リード獲得ウェビナー「BOND EXPO」の運営</li>
+        <li>・完全成果報酬型のオンラインカンファレンス「BOND EXPO」の運営</li>
         <li>・新規開拓支援「アポコミ」の運営</li>
         <li>・セキュリティコミュニティ「SecuriTown」の運営（交流会・カンファレンスなどのイベント企画）</li>
       </ul>

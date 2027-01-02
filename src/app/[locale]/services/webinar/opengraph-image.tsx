@@ -7,22 +7,19 @@ import {
 } from "@/components/seo/OgImageTemplate";
 
 export const runtime = "edge";
-export const alt = "AI/セキュリティに興味のある企業担当者を、1リード5,000円〜で開拓。｜BOND EXPO";
+export const alt = "リード獲得とブランディングを両立する 完全成果報酬型のオンラインカンファレンス｜BONDオンラインカンファレンス";
 export const size = OG_SIZE;
-export const contentType = OG_CONTENT_TYPE;
-
-const content = {
-  brand: "BOND EXPO",
-  headingSize: 54,
-  audience: "AI事業者・セキュリティ企業向け",
+export const content = {
+  brand: "BONDオンラインカンファレンス",
+  headingSize: 58,
+  audience: "AI・SaaS・セキュリティ関連企業",
   lines: [
-    [{ t: "AI/セキュリティに興味のある" }],
-    [{ t: "企業担当者を、" }],
-    [{ t: "1リード" }, { t: "5,000円〜", wine: true }, { t: "で開拓。" }],
+    [{ t: "リード獲得とブランディングを" }],
+    [{ t: "両立する、" }, { t: "完全成果報酬型", wine: true }, { t: "の" }],
+    [{ t: "オンラインカンファレンス" }],
   ],
-  lead: undefined as string | undefined,
-  band: "企画は一緒に、集客・配信はお任せ　初期費用0円／月額費用0円",
-  cta: "資料請求",
+  band: "有効リード 5,000円〜　比較検討されない構造",
+  cta: "出展相談・資料請求",
 };
 
 export default async function OgImage() {

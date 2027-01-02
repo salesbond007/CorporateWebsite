@@ -88,16 +88,6 @@ function Person({
   );
 }
 
-function Chair({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`} fill="none" stroke={GRAY} strokeWidth={3} strokeLinecap="round">
-      <path d="M-11 -30 L-11 -62" />
-      <path d="M-13 -30 L13 -30" strokeWidth={5} />
-      <path d="M-10 -30 L-12 0 M10 -30 L12 0" />
-    </g>
-  );
-}
-
 function MiniPerson({ x, y, color }: { x: number; y: number; color: string }) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -109,37 +99,37 @@ function MiniPerson({ x, y, color }: { x: number; y: number; color: string }) {
 
 const FLOOR = 190;
 
-export function ProblemIllust({ kind, className }: { kind: 1 | 2 | 3; className?: string }) {
+export type ProblemKind = "compare" | "cost" | "awareness" | "busy";
+
+export function ProblemIllust({ kind, className }: { kind: ProblemKind; className?: string }) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true" className={className}>
       <ellipse cx={100} cy={FLOOR + 2} rx={88} ry={5} fill={LIGHT} />
 
-      {kind === 1 ? (
+      {kind === "compare" ? (
         <>
-          {/* 固定費を払ったが成果が出ない: 下がるグラフ */}
-          <g>
-            <path d="M118 120 L112 190 M162 120 L168 190" stroke={GRAY} strokeWidth={3} />
-            <rect x={100} y={48} width={80} height={72} fill="#FFFFFF" stroke={GRAY} strokeWidth={3} />
-            <rect x={112} y={70} width={11} height={40} fill={LIGHT} />
-            <rect x={129} y={80} width={11} height={30} fill={LIGHT} />
-            <rect x={146} y={90} width={11} height={20} fill={LIGHT} />
-            <rect x={163} y={100} width={9} height={10} fill={WINE_SOFT} />
-            <path d="M112 62 L135 76 L148 72 L168 96" fill="none" stroke={WINE} strokeWidth={3.5} strokeLinejoin="round" />
-            <path d="M160 96 L170 99 L169 88" fill="none" stroke={WINE} strokeWidth={3.5} strokeLinejoin="round" />
+          {/* 展示会で競合と並べて比べられる: 同じ形のブースが並び、来場者が見比べる */}
+          {[14, 76, 138].map((bx, n) => (
+            <g key={bx} transform={`translate(${bx} 0)`}>
+              <rect x={0} y={26} width={48} height={20} fill={n === 1 ? WINE : GRAY} />
+              <rect x={10} y={33} width={28} height={6} fill="#FFFFFF" />
+              <path d="M3 46 V110 M45 46 V110" stroke={GRAY} strokeWidth={3} />
+              <rect x={0} y={88} width={48} height={22} fill={n === 1 ? WINE_SOFT : LIGHT} />
+              <MiniPerson x={24} y={88} color={n === 1 ? WINE : GRAY} />
+            </g>
+          ))}
+          <g fill="none" stroke={WINE} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M64 12 H74 M67 8 L63 12 L67 16 M71 8 L75 12 L71 16" />
+            <path d="M126 12 H136 M129 8 L125 12 L129 16 M133 8 L137 12 L133 16" />
           </g>
-          {/* 出ていくお金 */}
-          <g fill="none" stroke={WINE} strokeWidth={2.5}>
-            <circle cx={30} cy={60} r={10} fill="#FFFFFF" />
-            <path d="M26 54 L30 60 L34 54 M30 60 V67 M26 61 H34 M26 64 H34" strokeWidth={2} />
-          </g>
-          <path d="M44 66 q8 -10 16 -2" fill="none" stroke={GRAY} strokeWidth={2.5} strokeDasharray="3 4" />
-          <Person x={62} y={FLOOR} left="down" right="head" />
+          <Person x={72} y={FLOOR} left="down" right="chin" scale={0.56} />
+          <Person x={128} y={FLOOR} woman flip left="hip" right="chin" scale={0.56} />
         </>
       ) : null}
 
-      {kind === 2 ? (
+      {kind === "cost" ? (
         <>
-          {/* 広告のクリック単価が上がる: 上がり続ける矢印 */}
+          {/* Web広告の1件単価が上がる: 上がり続ける矢印 */}
           <path d="M96 168 L120 140 L136 150 L176 70" fill="none" stroke={WINE} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" />
           <path d="M160 72 L178 66 L182 86" fill="none" stroke={WINE} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" />
           {/* カーソル */}
@@ -156,32 +146,43 @@ export function ProblemIllust({ kind, className }: { kind: 1 | 2 | 3; className?
         </>
       ) : null}
 
-      {kind === 3 ? (
+      {kind === "awareness" ? (
         <>
-          {/* ウェビナーで、ブランディングとリード獲得をしたい: 配信画面から広がる */}
-          <rect x={92} y={18} width={100} height={66} fill="#FFFFFF" stroke={GRAY} strokeWidth={3} />
-          <rect x={92} y={18} width={100} height={10} fill={WINE} />
-          <circle cx={182} cy={23} r={2.5} fill="#FFFFFF" />
-          {/* ブランドを表す星 */}
-          <path
-            d="M142 36 L147 47 L159 48 L150 56 L153 68 L142 62 L131 68 L134 56 L125 48 L137 47 Z"
-            fill={WINE}
-          />
-          <path d="M130 88 L126 98 M154 88 L158 98" stroke={GRAY} strokeWidth={3} />
-          {/* 画面から参加者へ広がる線 */}
-          <g fill="none" stroke={WINE_SOFT} strokeWidth={2.5} strokeDasharray="4 4">
-            <path d="M142 100 L116 128" />
-            <path d="M142 100 L146 128" />
-            <path d="M142 100 L176 128" />
+          {/* 知名度で負ける: 有名な他社に人が集まり、自社の前には誰もいない */}
+          <rect x={104} y={22} width={82} height={54} fill={GRAY} />
+          <path d="M145 30 L150 42 L163 43 L153 51 L156 64 L145 57 L134 64 L137 51 L127 43 L140 42 Z" fill="#FFFFFF" />
+          <path d="M145 76 V96" stroke={GRAY} strokeWidth={4} />
+          {[112, 134, 156, 178].map((mx) => (
+            <MiniPerson key={`b${mx}`} x={mx} y={140} color={GRAY} />
+          ))}
+          {[101, 123, 145, 167, 189].map((mx) => (
+            <MiniPerson key={`f${mx}`} x={mx} y={178} color="#8F8F8F" />
+          ))}
+          <rect x={12} y={14} width={44} height={22} fill="#FFFFFF" stroke={WINE} strokeWidth={2.5} />
+          <path d="M34 19 L36 24 L41 24.5 L37 28 L38.5 32 L34 29.5 L29.5 32 L31 28 L27 24.5 L32 24 Z" fill={WINE} />
+          <Person x={46} y={FLOOR} left="down" right="head" scale={0.95} />
+        </>
+      ) : null}
+
+      {kind === "busy" ? (
+        <>
+          {/* 企画や集客に手が回らない: 終わっていない準備の一覧を前に悩む */}
+          <rect x={100} y={26} width={86} height={104} fill="#FFFFFF" stroke={GRAY} strokeWidth={3} />
+          <rect x={126} y={19} width={34} height={14} fill={WINE} />
+          {[50, 76, 102].map((ly) => (
+            <g key={ly}>
+              <rect x={112} y={ly} width={13} height={13} fill="none" stroke={WINE} strokeWidth={2.5} />
+              <rect x={134} y={ly + 3} width={ly === 76 ? 30 : 40} height={7} fill={LIGHT} />
+            </g>
+          ))}
+          <path d="M143 130 V190" stroke={GRAY} strokeWidth={4} />
+          {/* 時計 */}
+          <circle cx={168} cy={154} r={17} fill="#FFFFFF" stroke={WINE} strokeWidth={3} />
+          <path d="M168 144 V154 L176 158" fill="none" stroke={WINE} strokeWidth={2.5} strokeLinecap="round" />
+          <g stroke={GRAY} strokeWidth={2.5} strokeLinecap="round">
+            <path d="M58 26 v-9 M43 30 l-6 -7 M73 30 l6 -7" />
           </g>
-          <MiniPerson x={116} y={162} color={WINE} />
-          <MiniPerson x={146} y={162} color={WINE} />
-          <MiniPerson x={176} y={162} color={WINE} />
-          {/* ひらめき */}
-          <g stroke={WINE} strokeWidth={2.5} strokeLinecap="round">
-            <path d="M60 30 v-8 M46 36 l-6 -6 M74 36 l6 -6" />
-          </g>
-          <Person x={60} y={FLOOR} woman left="hip" right="up" />
+          <Person x={58} y={FLOOR} woman left="head" right="head" />
         </>
       ) : null}
     </svg>
