@@ -240,7 +240,7 @@ export default function WebinarPage({ params }: { params: { locale: string } }) 
             <Reveal as="span" variant="up" className="block text-[clamp(1.15rem,2.2vw,1.75rem)] [word-break:auto-phrase]">
               リード獲得とブランディングを両立する
             </Reveal>
-            <Reveal as="span" variant="up" delay={80} className="mt-2 block text-[clamp(1.75rem,3.8vw,3.1rem)] leading-[1.35]">
+            <Reveal as="span" variant="up" delay={80} className="mt-2 block text-[clamp(1.4rem,7.2vw,1.75rem)] leading-[1.35] md:text-[clamp(1.75rem,3.8vw,3.1rem)]">
               <span className="text-brand-500">完全成果報酬型</span>の
               <br />
               <span className="whitespace-nowrap">オンラインカンファレンス</span>
